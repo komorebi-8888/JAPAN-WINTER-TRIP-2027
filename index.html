@@ -92,17 +92,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    .map-embed-frame {
-      width: 100%;
-      height: 250px;
-      border: 0;
-      display: block;
-    }
-    @media (min-width: 640px) {
-      .map-embed-frame {
-        height: 290px;
-      }
-    }
     @media print {
       header, footer, .no-print {
         display: none !important;
@@ -149,7 +138,7 @@
           <span>วันบิน</span>
         </div>
         <span id="slideCounterBadge" class="font-num text-xs font-bold px-2.5 py-1 rounded-xl bg-sky-100 text-slate-900 border border-slate-800">
-          01 / 12
+          01 / 13
         </span>
         <button
           onclick="window.print()"
@@ -164,7 +153,7 @@
 
     <!-- Pastel Rainbow Progress Bar -->
     <div class="w-full h-1.5 bg-slate-100">
-      <div id="topProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-rose-400 to-amber-400 transition-all duration-300" style="width: 8.33%;"></div>
+      <div id="topProgressBar" class="h-full bg-gradient-to-r from-sky-400 via-rose-400 to-amber-400 transition-all duration-300" style="width: 7.69%;"></div>
     </div>
   </header>
 
@@ -188,45 +177,134 @@
           <path d="M40 30C90 10 155 40 170 95C185 150 140 195 85 190C30 185 -10 140 5 85C20 30 -10 50 40 30Z" fill="#FDA4AF"/>
         </svg>
 
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-          <!-- Left Scrapbook Title & Countdown -->
-          <div class="lg:col-span-7 space-y-4">
-            <div class="inline-flex flex-wrap items-center gap-2">
-              <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 border-2 border-slate-800 text-xs font-bold shadow-[2px_2px_0px_#1E293B]">
-                ❄️ 24 ก.พ. (คืนบิน) – 3 มี.ค. 2027 · 7 วัน 6 คืน
-              </span>
-              <span class="px-3.5 py-1 rounded-full bg-rose-100 text-rose-950 border-2 border-slate-800 text-xs font-bold shadow-[2px_2px_0px_#1E293B]">
-                👯‍♀️ แก๊งเพื่อน 4 คน · เที่ยวญี่ปุ่นด้วยกันครั้งแรก!
-              </span>
-            </div>
+        <div class="relative z-10 flex flex-col items-center text-center space-y-5">
+          <!-- Top Trip Badges -->
+          <div class="inline-flex flex-wrap items-center justify-center gap-2">
+            <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 border-2 border-slate-800 text-xs font-bold shadow-[2px_2px_0px_#1E293B]">
+              ❄️ 24 ก.พ. (คืนบิน) – 3 มี.ค. 2027 · 7 วัน 6 คืน
+            </span>
+            <span class="px-3.5 py-1 rounded-full bg-rose-100 text-rose-950 border-2 border-slate-800 text-xs font-bold shadow-[2px_2px_0px_#1E293B]">
+              👯‍♂️ แก๊งเพื่อน 4 คน (ชาย 2 · หญิง 2) · เที่ยวญี่ปุ่นครั้งแรก!
+            </span>
+          </div>
 
-            <!-- Canva Sticker-Style Headline -->
-            <div class="space-y-2 pt-1">
-              <p class="font-heading font-extrabold text-2xl sm:text-4xl text-sky-600 sticker-title tracking-tight">
-                มัดรวมแพลนเที่ยวญี่ปุ่น 4 คน 🇯🇵
-              </p>
-              <div class="inline-block bg-indigo-500 border-2 border-slate-800 rounded-full px-5 sm:px-7 py-2.5 shadow-[4px_4px_0px_#1E293B]">
-                <h1 class="font-heading font-extrabold text-2xl sm:text-4xl text-rose-100 tracking-wide">
-                  JAPAN WINTER TRIP <span class="text-amber-300">2027</span>
-                </h1>
-              </div>
-              <p class="font-heading font-bold text-base sm:text-lg text-amber-600 pt-1">
-                โอซาก้า ➔ ชินคันเซ็น ➔ โตเกียว ➔ ลานหิมะ GALA ➔ ฟูจิ & Disneyland ✨
-              </p>
+          <!-- Centered Canva Sticker-Style Headline -->
+          <div class="space-y-2 max-w-3xl mx-auto">
+            <p class="font-heading font-extrabold text-2xl sm:text-4xl text-sky-600 sticker-title tracking-tight">
+              มัดรวมแพลนเที่ยวญี่ปุ่น 4 คน 🇯🇵
+            </p>
+            <div class="inline-block bg-indigo-500 border-2 border-slate-800 rounded-full px-6 sm:px-9 py-2.5 shadow-[4px_4px_0px_#1E293B]">
+              <h1 class="font-heading font-extrabold text-2xl sm:text-4xl text-rose-100 tracking-wide">
+                JAPAN WINTER TRIP <span class="text-amber-300">2027</span>
+              </h1>
             </div>
+            <p class="font-heading font-bold text-sm sm:text-lg text-amber-600 pt-1">
+              โอซาก้า ➔ ชินคันเซ็น ➔ โตเกียว ➔ ลานหิมะ GALA ➔ ฟูจิ & Disneyland ✨
+            </p>
+          </div>
 
+          <!-- CENTERED 4 FRIENDS ILLUSTRATION (2 Men, 2 Women Front & Center) -->
+          <div class="w-full max-w-2xl mx-auto rounded-3xl bg-gradient-to-b from-sky-100/80 via-white to-rose-50/80 border-2 border-slate-800 px-4 pt-3 pb-0 shadow-[4px_4px_0px_#1E293B] overflow-hidden">
+            <svg viewBox="0 0 560 275" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg">
+              <!-- Background Mt Fuji & Clouds -->
+              <path d="M165 175 L280 42 L395 175 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M242 86 L280 42 L318 86 L300 97 L280 82 L260 97 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+              <!-- Soft Clouds -->
+              <path d="M68 78 Q82 64 98 76 Q114 66 126 80 Q132 94 114 96 L74 96 Q58 94 68 78 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+              <path d="M430 62 Q444 48 460 60 Q476 50 488 64 Q494 78 476 80 L436 80 Q420 78 430 62 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+              <!-- Cute Plane -->
+              <g transform="translate(392, 26) rotate(-10)">
+                <path d="M0 16 L45 8 L65 14 L45 22 L0 16 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <path d="M22 12 L34 0 L42 10 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2"/>
+              </g>
+              <!-- Floating Hearts & Stars -->
+              <path d="M188 45 C188 39 196 39 196 45 C196 39 204 39 204 45 C204 52 196 58 196 58 C196 58 188 52 188 45 Z" fill="#FB7185"/>
+              <circle cx="145" cy="64" r="5" fill="#F59E0B"/>
+              <circle cx="415" cy="96" r="5" fill="#38BDF8"/>
+
+              <!-- Ground Line -->
+              <line x1="16" y1="272" x2="544" y2="272" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Person 1: Man 1 (Left - Terracotta Winter Sweater & Scarf, OK Hand, Short Curly Hair) -->
+              <g transform="translate(52, 86)">
+                <path d="M18 102 C18 76 78 76 78 102 L84 186 L12 186 Z" fill="#E07A5F" stroke="#1E293B" stroke-width="3"/>
+                <!-- Cozy Winter Scarf -->
+                <rect x="28" y="76" width="40" height="14" rx="7" fill="#FDE047" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="50" y="86" width="12" height="32" rx="5" fill="#FDE047" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="48" cy="50" r="25" fill="#FDE68A" stroke="#1E293B" stroke-width="3"/>
+                <!-- Short Male Curly Hair -->
+                <path d="M22 46 C19 22 40 14 50 18 C64 14 78 24 74 46 C70 31 28 31 22 46 Z" fill="#334155" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="40" cy="50" r="2.4" fill="#1E293B"/>
+                <circle cx="56" cy="50" r="2.4" fill="#1E293B"/>
+                <path d="M42 60 Q48 66 54 60" stroke="#1E293B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <!-- Waving / OK Hand -->
+                <path d="M18 98 L2 64 L15 57 L29 88" fill="#E07A5F" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="8" cy="56" r="8" fill="#FDE68A" stroke="#1E293B" stroke-width="2.5"/>
+              </g>
+
+              <!-- Person 2: Woman 1 (Center-Left - Coral Winter Coat & Beanie, Long Hair, Heart Hands) -->
+              <g transform="translate(172, 82)">
+                <!-- Long Hair -->
+                <path d="M23 48 C19 20 77 20 73 48 L82 140 L14 140 Z" fill="#D97706" stroke="#1E293B" stroke-width="3"/>
+                <path d="M20 104 C20 80 76 80 76 104 L82 190 L14 190 Z" fill="#FB7185" stroke="#1E293B" stroke-width="3"/>
+                <circle cx="48" cy="54" r="24" fill="#FEF3C7" stroke="#1E293B" stroke-width="3"/>
+                <!-- Cute Winter Beret/Beanie -->
+                <path d="M24 44 C26 24 70 24 72 44 Z" fill="#F43F5E" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="48" cy="23" r="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="40" cy="54" r="2.4" fill="#1E293B"/>
+                <circle cx="56" cy="54" r="2.4" fill="#1E293B"/>
+                <path d="M43 64 Q48 69 53 64" stroke="#1E293B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <!-- Heart Hands Gesture -->
+                <path d="M48 106 C44 101 37 104 39 111 L48 120 L57 111 C59 104 52 101 48 106 Z" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.5"/>
+              </g>
+
+              <!-- Person 3: Man 2 (Center-Right - Sky Blue Puffer Jacket & White Tee, Thumbs Up) -->
+              <g transform="translate(292, 76)">
+                <path d="M16 106 C16 78 80 78 80 106 L86 196 L10 196 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
+                <rect x="35" y="88" width="26" height="108" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="48" cy="54" r="25" fill="#FDE68A" stroke="#1E293B" stroke-width="3"/>
+                <!-- Short Male Side-Part Hair -->
+                <path d="M22 47 C24 20 72 20 74 47 C64 33 32 33 22 47 Z" fill="#1E293B" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="40" cy="54" r="2.4" fill="#1E293B"/>
+                <circle cx="56" cy="54" r="2.4" fill="#1E293B"/>
+                <path d="M42 64 Q48 70 54 64" stroke="#1E293B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <!-- Thumbs Up Hands -->
+                <circle cx="14" cy="100" r="8" fill="#FDE68A" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="82" cy="100" r="8" fill="#FDE68A" stroke="#1E293B" stroke-width="2.5"/>
+              </g>
+
+              <!-- Person 4: Woman 2 (Right - Mustard Winter Knit & Earmuffs, Medium Bob Hair) -->
+              <g transform="translate(412, 86)">
+                <!-- Medium Bob Hair -->
+                <path d="M22 46 C19 22 74 22 71 46 L78 114 L15 114 Z" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                <path d="M20 102 C20 79 72 79 72 102 L78 186 L14 186 Z" fill="#FBBF24" stroke="#1E293B" stroke-width="3"/>
+                <circle cx="46" cy="52" r="23" fill="#FEF3C7" stroke="#1E293B" stroke-width="3"/>
+                <!-- Fluffy Winter Earmuffs -->
+                <path d="M22 48 Q46 18 70 48" stroke="#FB7185" stroke-width="3.5" fill="none"/>
+                <circle cx="21" cy="52" r="7" fill="#FB7185" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="71" cy="52" r="7" fill="#FB7185" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="38" cy="52" r="2.4" fill="#1E293B"/>
+                <circle cx="54" cy="52" r="2.4" fill="#1E293B"/>
+                <path d="M41 61 Q46 66 51 61" stroke="#1E293B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <circle cx="62" cy="108" r="8" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.5"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Bottom Row: Live Countdown + 3 Summary Pills + Action Buttons -->
+          <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch text-left">
             <!-- Live Flight Countdown Box (Target: Feb 24, 2027 23:55 BKK) -->
-            <div class="rounded-2xl bg-sky-50 border-2 border-slate-800 p-4 shadow-[3px_3px_0px_#38BDF8]">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="lg:col-span-6 rounded-2xl bg-sky-50 border-2 border-slate-800 p-4 shadow-[3px_3px_0px_#38BDF8] flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                 <span class="text-xs font-bold text-slate-800">
-                  ⏳ นับถอยหลังสู่คืนบินจริง: <b>พุธ 24 ก.พ. 2027 เวลา 23:55 น.</b> (ถึง KIX 07:55 น.)
+                  ⏳ นับถอยหลังคืนบินจริง: <b>พุธ 24 ก.พ. 2027 · 23:55 น.</b>
                 </span>
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-rose-500 text-white">Day 0 คืนขึ้นเครื่อง</span>
               </div>
               <div class="grid grid-cols-4 gap-2 text-center">
                 <div class="rounded-xl bg-white border-2 border-slate-800 py-2">
                   <p id="cdDays" class="font-num font-extrabold text-xl sm:text-2xl text-indigo-600">--</p>
-                  <p class="text-[11px] font-bold text-slate-500">วัน (Days)</p>
+                  <p class="text-[11px] font-bold text-slate-500">วัน</p>
                 </div>
                 <div class="rounded-xl bg-white border-2 border-slate-800 py-2">
                   <p id="cdHours" class="font-num font-extrabold text-xl sm:text-2xl text-rose-500">--</p>
@@ -243,116 +321,38 @@
               </div>
             </div>
 
-            <!-- 3 Summary Pills -->
-            <div class="grid grid-cols-3 gap-2.5">
-              <div class="rounded-2xl bg-emerald-50 border-2 border-slate-800 p-3 text-center shadow-[2px_2px_0px_#10B981]">
-                <p class="text-[11px] font-bold text-emerald-800">งบสุทธิต่อคน</p>
-                <p class="font-num font-extrabold text-lg sm:text-2xl text-slate-900">฿31,025</p>
-                <p class="text-[10px] text-emerald-700 font-semibold">เซฟไป ฿1,035/คน</p>
+            <!-- 3 Summary Pills & Quick Jump Buttons -->
+            <div class="lg:col-span-6 flex flex-col justify-between gap-3">
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="rounded-2xl bg-emerald-50 border-2 border-slate-800 p-2.5 text-center shadow-[2px_2px_0px_#10B981]">
+                  <p class="text-[11px] font-bold text-emerald-800">งบสุทธิต่อคน</p>
+                  <p class="font-num font-extrabold text-lg sm:text-xl text-slate-900">฿31,025</p>
+                  <p class="text-[10px] text-emerald-700 font-semibold">เซฟไป ฿1,035/คน</p>
+                </div>
+                <div class="rounded-2xl bg-amber-50 border-2 border-slate-800 p-2.5 text-center shadow-[2px_2px_0px_#F59E0B]">
+                  <p class="text-[11px] font-bold text-amber-800">2 เมืองหลัก</p>
+                  <p class="font-num font-extrabold text-lg sm:text-xl text-slate-900">2 + 4 คืน</p>
+                  <p class="text-[10px] text-amber-800 font-semibold">โอซาก้า & โตเกียว</p>
+                </div>
+                <div class="rounded-2xl bg-indigo-50 border-2 border-slate-800 p-2.5 text-center shadow-[2px_2px_0px_#6366F1]">
+                  <p class="text-[11px] font-bold text-indigo-800">JR Wide Pass</p>
+                  <p class="font-num font-extrabold text-lg sm:text-xl text-slate-900">3 วันติด</p>
+                  <p class="text-[10px] text-indigo-700 font-semibold">GALA · ฟูจิ · Disney</p>
+                </div>
               </div>
-              <div class="rounded-2xl bg-amber-50 border-2 border-slate-800 p-3 text-center shadow-[2px_2px_0px_#F59E0B]">
-                <p class="text-[11px] font-bold text-amber-800">2 เมืองหลัก</p>
-                <p class="font-num font-extrabold text-lg sm:text-2xl text-slate-900">2 + 4 คืน</p>
-                <p class="text-[10px] text-amber-800 font-semibold">โอซาก้า & โตเกียว</p>
+
+              <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2">
+                <button onclick="goToSlide(1)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-2 border-slate-800 font-bold text-xs sm:text-sm shadow-[3px_3px_0px_#1E293B] transition flex items-center gap-1.5">
+                  <span>เริ่มพรีเซนต์แพลนเที่ยว</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button onclick="goToSlide(5)" class="px-3.5 py-2.5 rounded-xl bg-amber-200 hover:bg-amber-300 text-slate-900 border-2 border-slate-800 font-bold text-xs sm:text-sm shadow-[3px_3px_0px_#1E293B] transition">
+                  🏡 โหวตบ้านโตเกียว
+                </button>
+                <button onclick="goToSlide(10)" class="px-3.5 py-2.5 rounded-xl bg-emerald-200 hover:bg-emerald-300 text-slate-900 border-2 border-slate-800 font-bold text-xs sm:text-sm shadow-[3px_3px_0px_#1E293B] transition">
+                  💰 ตารางงบ 11 รายการ
+                </button>
               </div>
-              <div class="rounded-2xl bg-indigo-50 border-2 border-slate-800 p-3 text-center shadow-[2px_2px_0px_#6366F1]">
-                <p class="text-[11px] font-bold text-indigo-800">JR Wide Pass</p>
-                <p class="font-num font-extrabold text-lg sm:text-2xl text-slate-900">3 วันติด</p>
-                <p class="text-[10px] text-indigo-700 font-semibold">GALA · ฟูจิ · Disney</p>
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="pt-1 flex flex-wrap items-center gap-2.5">
-              <button onclick="goToSlide(1)" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border-2 border-slate-800 font-bold text-sm shadow-[3px_3px_0px_#1E293B] transition flex items-center gap-2">
-                <span>เริ่มพรีเซนต์แพลนเที่ยว</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </button>
-              <button onclick="goToSlide(5)" class="px-4 py-3 rounded-xl bg-amber-200 hover:bg-amber-300 text-slate-900 border-2 border-slate-800 font-bold text-sm shadow-[3px_3px_0px_#1E293B] transition">
-                🏡 โหวตบ้านโตเกียว
-              </button>
-              <button onclick="goToSlide(10)" class="px-4 py-3 rounded-xl bg-emerald-200 hover:bg-emerald-300 text-slate-900 border-2 border-slate-800 font-bold text-sm shadow-[3px_3px_0px_#1E293B] transition">
-                💰 ตารางงบ 11 รายการ
-              </button>
-            </div>
-          </div>
-
-          <!-- Right Hand-Drawn 4 Friends Group Illustration + Highlight Stickers -->
-          <div class="lg:col-span-5 flex flex-col items-center justify-center space-y-3">
-            <div class="w-full rounded-3xl bg-gradient-to-b from-sky-100 via-white to-rose-50 border-2 border-slate-800 p-4 shadow-[4px_4px_0px_#1E293B]">
-              <!-- Custom Hand-Drawn SVG Illustration of 4 Friends Waving for Japan Trip -->
-              <svg viewBox="0 0 460 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
-                <!-- Background Mt Fuji & Clouds -->
-                <path d="M120 175 L230 55 L340 175 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M196 92 L230 55 L264 92 L248 102 L230 88 L212 102 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
-                <!-- Cute Plane -->
-                <g transform="translate(335, 36) rotate(-12)">
-                  <path d="M0 16 L45 8 L65 14 L45 22 L0 16 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
-                  <path d="M22 12 L34 0 L42 10 Z" fill="#FB7185" stroke="#1E293B" stroke-width="2"/>
-                </g>
-                <!-- Floating Hearts & Stars -->
-                <path d="M145 48 C145 42 153 42 153 48 C153 42 161 42 161 48 C161 55 153 61 153 61 C153 61 145 55 145 48 Z" fill="#FB7185"/>
-                <circle cx="88" cy="75" r="5" fill="#F59E0B"/>
-                <circle cx="385" cy="95" r="5" fill="#38BDF8"/>
-
-                <!-- Ground Line -->
-                <line x1="20" y1="305" x2="440" y2="305" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
-
-                <!-- Friend 1 (Left - Terracotta Sweater, OK Hand) -->
-                <g transform="translate(42, 130)">
-                  <path d="M18 95 C18 72 68 72 68 95 L74 175 L12 175 Z" fill="#E07A5F" stroke="#1E293B" stroke-width="3"/>
-                  <circle cx="43" cy="48" r="24" fill="#FDE68A" stroke="#1E293B" stroke-width="3"/>
-                  <!-- Curly Hair -->
-                  <path d="M18 44 C15 22 35 14 45 18 C58 14 72 24 68 44 C64 30 24 30 18 44 Z" fill="#475569" stroke="#1E293B" stroke-width="2.5"/>
-                  <circle cx="36" cy="48" r="2.2" fill="#1E293B"/>
-                  <circle cx="51" cy="48" r="2.2" fill="#1E293B"/>
-                  <path d="M38 57 Q43 62 49 57" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <!-- Waving Arm -->
-                  <path d="M18 92 L2 62 L14 55 L26 84" fill="#E07A5F" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
-                  <circle cx="8" cy="54" r="7" fill="#FDE68A" stroke="#1E293B" stroke-width="2.5"/>
-                </g>
-
-                <!-- Friend 2 (Center-Left - Coral Top, Heart Hands) -->
-                <g transform="translate(132, 122)">
-                  <!-- Long Blonde Hair -->
-                  <path d="M22 45 C18 20 72 20 68 45 L76 125 L14 125 Z" fill="#FCD34D" stroke="#1E293B" stroke-width="3"/>
-                  <path d="M20 98 C20 76 70 76 70 98 L75 183 L15 183 Z" fill="#FB7185" stroke="#1E293B" stroke-width="3"/>
-                  <circle cx="45" cy="52" r="23" fill="#FEF3C7" stroke="#1E293B" stroke-width="3"/>
-                  <circle cx="38" cy="52" r="2.2" fill="#1E293B"/>
-                  <circle cx="52" cy="52" r="2.2" fill="#1E293B"/>
-                  <path d="M40 61 Q45 66 50 61" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <!-- Heart Gesture -->
-                  <circle cx="45" cy="108" r="8" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.5"/>
-                </g>
-
-                <!-- Friend 3 (Center-Right - Sky Blue Cardigan, Thumbs Up) -->
-                <g transform="translate(228, 118)">
-                  <path d="M18 100 C18 76 72 76 72 100 L78 187 L12 187 Z" fill="#7DD3FC" stroke="#1E293B" stroke-width="3"/>
-                  <rect x="34" y="84" width="22" height="103" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
-                  <circle cx="45" cy="52" r="24" fill="#FDE68A" stroke="#1E293B" stroke-width="3"/>
-                  <path d="M20 45 C22 20 68 20 70 45 C60 32 30 32 20 45 Z" fill="#92400E" stroke="#1E293B" stroke-width="2.5"/>
-                  <circle cx="38" cy="52" r="2.2" fill="#1E293B"/>
-                  <circle cx="52" cy="52" r="2.2" fill="#1E293B"/>
-                  <path d="M39 61 Q45 67 51 61" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <!-- Thumbs Up Hands -->
-                  <circle cx="14" cy="94" r="7" fill="#FDE68A" stroke="#1E293B" stroke-width="2.5"/>
-                  <circle cx="76" cy="94" r="7" fill="#FDE68A" stroke="#1E293B" stroke-width="2.5"/>
-                </g>
-
-                <!-- Friend 4 (Right - Mustard Sweater, Clapping Happy) -->
-                <g transform="translate(322, 128)">
-                  <path d="M22 44 C18 22 68 22 64 44 L70 115 L16 115 Z" fill="#EA580C" stroke="#1E293B" stroke-width="3"/>
-                  <path d="M20 96 C20 75 66 75 66 96 L72 177 L14 177 Z" fill="#FBBF24" stroke="#1E293B" stroke-width="3"/>
-                  <circle cx="43" cy="50" r="22" fill="#FEF3C7" stroke="#1E293B" stroke-width="3"/>
-                  <circle cx="36" cy="50" r="2.2" fill="#1E293B"/>
-                  <circle cx="50" cy="50" r="2.2" fill="#1E293B"/>
-                  <path d="M38 59 Q43 64 48 59" stroke="#1E293B" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-                  <circle cx="56" cy="102" r="7" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.5"/>
-                </g>
-              </svg>
-              <p class="text-center font-heading font-bold text-xs sm:text-sm text-slate-700 mt-1">
-                พร้อมลุยญี่ปุ่นด้วยกัน 4 คน · กดเลื่อนสไลด์ดูแผนแต่ละวัน + แผนที่นำทางได้เลย!
-              </p>
             </div>
           </div>
         </div>
@@ -411,9 +411,9 @@
                 </tr>
                 <tr class="hover:bg-sky-50 cursor-pointer" onclick="goToSlide(4)">
                   <td class="py-3 px-4 font-bold text-sky-600 whitespace-nowrap">Day 3 · ส. 27 ก.พ.</td>
-                  <td class="py-3 px-4 font-semibold text-slate-900">ย้ายเมืองสู่โตเกียว ➔ แลก JR Pass ➔ <b>ปาร์ตี้ชาบูทำเองที่บ้าน</b></td>
-                  <td class="py-3 px-4 text-slate-700"><b>ชินคันเซ็น Nozomi</b> (11:00–11:30 น.) + Yamanote</td>
-                  <td class="py-3 px-4 text-xs font-bold text-indigo-600">บ้านพัก JR Tabata (คืน 1)</td>
+                  <td class="py-3 px-4 font-semibold text-slate-900">ย้ายเมืองสู่โตเกียว ➔ แลก JR Pass ➔ เช็กอินที่พัก & เดินเล่นหาของกิน</td>
+                  <td class="py-3 px-4 text-slate-700"><b>ชินคันเซ็น Nozomi</b> (11:00–11:30 น.) + JR Yamanote</td>
+                  <td class="py-3 px-4 text-xs font-bold text-indigo-600">ที่พักโตเกียว (รอผลโหวต · คืน 1)</td>
                 </tr>
                 <tr class="bg-emerald-50/50 hover:bg-emerald-100/70 cursor-pointer" onclick="goToSlide(6)">
                   <td class="py-3 px-4 font-bold text-emerald-700 whitespace-nowrap">Day 4 · อา. 28 ก.พ.</td>
@@ -720,15 +720,15 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 5: DAY 3 SHINKANSEN & SHABU + GOOGLE MAPS ==================== -->
-    <section class="slide-panel" data-title="5. Day 3 ชินคันเซ็น & ชาบู" data-slide="4">
+    <!-- ==================== SLIDE 5: DAY 3 SHINKANSEN & TOKYO ARRIVAL + GOOGLE MAPS ==================== -->
+    <section class="slide-panel" data-title="5. Day 3 ชินคันเซ็นสู่โตเกียว" data-slide="4">
       <div class="space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 border border-slate-800 text-xs font-bold">
               Day 3 · เสาร์ 27 ก.พ. 2027 · ย้ายเมืองสู่โตเกียว
             </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">ชินคันเซ็น Nozomi รอบสาย → บ้านพัก JR Tabata & ปาร์ตี้ชาบู 🍲</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">ชินคันเซ็น Nozomi รอบสาย → แลก JR Pass & เช็กอินโตเกียว 🚄</h2>
           </div>
           <span class="font-num text-xs font-bold bg-sky-100 text-slate-900 border-2 border-slate-800 px-3 py-1.5 rounded-xl shadow-[2px_2px_0px_#38BDF8]">
             ชินคันเซ็น Nozomi: ¥14,720 (~฿3,312)
@@ -765,9 +765,9 @@
                 <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-num font-bold text-xs">STEP 3 · ~13:45 น.</span>
                 <span class="font-num text-xs font-bold text-emerald-700">7 สถานี (14 น.) · ฟรี!</span>
               </div>
-              <h3 class="font-heading font-bold text-base text-slate-900">JR Tokyo ➔ JR Yamanote Line ➔ บ้านพัก JR Tabata</h3>
+              <h3 class="font-heading font-bold text-base text-slate-900">JR Tokyo ➔ แลก JR Pass & เดินทางเข้าที่พักโตเกียว</h3>
               <p class="text-xs sm:text-sm text-slate-700 mt-1">
-                ต่อสายสีเขียว <b>JR Yamanote Line</b> (มุ่งหน้า Ueno) <b>7 สถานี (14 น.)</b> ลง <b>JR Tabata</b> ➔ ออก <b>North Exit</b> เดินตรง <b>~400 ม. (5 น.)</b> ถึงบ้านพัก
+                ต่อสายสีเขียว <b>JR Yamanote Line</b> (มุ่งหน้า Ueno) <b>7 สถานี (14 น.)</b> ลงสถานี <b>JR Tabata</b> (หรือย่านที่พักตามผลโหวตสไลด์ถัดไป) เช็กอินเก็บกระเป๋าช่วง <b>16:00 น.</b>
               </p>
             </div>
           </div>
@@ -789,10 +789,10 @@
               </svg>
               <div class="p-3 bg-amber-50">
                 <p class="font-heading font-bold text-xs sm:text-sm text-amber-950">
-                  🍲 16:00 น. เช็กอิน ➔ แลก JR Pass ที่ Ueno & ปาร์ตี้ชาบูทำเอง!
+                  🎫 16:00 น. เช็กอิน ➔ แลก JR Pass ที่ Ueno & หาของกินมื้อเย็น!
                 </p>
                 <p class="text-[11px] text-amber-900 mt-0.5">
-                  แวะสถานี Ueno (2 ป้าย) แลกบัตรแข็ง JR Wide Pass แล้วซื้อเนื้อวากิว ผัก น้ำซุปแถว Tabata มาทำชาบูกินกันในบ้าน
+                  แวะเคาน์เตอร์ JR East Travel Service Center ที่สถานี Ueno หรือ Tokyo แลกบัตรแข็ง JR Wide Pass แล้วเดินเล่นหาของอร่อยมื้อเย็นย่าน Ueno / Ikebukuro
                 </p>
               </div>
             </div>
@@ -981,6 +981,233 @@
           <!-- Right Illustrated SVG Postcard -->
           <div class="lg:col-span-5">
             <div class="scrapbook-card overflow-hidden">
+              <svg viewBox="0 0 600 340" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
+                <rect width="600" height="340" fill="#0F172A"/>
+                <rect x="0" y="250" width="600" height="90" fill="#0284C7"/>
+                <path d="M0 272 Q75 262 150 272 T300 272 T450 272 T600 272" stroke="#7DD3FC" stroke-width="3" fill="none"/>
+                <rect x="38" y="60" width="112" height="185" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="3"/>
+                <rect x="54" y="80" width="80" height="36" rx="4" fill="#F43F5E"/>
+                <text x="94" y="104" font-family="sans-serif" font-size="14" font-weight="bold" fill="#FFF" text-anchor="middle">OSAKA</text>
+                <!-- Glico Running Man -->
+                <rect x="198" y="38" width="204" height="196" rx="14" fill="#2563EB" stroke="#FFFFFF" stroke-width="4"/>
+                <circle cx="300" cy="75" r="25" fill="#FDE047"/>
+                <circle cx="300" cy="102" r="14" fill="#FFFFFF"/>
+                <path d="M268 78 L292 122 L308 122 L332 78" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
+                <path d="M292 150 L276 194 M308 150 L326 184" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+                <text x="300" y="218" font-family="sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">DOTONBORI · GLICO</text>
+                <!-- Ferris Wheel -->
+                <circle cx="496" cy="122" r="64" stroke="#FB7185" stroke-width="4" fill="none"/>
+                <circle cx="496" cy="122" r="10" fill="#FBBF24"/>
+                <line x1="496" y1="58" x2="496" y2="186" stroke="#FB7185" stroke-width="2.5"/>
+                <line x1="432" y1="122" x2="560" y2="122" stroke="#FB7185" stroke-width="2.5"/>
+              </svg>
+              <div class="p-4 bg-white space-y-1.5">
+                <p class="font-heading font-bold text-base text-slate-900">🦀 คลอง Dotonbori & ป้ายกูลิโกะ</p>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  เดินจาก Smile Hotel ไปถึงสะพาน Ebisubashi แค่ ~8–10 นาที หาของกินดึกสะดวกมาก ทั้งทาโกะยากิ ราเมงข้อสอบ และร้านปูยักษ์
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: DAY 2 OSAKA FULL DAY ==================== -->
+    <section class="slide-panel" data-title="4. Day 2 หัวสิงโต + ปราสาท" data-slide="3">
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 border border-slate-800 text-xs font-bold">
+              Day 2 · ศุกร์ 26 ก.พ. 2027 · เที่ยวโอซาก้าเต็มวัน
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">ศาลเจ้าหัวสิงโต (Namba Yasaka) + ปราสาทโอซาก้า + ช้อปปิ้ง 🦁🏯</h2>
+          </div>
+          <span class="font-num text-xs font-bold bg-white border-2 border-slate-800 px-3 py-1.5 rounded-xl text-slate-900 shadow-[2px_2px_0px_#CBD5E1]">
+            งบรถไฟใต้ดินทั้งวัน: ~¥720 (~฿162)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Spot 1: Namba Yasaka Shrine -->
+          <div class="scrapbook-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <svg viewBox="0 0 400 220" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="220" fill="#FFF1F2"/>
+                <rect x="65" y="14" width="270" height="16" rx="4" fill="#E11D48" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="85" y="36" width="230" height="10" rx="3" fill="#E11D48" stroke="#1E293B" stroke-width="2"/>
+                <rect x="108" y="30" width="16" height="178" fill="#E11D48" stroke="#1E293B" stroke-width="2"/>
+                <rect x="276" y="30" width="16" height="178" fill="#E11D48" stroke="#1E293B" stroke-width="2"/>
+                <circle cx="200" cy="134" r="70" fill="#15803D" stroke="#1E293B" stroke-width="3"/>
+                <circle cx="174" cy="112" r="13" fill="#FDE047" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="226" cy="112" r="13" fill="#FDE047" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="174" cy="112" r="5" fill="#1E293B"/>
+                <circle cx="226" cy="112" r="5" fill="#1E293B"/>
+                <ellipse cx="200" cy="130" rx="14" ry="9" fill="#F59E0B" stroke="#1E293B" stroke-width="2"/>
+                <path d="M162 152 Q200 142 238 152 L230 188 Q200 196 170 188 Z" fill="#991B1B" stroke="#1E293B" stroke-width="2.5"/>
+                <path d="M168 152 L175 163 L182 151 M218 151 L225 163 L232 152" fill="#FFFFFF"/>
+              </svg>
+              <div class="p-4 space-y-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-rose-500 text-white font-num font-bold text-[11px]">09:00 – 10:30 น.</span>
+                <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">🦁 ศาลเจ้าหัวสิงโต (Namba Yasaka)</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  ขอพรการงาน การเงิน กับ <b>วิหารหัวสิงโตยักษ์สูง 12 เมตร</b> แลนด์มาร์กสุดอลังการใจกลางนัมบะ (เข้าชมฟรี)
+                </p>
+              </div>
+            </div>
+            <div class="px-4 pb-4">
+              <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-950">
+                <b>🚇 การเดินทาง:</b> เดินจากโรงแรม ~15–20 น. หรือนั่ง Metro 1 ป้ายลง <b>Namba</b> เดินต่อ 6 น. (450 ม.)
+              </div>
+            </div>
+          </div>
+
+          <!-- Spot 2: Osaka Castle -->
+          <div class="scrapbook-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <svg viewBox="0 0 400 220" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="220" fill="#E0F2FE"/>
+                <circle cx="330" cy="44" r="24" fill="#FDE047"/>
+                <polygon points="80,220 115,160 285,160 320,220" fill="#64748B" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="135" y="124" width="130" height="36" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="118,124 200,96 282,124" fill="#0D9488" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="155" y="78" width="90" height="26" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="140,78 200,50 260,78" fill="#0D9488" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="164,50 200,24 236,50" fill="#0D9488" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="170" cy="22" r="4" fill="#F59E0B"/>
+                <circle cx="230" cy="22" r="4" fill="#F59E0B"/>
+                <circle cx="65" cy="182" r="26" fill="#F472B6" opacity="0.85"/>
+                <circle cx="335" cy="182" r="26" fill="#F472B6" opacity="0.85"/>
+              </svg>
+              <div class="p-4 space-y-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white font-num font-bold text-[11px]">11:00 – 14:30 น.</span>
+                <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">🏯 ปราสาทโอซาก้า (Osaka Castle)</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  ถ่ายรูปตัวปราสาทสีขาวตัดหลังคาเขียวทองอร่าม ชมสวน Nishinomaru และดอกบ๊วยปลาย ก.พ. (ค่าเข้าตัวปราสาท ¥600 / สวนรอบนอกฟรี)
+                </p>
+              </div>
+            </div>
+            <div class="px-4 pb-4">
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-950">
+                <b>🚇 การเดินทาง:</b> Metro สายสีเขียวอ่อนจาก <b>Nagahoribashi</b> 3 ป้าย (6 น. · ¥240) ลง <b>Osaka Business Park</b>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spot 3: Shinsaibashi & Dotonbori Shopping -->
+          <div class="scrapbook-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <svg viewBox="0 0 400 220" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="220" fill="#EFF6FF"/>
+                <path d="M35 58 Q200 18 365 58 L365 84 Q200 44 35 84 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="65" y="96" width="115" height="94" rx="10" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="82" y="112" width="80" height="26" rx="4" fill="#DC2626"/>
+                <text x="122" y="130" font-family="sans-serif" font-size="12" font-weight="bold" fill="#FFF" text-anchor="middle">UNIQLO / GU</text>
+                <rect x="215" y="96" width="120" height="94" rx="10" fill="#FDE047" stroke="#1E293B" stroke-width="2.5"/>
+                <text x="275" y="138" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B" text-anchor="middle">DON QUIJOTE</text>
+                <text x="275" y="158" font-family="sans-serif" font-size="11" font-weight="bold" fill="#DC2626" text-anchor="middle">TAX FREE 🛍️</text>
+              </svg>
+              <div class="p-4 space-y-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-num font-bold text-[11px]">15:30 – 21:00 น.</span>
+                <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">🛍️ ช้อปปิ้ง Shinsaibashi & Dotonbori</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  ช้อปดองกี้ริมคลอง Uniqlo, GU, ABC-Mart กินพิซซ่าญี่ปุ่น โอโคโนมิยากิ และจัดกระเป๋าเตรียมขึ้นชินคันเซ็นพรุ่งนี้สายๆ
+                </p>
+              </div>
+            </div>
+            <div class="px-4 pb-4">
+              <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-300 text-xs text-blue-950">
+                <b>🚇 การเดินทาง:</b> Metro สายสีเขียวอ่อนกลับ <b>Nagahoribashi / Shinsaibashi</b> (6 น. · ¥240) เดินช้อปยาวถึงโรงแรม
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: DAY 3 SHINKANSEN & TOKYO ARRIVAL ==================== -->
+    <section class="slide-panel" data-title="5. Day 3 ชินคันเซ็นสู่โตเกียว" data-slide="4">
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 border border-slate-800 text-xs font-bold">
+              Day 3 · เสาร์ 27 ก.พ. 2027 · ย้ายเมืองสู่โตเกียว
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">ชินคันเซ็น Nozomi รอบสาย → แลก JR Pass & เช็กอินโตเกียว 🚄</h2>
+          </div>
+          <span class="font-num text-xs font-bold bg-sky-100 text-slate-900 border-2 border-slate-800 px-3 py-1.5 rounded-xl shadow-[2px_2px_0px_#38BDF8]">
+            ชินคันเซ็น Nozomi: ¥14,720 (~฿3,312)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Left 3 Steps -->
+          <div class="lg:col-span-7 space-y-3 flex flex-col justify-between">
+            <div class="scrapbook-card p-4">
+              <div class="flex items-center justify-between mb-1">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 border border-slate-400 text-slate-900 font-num font-bold text-xs">STEP 1 · 09:30–10:00 น.</span>
+                <span class="font-num text-xs font-bold text-slate-600">14 นาที · ¥290</span>
+              </div>
+              <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">เช็กเอาต์ ➔ Metro Midosuji Line ไปสถานี Shin-Osaka</h3>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                ตื่นสบายๆ เช็กเอาต์ก่อน 10:00 น. ➔ ขึ้น Metro สายสีแดงจาก <b>Shinsaibashi</b> ตรง 14 นาทีลง <b>Shin-Osaka</b> ซื้อข้าวกล่องรถไฟ <b>Ekiben</b> ขึ้นไปกินบนชินคันเซ็น
+              </p>
+            </div>
+
+            <div class="scrapbook-card-accent p-4">
+              <div class="flex items-center justify-between mb-1">
+                <span class="px-2.5 py-0.5 rounded-lg bg-sky-500 text-white font-num font-bold text-xs">STEP 2 · 11:00–11:30 น.</span>
+                <span class="font-num text-xs font-bold text-sky-700">~2 ชม. 25 น.</span>
+              </div>
+              <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">ชินคันเซ็น Nozomi → JR Tokyo (เลือกที่นั่ง E ฝั่งฟูจิ!)</h3>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                ออกรอบสาย <b>11:00 – 11:30 น.</b> ถึงสถานี <b>JR Tokyo (~13:30–14:00 น.)</b> · จองล่วงหน้า 1 เดือนบนแอป <b>SmartEX</b> (แถวหลังสุดวางกระเป๋าใหญ่ + เก็บตั๋วชินคันเซ็นไว้ต่อ JR ฟรี)
+              </p>
+            </div>
+
+            <div class="scrapbook-card p-4">
+              <div class="flex items-center justify-between mb-1">
+                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-num font-bold text-xs">STEP 3 · ~13:45 น.</span>
+                <span class="font-num text-xs font-bold text-emerald-700">7 สถานี (14 น.) · ฟรี!</span>
+              </div>
+              <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">JR Tokyo ➔ แลก JR Pass & เดินทางเข้าที่พักโตเกียว</h3>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+                ต่อสายสีเขียว <b>JR Yamanote Line</b> (มุ่งหน้า Ueno) <b>7 สถานี (14 น.)</b> ลงสถานี <b>JR Tabata</b> (หรือย่านที่พักตามผลโหวตสไลด์ถัดไป) เช็กอินเก็บกระเป๋าช่วง <b>16:00 น.</b>
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Illustrated Postcard -->
+          <div class="lg:col-span-5 flex flex-col">
+            <div class="scrapbook-card overflow-hidden flex-grow flex flex-col justify-between">
+              <svg viewBox="0 0 600 280" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
+                <rect width="600" height="280" fill="#E0F2FE"/>
+                <polygon points="150,225 300,40 450,225" fill="#2563EB" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="249,102 300,40 351,102 328,116 300,98 272,116" fill="#FFFFFF"/>
+                <rect x="0" y="225" width="600" height="55" fill="#64748B"/>
+                <path d="M55 225 Q85 180 160 180 L540 180 L540 225 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="75" y="204" width="465" height="8" fill="#0284C7"/>
+                <circle cx="195" cy="193" r="5" fill="#1E293B"/>
+                <circle cx="245" cy="193" r="5" fill="#1E293B"/>
+                <circle cx="295" cy="193" r="5" fill="#1E293B"/>
+                <circle cx="345" cy="193" r="5" fill="#1E293B"/>
+              </svg>
+              <div class="p-4 bg-amber-50 flex-grow flex flex-col justify-center">
+                <p class="font-heading font-bold text-base text-amber-950">
+                  🎫 16:00 น. เช็กอิน ➔ แลก JR Pass ที่ Ueno & หาของกินมื้อเย็น!
+                </p>
+                <p class="text-xs sm:text-sm text-amber-900 mt-1 leading-relaxed">
+                  แวะเคาน์เตอร์ JR East Travel Service Center ที่สถานี Ueno หรือ Tokyo แลกบัตรแข็ง JR Wide Pass เตรียมพร้อมใช้พรุ่งนี้เช้า แล้วเดินเล่นหาของอร่อยมื้อเย็นย่าน Ueno / Ikebukuro
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: TOKYO ACCOMMODATION VOTING BOARD ==================== -->
+    <section class="slide-panel" data-title="6. โหวตที่พักโตเกียว" data-slide="5">
               <svg viewBox="0 0 600 265" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
                 <rect width="600" height="265" fill="#BAE6FD"/>
                 <polygon points="0,265 180,65 370,265" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
@@ -1033,9 +1260,82 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 8: DAY 5 MT. FUJI & KAWAGUCHIKO + GOOGLE MAPS ==================== -->
+    <!-- ==================== SLIDE 7: DAY 4 GALA YUZAWA ==================== -->
+    <section class="slide-panel" data-title="7. Day 4 GALA Yuzawa" data-slide="6">
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-950 border border-slate-800 text-xs font-bold">
+              Day 4 · อาทิตย์ 28 ก.พ. 2027 · JR TOKYO Wide Pass (วันที่ 1/3)
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">เล่นหิมะ & นั่งกระเช้าชมวิว GALA Yuzawa เต็มวัน ❄️</h2>
+          </div>
+          <span class="font-num text-xs font-bold bg-emerald-100 text-emerald-950 border-2 border-slate-800 px-3 py-1.5 rounded-xl">
+            ชินคันเซ็นไป-กลับปกติ ¥14,660 ➔ ใช้ JR Pass ฟรี ¥0!
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 space-y-3 flex flex-col justify-between">
+            <div class="scrapbook-card p-4">
+              <div class="flex items-center justify-between mb-1">
+                <h3 class="font-heading font-bold text-base sm:text-lg text-indigo-600">🚄 ขาไป: ออก 07:30 น. ➔ ถึงลานสกี ~09:15 น.</h3>
+                <span class="text-xs font-bold bg-sky-100 text-slate-900 border border-slate-800 px-2.5 py-0.5 rounded-lg">JR Pass ฟรี</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                นั่ง JR Yamanote จาก <b>JR Tabata</b> 2 ป้าย (5 น.) ลง <b>JR Ueno</b> ➔ เปลี่ยนขึ้นชินคันเซ็น <b>Joetsu Shinkansen (ขบวน Tanigawa)</b> วิ่งตรงเข้าสู่สถานี <b>GALA Yuzawa</b> (~75 น. · จองที่นั่งฟรีผ่าน eki-net)
+              </p>
+            </div>
+
+            <div class="scrapbook-card-accent p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="font-heading font-bold text-base sm:text-lg text-sky-700">🚡 กิจกรรมบนลานหิมะ (09:30 – 16:30 น.)</h3>
+                <span class="text-xs font-bold bg-amber-100 text-amber-950 border border-slate-800 px-2.5 py-0.5 rounded-lg">Early Bird ฿898 เน็ต</span>
+              </div>
+              <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <li>• <b>แลกตั๋วกระเช้า:</b> โชว์เวาเชอร์ Klook ที่เคาน์เตอร์ชั้น 2 อาคารสถานี <b>Ski Center "Kawabanga"</b></li>
+                <li>• <b>ขึ้นยอดเขา:</b> นั่งกระเช้ากอนโดลา <b>Diligence</b> + ลิฟต์ชมวิวขึ้นลานหิมะ ปั้นสโนว์แมน เล่นถาดเลื่อนหิมะ</li>
+                <li>• <b>เช่าบูท/ถุงมือ:</b> เช่าหน้างานได้ (โชว์ JR Wide Pass ลดค่าเช่าอุปกรณ์ 10%)</li>
+              </ul>
+            </div>
+
+            <div class="scrapbook-card p-4 bg-slate-50">
+              <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900">🌇 ขากลับ (16:30–17:30 น.): ชินคันเซ็นกลับ Ueno เดินตลาด Ameyoko</h3>
+            </div>
+          </div>
+
+          <!-- Right Illustrated SVG Postcard -->
+          <div class="lg:col-span-5 flex flex-col">
+            <div class="scrapbook-card overflow-hidden flex-grow flex flex-col justify-between">
+              <svg viewBox="0 0 600 320" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
+                <rect width="600" height="320" fill="#BAE6FD"/>
+                <polygon points="0,320 180,78 370,320" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="220,320 430,52 600,320" fill="#F8FAFC" stroke="#1E293B" stroke-width="2.5"/>
+                <line x1="40" y1="38" x2="560" y2="138" stroke="#1E293B" stroke-width="3.5"/>
+                <g transform="translate(275, 84)">
+                  <line x1="25" y1="0" x2="25" y2="28" stroke="#1E293B" stroke-width="4"/>
+                  <rect x="0" y="28" width="54" height="46" rx="10" fill="#FB7185" stroke="#1E293B" stroke-width="2.5"/>
+                  <rect x="9" y="37" width="36" height="20" rx="4" fill="#E0F2FE"/>
+                </g>
+                <circle cx="445" cy="255" r="28" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <circle cx="445" cy="218" r="20" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="445,218 468,223 445,227" fill="#F97316"/>
+              </svg>
+              <div class="p-4 bg-white space-y-1">
+                <p class="font-heading font-bold text-base text-slate-900">❄️ GALA Yuzawa Snow Resort</p>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  สถานีรถไฟชินคันเซ็นจอดถึงตัวอาคารสกีรีสอร์ต เดินขึ้นกระเช้ากอนโดลาสู่ลานหิมะได้ทันที สะดวกมากสำหรับมือใหม่
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: DAY 5 MT. FUJI & KAWAGUCHIKO ==================== -->
     <section class="slide-panel" data-title="8. Day 5 ภูเขาไฟฟูจิ" data-slide="7">
-      <div class="space-y-4">
+      <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-950 border border-slate-800 text-xs font-bold">
@@ -1048,96 +1348,70 @@
           </span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div class="lg:col-span-7 space-y-2.5">
-            <div class="scrapbook-card p-3.5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 space-y-3 flex flex-col justify-between">
+            <div class="scrapbook-card p-4">
               <div class="flex items-center justify-between">
-                <p class="font-heading font-bold text-sm sm:text-base text-indigo-600">🚆 ขาไป: ออก 07:05 น. ➔ ถึงโซนฟูจิ ~09:15 น.</p>
-                <span class="text-xs font-bold bg-emerald-100 text-emerald-900 border border-slate-800 px-2 py-0.5 rounded-lg">JR Pass ฟรี (ปกติ ¥4,130)</span>
+                <p class="font-heading font-bold text-base sm:text-lg text-indigo-600">🚆 ขาไป: ออก 07:05 น. ➔ ถึงโซนฟูจิ ~09:15 น.</p>
+                <span class="text-xs font-bold bg-emerald-100 text-emerald-900 border border-slate-800 px-2.5 py-0.5 rounded-lg">JR Pass ฟรี (ปกติ ¥4,130)</span>
               </div>
-              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+              <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
                 JR Yamanote จาก Tabata → <b>JR Shinjuku (17 น.)</b> ➔ ต่อรถไฟด่วน <b>Fuji Excursion รอบ 07:30 / 08:30 น.</b> วิ่งตรงเข้าสู่โซนภูเขาไฟฟูจิ
               </p>
             </div>
 
-            <div class="scrapbook-card p-3.5">
+            <div class="scrapbook-card p-4">
               <div class="flex items-center justify-between">
-                <p class="font-heading font-bold text-sm sm:text-base text-rose-600">⛩️ จุดที่ 1: เจดีย์แดง 5 ชั้น (Chureito Pagoda)</p>
-                <span class="text-xs font-bold bg-rose-100 text-rose-900 px-2 py-0.5 rounded-lg">เดินเท้า · ไม่ต้องนั่งบัส</span>
+                <p class="font-heading font-bold text-base sm:text-lg text-rose-600">⛩️ จุดที่ 1: เจดีย์แดง 5 ชั้น (Chureito Pagoda)</p>
+                <span class="text-xs font-bold bg-rose-100 text-rose-900 px-2.5 py-0.5 rounded-lg">เดินเท้า · ไม่ต้องนั่งบัส</span>
               </div>
-              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+              <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
                 ลงสถานี <b>Shimoyoshida (ถึงก่อน Kawaguchiko 2 ป้าย · JR Pass ฟรี)</b> เดินขึ้นเนินและบันได ~15–20 น. ถ่ายรูปเจดีย์แดงคู่ภูเขาไฟฟูจิ
               </p>
             </div>
 
-            <div class="scrapbook-card-accent p-3.5 space-y-1">
+            <div class="scrapbook-card-accent p-4 space-y-1.5">
               <div class="flex items-center justify-between">
-                <p class="font-heading font-bold text-sm sm:text-base text-amber-700">🚌 จุดที่ 2: ริมทะเลสาบ Kawaguchiko & สวน Oishi Park</p>
-                <span class="font-num text-xs font-bold bg-amber-100 text-amber-950 border border-slate-800 px-2 py-0.5 rounded-lg">บัส Red Line (~¥1,500)</span>
+                <p class="font-heading font-bold text-base sm:text-lg text-amber-700">🚌 จุดที่ 2: ริมทะเลสาบ Kawaguchiko & สวน Oishi Park</p>
+                <span class="font-num text-xs font-bold bg-amber-100 text-amber-950 border border-slate-800 px-2.5 py-0.5 rounded-lg">บัส Red Line (~¥1,500)</span>
               </div>
-              <p class="text-xs sm:text-sm text-slate-700">
-                นั่งรถไฟจาก Shimoyoshida → สุดสาย <b>Kawaguchiko (10 น. · ฟรี)</b> ➔ ขึ้นรถบัส <b>Red Line</b> แตะบัตร IC Card ไป <b>สวน Oishi Park (ป้าย 20 · ~25–30 น.)</b> · <i>ขากลับ 4 คนหารแท็กซี่กลับสถานีได้ (~คนละ ¥650)</i>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                นั่งรถไฟจาก Shimoyoshida → สุดสาย <b>Kawaguchiko (10 น. · ฟรี)</b> กินเส้นอุด้งโฮโต ➔ ขึ้นรถบัส <b>Red Line</b> ไป <b>สวน Oishi Park (ป้าย 20 · ~25–30 น.)</b> · <i>ขากลับ 4 คนหารแท็กซี่กลับสถานีได้ (~คนละ ¥650)</i>
               </p>
             </div>
           </div>
 
           <!-- Right Illustrated SVG Postcard -->
-          <div class="lg:col-span-5">
-            <div class="scrapbook-card overflow-hidden">
-              <svg viewBox="0 0 600 265" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
-                <rect width="600" height="265" fill="#E0F2FE"/>
-                <polygon points="180,195 365,30 550,195" fill="#3B82F6" stroke="#1E293B" stroke-width="2.5"/>
-                <polygon points="311,83 365,30 419,83 396,98 365,80 334,98" fill="#FFFFFF"/>
-                <rect x="0" y="195" width="600" height="70" fill="#0EA5E9"/>
-                <rect x="95" y="150" width="76" height="20" fill="#E11D48" stroke="#1E293B" stroke-width="2"/>
-                <polygon points="75,150 133,132 191,150" fill="#1E293B"/>
-                <rect x="103" y="114" width="60" height="18" fill="#E11D48" stroke="#1E293B" stroke-width="2"/>
-                <polygon points="85,114 133,96 181,114" fill="#1E293B"/>
-                <rect x="111" y="80" width="44" height="16" fill="#E11D48" stroke="#1E293B" stroke-width="2"/>
-                <polygon points="95,80 133,62 171,80" fill="#1E293B"/>
-                <line x1="133" y1="35" x2="133" y2="62" stroke="#F59E0B" stroke-width="4"/>
+          <div class="lg:col-span-5 flex flex-col">
+            <div class="scrapbook-card overflow-hidden flex-grow flex flex-col justify-between">
+              <svg viewBox="0 0 600 320" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
+                <rect width="600" height="320" fill="#E0F2FE"/>
+                <polygon points="180,235 365,35 550,235" fill="#3B82F6" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="311,99 365,35 419,99 396,118 365,96 334,118" fill="#FFFFFF"/>
+                <rect x="0" y="235" width="600" height="85" fill="#0EA5E9"/>
+                <rect x="95" y="182" width="76" height="22" fill="#E11D48" stroke="#1E293B" stroke-width="2"/>
+                <polygon points="75,182 133,160 191,182" fill="#1E293B"/>
+                <rect x="103" y="138" width="60" height="20" fill="#E11D48" stroke="#1E293B" stroke-width="2"/>
+                <polygon points="85,138 133,116 181,138" fill="#1E293B"/>
+                <rect x="111" y="96" width="44" height="18" fill="#E11D48" stroke="#1E293B" stroke-width="2"/>
+                <polygon points="95,96 133,74 171,96" fill="#1E293B"/>
+                <line x1="133" y1="42" x2="133" y2="74" stroke="#F59E0B" stroke-width="4"/>
               </svg>
-              <div class="p-3 bg-white">
-                <p class="font-heading font-bold text-sm text-slate-900">🗻 เจดีย์แดง 5 ชั้น & ทะเลสาบ Kawaguchiko</p>
-                <p class="text-xs text-slate-600 mt-0.5">ขากลับขึ้นรถไฟ Fuji Excursion รอบ 16:30–17:30 น. กลับ Shinjuku</p>
+              <div class="p-4 bg-white space-y-1">
+                <p class="font-heading font-bold text-base text-slate-900">🗻 เจดีย์แดง 5 ชั้น & ทะเลสาบ Kawaguchiko</p>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  เก็บครบทั้งจุดชมวิวเจดีย์แดง Chureito Pagoda และวิวฟูจิเต็มตาจากริมทะเลสาบ ก่อนขึ้นรถไฟ Fuji Excursion รอบ 16:30–17:30 น. กลับโตเกียว
+                </p>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- GOOGLE MAPS EMBED CARD (DAY 5) -->
-        <div class="scrapbook-card p-3.5 sm:p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <p class="font-heading font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
-              <span>🗺️📍</span>
-              <span>เส้นทาง Day 5: Shinjuku ➔ เจดีย์แดง (Shimoyoshida) ➔ สถานี Kawaguchiko ➔ สวน Oishi Park</span>
-            </p>
-            <a
-              href="https://www.google.com/maps/dir/?api=1&origin=Shinjuku+Station+Tokyo&destination=Oishi+Park+Fujikawaguchiko&waypoints=Chureito+Pagoda|Kawaguchiko+Station&travelmode=transit"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs border-2 border-slate-800 shadow-[2px_2px_0px_#1E293B] transition shrink-0"
-            >
-              <i class="fa-solid fa-up-right-from-square"></i>
-              <span>เปิดเส้นทางวันนี้ใน Google Maps App</span>
-            </a>
-          </div>
-          <div class="rounded-2xl overflow-hidden border-2 border-slate-800 bg-slate-100">
-            <iframe
-              class="map-embed-frame"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?saddr=Chureito+Pagoda+Fujiyoshida&daddr=Oishi+Park+Fujikawaguchiko&dirflg=r&output=embed"
-              title="แผนที่เส้นทาง Day 5 เจดีย์แดง ไปสวน Oishi Park"
-            ></iframe>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 9: DAY 6 TOKYO DISNEYLAND + GOOGLE MAPS ==================== -->
+    <!-- ==================== SLIDE 9: DAY 6 TOKYO DISNEYLAND ==================== -->
     <section class="slide-panel" data-title="9. Day 6 Disneyland" data-slide="8">
-      <div class="space-y-4">
+      <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-950 border border-slate-800 text-xs font-bold">
@@ -1150,11 +1424,11 @@
           </span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div class="lg:col-span-7 space-y-2.5">
-            <div class="scrapbook-card p-3.5 space-y-1.5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 space-y-3.5 flex flex-col justify-between">
+            <div class="scrapbook-card p-4 space-y-2">
               <div class="flex items-center justify-between">
-                <h3 class="font-heading font-bold text-base text-indigo-600">🌅 เช้า: ออก 07:15 น. ➔ ถึงหน้าปาร์คก่อน 08:30 น.</h3>
+                <h3 class="font-heading font-bold text-base sm:text-lg text-indigo-600">🌅 เช้า: ออก 07:15 น. ➔ ถึงหน้าปาร์คก่อน 08:30 น.</h3>
                 <span class="text-xs font-bold bg-sky-100 text-slate-900 border border-slate-800 px-2.5 py-0.5 rounded-lg">~40 นาที · ฟรี</span>
               </div>
               <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -1162,72 +1436,46 @@
               </p>
             </div>
 
-            <div class="scrapbook-card-accent p-3.5 space-y-1.5">
+            <div class="scrapbook-card-accent p-4 space-y-2">
               <div class="flex items-center justify-between">
-                <h3 class="font-heading font-bold text-base text-purple-700">🎢 ไฮไลต์ในปาร์ค (08:30 – 21:00 น.)</h3>
+                <h3 class="font-heading font-bold text-base sm:text-lg text-purple-700">🎢 ไฮไลต์ในปาร์ค (08:30 – 21:00 น.)</h3>
                 <span class="font-num text-xs font-bold bg-purple-100 text-purple-950 border border-slate-800 px-2.5 py-0.5 rounded-lg">ตั๋ว 1-Day ~฿2,452</span>
               </div>
-              <ul class="text-xs sm:text-sm text-slate-700 space-y-1">
-                <li>• <b>เข้าปาร์คแล้วรีบกด App:</b> สแกนตั๋วเข้าแอป Tokyo Disney Resort เพื่อกดบัตรคิว <i>Beauty and the Beast</i>, <i>Pooh's Hunny Hunt</i>, <i>Monsters, Inc.</i></li>
-                <li>• <b>โชว์ & พาเหรด:</b> ดูพาเหรดช่วงบ่าย + โชว์แสงสีเสียงและพลุหน้าปราสาทซินเดอเรลล่าช่วงค่ำ (กลับรถไฟสายเดิมถึงบ้าน ~22:00 น.)</li>
+              <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 leading-relaxed">
+                <li>• <b>เข้าปาร์คแล้วรีบกด App:</b> สแกนตั๋วเข้าแอป Tokyo Disney Resort เพื่อกดบัตรคิว <i>Enchanted Tale of Beauty and the Beast</i>, <i>Pooh's Hunny Hunt</i>, <i>Monsters, Inc.</i></li>
+                <li>• <b>โชว์ & พาเหรด:</b> ดูพาเหรดช่วงบ่าย + โชว์แสงสีเสียงและพลุหน้าปราสาทซินเดอเรลล่าช่วงค่ำ (กลับรถไฟสายเดิมถึงบ้านพัก ~22:00 น.)</li>
               </ul>
             </div>
           </div>
 
           <!-- Right Illustrated SVG Postcard -->
-          <div class="lg:col-span-5">
-            <div class="scrapbook-card overflow-hidden">
-              <svg viewBox="0 0 600 245" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
-                <rect width="600" height="245" fill="#EDE9FE"/>
-                <circle cx="150" cy="52" r="32" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
-                <circle cx="455" cy="48" r="28" stroke="#FB7185" stroke-width="3" stroke-dasharray="5 5" fill="none"/>
-                <rect x="210" y="135" width="180" height="90" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
-                <polygon points="222,135 234,75 246,135" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
-                <polygon points="282,135 300,32 318,135" fill="#2563EB" stroke="#1E293B" stroke-width="2.5"/>
-                <polygon points="354,135 366,75 378,135" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
-                <path d="M275 225 L275 185 A25 25 0 0 1 325 185 L325 225 Z" fill="#1E293B"/>
+          <div class="lg:col-span-5 flex flex-col">
+            <div class="scrapbook-card overflow-hidden flex-grow flex flex-col justify-between">
+              <svg viewBox="0 0 600 300" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
+                <rect width="600" height="300" fill="#EDE9FE"/>
+                <circle cx="150" cy="62" r="36" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+                <circle cx="455" cy="56" r="32" stroke="#FB7185" stroke-width="3" stroke-dasharray="5 5" fill="none"/>
+                <rect x="205" y="165" width="190" height="110" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="218,165 232,92 246,165" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+                <polygon points="280,165 300,38 320,165" fill="#2563EB" stroke="#1E293B" stroke-width="2.5"/>
+                <polygon points="354,165 368,92 382,165" fill="#3B82F6" stroke="#1E293B" stroke-width="2"/>
+                <path d="M273 275 L273 225 A27 27 0 0 1 327 225 L327 275 Z" fill="#1E293B"/>
               </svg>
-              <div class="p-3 bg-white">
-                <p class="font-heading font-bold text-sm text-slate-900">🏰 Tokyo Disneyland (วันอังคารคนน้อย)</p>
-                <p class="text-xs text-slate-600 mt-0.5">เลือกไปวันอังคารที่ 2 มี.ค. ลดเวลารอคิวเครื่องเล่นและถ่ายรูปหน้าปราสาทได้โล่ง</p>
+              <div class="p-4 bg-white space-y-1">
+                <p class="font-heading font-bold text-base text-slate-900">🏰 Tokyo Disneyland (วันอังคารคนน้อย)</p>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  เลือกไปวันอังคารที่ 2 มี.ค. ช่วยลดเวลารอคิวเครื่องเล่นและถ่ายรูปหน้าปราสาทซินเดอเรลล่าได้โล่งสบายตา
+                </p>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- GOOGLE MAPS EMBED CARD (DAY 6) -->
-        <div class="scrapbook-card p-3.5 sm:p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <p class="font-heading font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
-              <span>🗺️📍</span>
-              <span>เส้นทาง Day 6: JR Tabata ➔ JR Tokyo (เปลี่ยนสาย Keiyo Line) ➔ Maihama ➔ Tokyo Disneyland</span>
-            </p>
-            <a
-              href="https://www.google.com/maps/dir/?api=1&origin=Tabata+Station+Tokyo&destination=Tokyo+Disneyland&waypoints=Tokyo+Station|Maihama+Station&travelmode=transit"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs border-2 border-slate-800 shadow-[2px_2px_0px_#1E293B] transition shrink-0"
-            >
-              <i class="fa-solid fa-up-right-from-square"></i>
-              <span>เปิดเส้นทางวันนี้ใน Google Maps App</span>
-            </a>
-          </div>
-          <div class="rounded-2xl overflow-hidden border-2 border-slate-800 bg-slate-100">
-            <iframe
-              class="map-embed-frame"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?saddr=Tabata+Station+Tokyo&daddr=Tokyo+Disneyland&dirflg=r&output=embed"
-              title="แผนที่เส้นทาง Day 6 จาก JR Tabata ไป Tokyo Disneyland"
-            ></iframe>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 10: DAY 7 ASAKUSA, SKYTREE & FLY HOME + GOOGLE MAPS ==================== -->
+    <!-- ==================== SLIDE 10: DAY 7 ASAKUSA, SKYTREE & FLY HOME ==================== -->
     <section class="slide-panel" data-title="10. Day 7 อาซากุสะ & บินกลับ" data-slide="9">
-      <div class="space-y-4">
+      <div class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-950 border border-slate-800 text-xs font-bold">
@@ -1240,89 +1488,63 @@
           </span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div class="lg:col-span-7 space-y-2.5">
-            <div class="scrapbook-card p-3.5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7 space-y-3 flex flex-col justify-between">
+            <div class="scrapbook-card p-4">
               <div class="flex items-center justify-between mb-1">
                 <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 border border-slate-400 text-slate-900 font-num font-bold text-xs">10:00 น. · ฝากกระเป๋า</span>
                 <span class="font-num text-xs font-bold text-slate-600">1 ป้าย · ¥150</span>
               </div>
-              <h3 class="font-heading font-bold text-base text-slate-900">เช็กเอาต์ ➔ ฝากกระเป๋าที่สถานี JR Nippori</h3>
-              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+              <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">เช็กเอาต์ ➔ ฝากกระเป๋าที่สถานี JR Nippori</h3>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
                 เช็กเอาต์ก่อน <b>10:00 น.</b> ➔ นั่ง JR Yamanote <b>1 ป้าย (~3 น. · ¥150)</b> ลงสถานี <b>JR Nippori</b> ฝากกระเป๋าใหญ่ที่ตู้ Coin Locker ใกล้ทางเข้า Keisei Nippori
               </p>
             </div>
 
-            <div class="scrapbook-card p-3.5">
+            <div class="scrapbook-card p-4">
               <div class="flex items-center justify-between mb-1">
                 <span class="px-2.5 py-0.5 rounded-lg bg-rose-500 text-white font-num font-bold text-xs">10:45 – 14:30 น.</span>
                 <span class="text-xs font-bold text-rose-600">เที่ยวชิลตัวเปล่า</span>
               </div>
-              <h3 class="font-heading font-bold text-base text-slate-900">🏮 วัดโคมแดง Asakusa (Senso-ji) & Tokyo Skytree</h3>
-              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+              <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">🏮 วัดโคมแดง Asakusa (Senso-ji) & Tokyo Skytree</h3>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
                 ถ่ายรูปโคมแดงยักษ์ Kaminarimon ไหว้พระ <b>วัด Senso-ji</b> ชิมขนมถนน Nakamise-dori ➔ เดินข้ามสะพานไปถ่ายรูปคู่ <b>Tokyo Skytree</b> และกินมื้อเที่ยง/ซื้อของฝากที่ห้าง Tokyo Solamachi
               </p>
             </div>
 
-            <div class="scrapbook-card-accent p-3.5">
+            <div class="scrapbook-card-accent p-4">
               <div class="flex items-center justify-between mb-1">
                 <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-num font-bold text-xs">15:00 – 16:30 น.</span>
                 <span class="font-num text-xs font-bold text-indigo-700">36 นาที · ¥2,470</span>
               </div>
-              <h3 class="font-heading font-bold text-base text-slate-900">🚄 Keisei Skyliner ตรงสู่สนามบินนาริตะ (NRT)</h3>
-              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+              <h3 class="font-heading font-bold text-base sm:text-lg text-slate-900">🚄 Keisei Skyliner ตรงสู่สนามบินนาริตะ (NRT)</h3>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
                 <b>15:00 น.:</b> รับกระเป๋าที่สถานี <b>Nippori</b> ➔ ขึ้นรถไฟด่วน <b>Keisei Skyliner</b> วิ่งตรง <b>36 นาที</b> ถึงสนามบินนาริตะ <b>(~16:30 น.)</b> ก่อนบินกลับ <b>19:00 น.</b>
               </p>
             </div>
           </div>
 
           <!-- Right Illustrated SVG Postcard -->
-          <div class="lg:col-span-5">
-            <div class="scrapbook-card overflow-hidden">
-              <svg viewBox="0 0 600 250" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
-                <rect width="600" height="250" fill="#FFF1F2"/>
-                <polygon points="85,65 215,35 345,65" fill="#1E293B"/>
-                <rect x="105" y="65" width="220" height="16" fill="#E11D48"/>
-                <rect x="115" y="81" width="16" height="145" fill="#E11D48"/>
-                <rect x="299" y="81" width="16" height="145" fill="#E11D48"/>
-                <ellipse cx="215" cy="130" rx="44" ry="52" fill="#DC2626" stroke="#1E293B" stroke-width="2.5"/>
-                <text x="215" y="138" font-family="sans-serif" font-size="24" font-weight="bold" fill="#1E293B" text-anchor="middle">雷門</text>
-                <polygon points="445,225 462,70 478,70 495,225" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
-                <line x1="470" y1="15" x2="470" y2="70" stroke="#0284C7" stroke-width="4"/>
+          <div class="lg:col-span-5 flex flex-col">
+            <div class="scrapbook-card overflow-hidden flex-grow flex flex-col justify-between">
+              <svg viewBox="0 0 600 300" class="w-full h-auto border-b-2 border-slate-800" xmlns="http://www.w3.org/2000/svg">
+                <rect width="600" height="300" fill="#FFF1F2"/>
+                <polygon points="80,78 215,42 350,78" fill="#1E293B"/>
+                <rect x="102" y="78" width="226" height="18" fill="#E11D48"/>
+                <rect x="112" y="96" width="18" height="174" fill="#E11D48"/>
+                <rect x="300" y="96" width="18" height="174" fill="#E11D48"/>
+                <ellipse cx="215" cy="156" rx="48" ry="58" fill="#DC2626" stroke="#1E293B" stroke-width="2.5"/>
+                <text x="215" y="166" font-family="sans-serif" font-size="26" font-weight="bold" fill="#1E293B" text-anchor="middle">雷門</text>
+                <polygon points="445,270 464,84 480,84 499,270" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+                <line x1="472" y1="18" x2="472" y2="84" stroke="#0284C7" stroke-width="4"/>
               </svg>
-              <div class="p-3 bg-white">
-                <p class="font-heading font-bold text-sm text-slate-900">🏮 วัดโคมแดง Senso-ji & Tokyo Skytree</p>
-                <p class="text-xs text-slate-600 mt-0.5">เก็บตกของฝากครบจบในที่เดียวก่อนนั่ง Skyliner ไปสนามบิน</p>
+              <div class="p-4 bg-white space-y-1">
+                <p class="font-heading font-bold text-base text-slate-900">🏮 วัดโคมแดง Senso-ji & Tokyo Skytree</p>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  เก็บตกของฝากครบจบในที่เดียวก่อนกลับมารับกระเป๋าที่ Nippori แล้วนั่ง Skyliner ตรงสู่สนามบินนาริตะแบบไม่รีบ
+                </p>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- GOOGLE MAPS EMBED CARD (DAY 7) -->
-        <div class="scrapbook-card p-3.5 sm:p-4 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <p class="font-heading font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
-              <span>🗺️📍</span>
-              <span>เส้นทาง Day 7: Tabata ➔ ฝากกระเป๋า Nippori ➔ วัดโคมแดง Asakusa ➔ Skytree ➔ สนามบินนาริตะ (NRT)</span>
-            </p>
-            <a
-              href="https://www.google.com/maps/dir/?api=1&origin=Tabata+Station+Tokyo&destination=Narita+International+Airport&waypoints=Nippori+Station|Senso-ji+Temple|Tokyo+Skytree|Nippori+Station&travelmode=transit"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs border-2 border-slate-800 shadow-[2px_2px_0px_#1E293B] transition shrink-0"
-            >
-              <i class="fa-solid fa-up-right-from-square"></i>
-              <span>เปิดเส้นทางวันนี้ใน Google Maps App</span>
-            </a>
-          </div>
-          <div class="rounded-2xl overflow-hidden border-2 border-slate-800 bg-slate-100">
-            <iframe
-              class="map-embed-frame"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              src="https://maps.google.com/maps?saddr=Senso-ji+Asakusa+Tokyo&daddr=Narita+International+Airport&dirflg=r&output=embed"
-              title="แผนที่เส้นทาง Day 7 จาก Asakusa ไปสนามบินนาริตะ"
-            ></iframe>
           </div>
         </div>
       </div>
@@ -1461,24 +1683,166 @@
           </div>
 
           <div class="md:col-span-2 scrapbook-card-accent p-4 space-y-2">
-            <h3 class="font-heading font-bold text-base text-indigo-700">📋 เช็กลิสต์เตรียมตัว & งบเผื่อฉุกเฉิน (กดติ๊กเช็กได้)</h3>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-heading font-bold text-base text-indigo-700">📌 สรุปเดดไลน์สำคัญช่วงเตรียมจอง</h3>
+              <button onclick="goToSlide(12)" class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold border-2 border-slate-800 shadow-[2px_2px_0px_#1E293B] transition">
+                ไปหน้า Checklist & งบเผื่อฉุกเฉิน ➔
+              </button>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
-              <label class="flex items-start gap-2 p-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-slate-300 cursor-pointer">
-                <input type="checkbox" class="mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
-                <span><b>พาสปอร์ตตัวจริง</b> (อายุคงเหลือ > 6 เดือน ณ 3 มี.ค. 2027) + ส่งหน้าพาสปอร์ตให้โฮสต์ญี่ปุ่น</span>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-300">
+                <b>23 ก.พ. 2027 (23:55 น.):</b> เช็กอินออนไลน์เที่ยวบินขาไป (ล่วงหน้า 24 ชม.) + กรอก Visit Japan Web ให้ครบ 4 คน
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-300">
+                <b>24 ก.พ. 2027 (20:30 น.):</b> พร้อมกันที่สนามบินสุวรรณภูมิ โหลดกระเป๋า ผ่าน ตม. เตรียมขึ้นเครื่อง 23:55 น.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: CHECKLIST & EMERGENCY / OUT-OF-BUDGET EXPENSES ==================== -->
+    <section class="slide-panel" data-title="13. Checklist & งบฉุกเฉิน" data-slide="12">
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-950 border border-slate-800 text-xs font-bold">
+              Final Pre-Trip Slide · เตรียมตัวก่อนบิน & ค่าใช้จ่ายนอกงบ
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Checklist เตรียมตัว & งบเผื่อฉุกเฉิน (นอกเหนือจาก ฿31,025) 🎒</h2>
+          </div>
+          <span class="text-xs font-bold bg-emerald-100 text-emerald-950 border-2 border-slate-800 px-3 py-1.5 rounded-xl shadow-[2px_2px_0px_#10B981]">
+            💰 กองกลางเก็บทุกเดือนพร้อมใช้ · รอกดโปร 15 ธ.ค. นี้!
+          </span>
+        </div>
+
+        <!-- Action Items Banner after Presentation -->
+        <div class="rounded-2xl bg-amber-50 border-2 border-slate-800 p-3.5 shadow-[3px_3px_0px_#F59E0B] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-start sm:items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-xl bg-amber-400 text-slate-900 border border-slate-800 font-heading font-bold text-xs shrink-0">🎯 สรุปหลังพรีเซนต์</span>
+            <p class="text-xs sm:text-sm text-slate-800 font-medium">
+              <b>1) 15 ธ.ค. 2026:</b> กดซื้อ JR Wide Pass (฿2,905) + กระเช้า GALA (฿898) ด้วยโค้ด <b>VISABAY20</b> · <b>2) ก่อน 28 ม.ค. 2027:</b> โหวตเคาะบ้านพักโตเกียวให้เรียบร้อย
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left: Interactive 4-Person Preparation Checklist -->
+          <div class="lg:col-span-6 scrapbook-card p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading font-bold text-base sm:text-lg text-indigo-700">
+                ✅ Checklist เตรียมตัวของทั้ง 4 คน (กดติ๊กเช็กได้)
+              </h3>
+              <span id="checklistProgressText" class="font-num text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-900 border border-slate-800">
+                0 / 5 รายการ
+              </span>
+            </div>
+
+            <div id="prepChecklistContainer" class="space-y-2.5 text-xs sm:text-sm">
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-300 cursor-pointer transition">
+                <input type="checkbox" onchange="updateChecklistProgress()" class="prep-chk mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
+                <div>
+                  <p class="font-bold text-slate-900">1. ส่งรูปหน้าพาสปอร์ต & เช็กวันหมดอายุ (เหลือเกิน 6 เดือน)</p>
+                  <p class="text-xs text-slate-600 mt-0.5">รวบรวมข้อมูลทั้ง 4 คนไว้ส่งให้โฮสต์บ้านพักโตเกียวตามกฎหมายญี่ปุ่น</p>
+                </div>
               </label>
-              <label class="flex items-start gap-2 p-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-slate-300 cursor-pointer">
-                <input type="checkbox" class="mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
-                <span><b>Visit Japan Web QR Code</b> (ลงทะเบียนล่วงหน้า 1 สัปดาห์)</span>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-300 cursor-pointer transition">
+                <input type="checkbox" onchange="updateChecklistProgress()" class="prep-chk mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
+                <div>
+                  <p class="font-bold text-slate-900">2. โหลด 3 แอปสำคัญติดมือถือ: Visit Japan Web · Disney · Suica</p>
+                  <p class="text-xs text-slate-600 mt-0.5">ลงทะเบียน QR ตม./ศุลกากรล่วงหน้า และเพิ่มบัตร IC Card (Suica/ICOCA) ใน Apple/Google Wallet</p>
+                </div>
               </label>
-              <label class="flex items-start gap-2 p-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-slate-300 cursor-pointer">
-                <input type="checkbox" class="mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
-                <span><b>บัตร IC Card (ICOCA / Suica)</b> + เงินเติมบัตร + ประกันเดินทาง & eSIM (~฿500–฿800)</span>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-300 cursor-pointer transition">
+                <input type="checkbox" onchange="updateChecklistProgress()" class="prep-chk mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
+                <div>
+                  <p class="font-bold text-slate-900">3. เตรียมชุดกันหนาวอากาศ 0°C – 10°C (บนลานหิมะ GALA ติดลบ)</p>
+                  <p class="text-xs text-slate-600 mt-0.5">Heattech (Extra Warm), เสื้อโค้ทกันลม, ถุงเท้าหนา, หมวกไหมพรม, แว่นกันแดดสะท้อนหิมะ & แผ่นแปะร้อน Kairo</p>
+                </div>
               </label>
-              <label class="flex items-start gap-2 p-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-slate-300 cursor-pointer">
-                <input type="checkbox" class="mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
-                <span><b>เสื้อกันหนาว Heattech + งบเช่าบูท/ถุงมือ GALA</b> (~¥2,500–¥4,000 / คน)</span>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-300 cursor-pointer transition">
+                <input type="checkbox" onchange="updateChecklistProgress()" class="prep-chk mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
+                <div>
+                  <p class="font-bold text-slate-900">4. ประกันเดินทาง + อินเทอร์เน็ต (eSIM / Pocket WiFi)</p>
+                  <p class="text-xs text-slate-600 mt-0.5">ซื้อประกันเดินทางที่ครอบคลุมกิจกรรมบนลานหิมะและไฟลต์ดีเลย์</p>
+                </div>
               </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-300 cursor-pointer transition">
+                <input type="checkbox" onchange="updateChecklistProgress()" class="prep-chk mt-0.5 w-4 h-4 accent-indigo-600 rounded" />
+                <div>
+                  <p class="font-bold text-slate-900">5. ยาประจำตัว · ลิปมัน · ครีมทาผิว & ปลั๊กแปลงขาแบน (Type A)</p>
+                  <p class="text-xs text-slate-600 mt-0.5">อากาศปลาย ก.พ. แห้งมาก ควรพกยาแก้แพ้ ยาแก้ปวด และปลั๊กพ่วงสำหรับชาร์จมือถือ/พาวเวอร์แบงก์</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Right: Out-of-Budget / Emergency Contingency Table -->
+          <div class="lg:col-span-6 scrapbook-card-accent p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading font-bold text-base sm:text-lg text-rose-600">
+                🧾 งบเผื่อฉุกเฉิน & ค่าใช้จ่ายนอกงบ (เตรียมแยกส่วนตัว)
+              </h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-950 border border-slate-800">
+                ไม่รวมใน ฿31,025
+              </span>
+            </div>
+
+            <div class="overflow-hidden rounded-2xl border-2 border-slate-800">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-slate-800 text-white">
+                    <th class="py-2.5 px-3 font-bold">รายการเผื่อจ่ายหน้างาน</th>
+                    <th class="py-2.5 px-3 text-right font-bold">ประมาณการ / คน</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="py-2.5 px-3">
+                      <p class="font-bold text-slate-900">🍜 ค่าอาหาร คาเฟ่ & ขนมตลอด 7 วัน</p>
+                      <p class="text-[11px] text-slate-500">เฉลี่ยวันละ ~¥4,500–¥6,500 (฿1,000–฿1,500/วัน)</p>
+                    </td>
+                    <td class="py-2.5 px-3 text-right font-num font-bold text-slate-900 whitespace-nowrap">฿7,000 – ฿10,500</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3">
+                      <p class="font-bold text-slate-900">👢 ค่าเช่ารองเท้าบูท & ถุงมือที่ GALA Yuzawa</p>
+                      <p class="text-[11px] text-slate-500">บัตร ฿898 รวมเฉพาะกระเช้า (โชว์ JR Pass ลดค่าเช่า 10%)</p>
+                    </td>
+                    <td class="py-2.5 px-3 text-right font-num font-bold text-slate-900 whitespace-nowrap">฿600 – ฿900</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3">
+                      <p class="font-bold text-slate-900">🧳 ตู้ล็อกเกอร์ฝากกระเป๋าใหญ่ที่ JR Nippori (Day 7)</p>
+                      <p class="text-[11px] text-slate-500">ตู้ไซส์ใหญ่ใบละ ~¥800–¥900 ก่อนไปเดิน Asakusa</p>
+                    </td>
+                    <td class="py-2.5 px-3 text-right font-num font-bold text-slate-900 whitespace-nowrap">~฿200 / ใบ</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3">
+                      <p class="font-bold text-slate-900">🛡️ ประกันการเดินทาง + eSIM ญี่ปุ่น 7–8 วัน</p>
+                      <p class="text-[11px] text-slate-500">ซื้อออนไลน์ล่วงหน้าก่อนวันเดินทาง 1–2 สัปดาห์</p>
+                    </td>
+                    <td class="py-2.5 px-3 text-right font-num font-bold text-slate-900 whitespace-nowrap">฿550 – ฿800</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3">
+                      <p class="font-bold text-slate-900">🚕 เงินสำรองฉุกเฉิน / แท็กซี่หาร 4 / ค่าเข้าปราสาท</p>
+                      <p class="text-[11px] text-slate-500">เช่น แท็กซี่จาก Oishi Park กลับสถานี Kawaguchiko</p>
+                    </td>
+                    <td class="py-2.5 px-3 text-right font-num font-bold text-slate-900 whitespace-nowrap">~฿1,500 – ฿2,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-400 text-xs text-emerald-950">
+              💡 <b>สรุปภาพรวมเงินเตรียมตัว:</b> ค่าตั๋ว+ที่พัก+รถไฟหลัก <b>฿31,025</b> + ค่ากินและค่าใช้จ่ายหน้างานอีกประมาณ <b>฿10,000 – ฿14,000</b> (ยังไม่รวมงบช้อปปิ้งส่วนตัว) คุมงบทั้งทริปให้อยู่ใน <b>~41,000 – 45,000 บาท/คน</b> ได้สบายครับ!
             </div>
           </div>
         </div>
@@ -1487,361 +1851,369 @@
 
   </main>
 
-  <!-- BOTTOM SLIDE CONTROLLER BAR -->
-  <footer class="sticky bottom-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-slate-800 py-3 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+  <!-- BOTTOM SLIDE CONTROLLER FOOTER -->
+  <footer class="sticky bottom-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
       <button
         id="prevSlideBtn"
         onclick="changeSlide(-1)"
-        class="px-4 sm:px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-900 border-2 border-slate-800 font-bold text-sm shadow-[2px_2px_0px_#1E293B] transition flex items-center gap-2"
+        class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-40 text-slate-900 border-2 border-slate-800 text-xs sm:text-sm font-bold shadow-[2px_2px_0px_#1E293B] transition flex items-center gap-1.5"
       >
-        <i class="fa-solid fa-chevron-left text-xs"></i>
+        <i class="fa-solid fa-chevron-left"></i>
         <span>ก่อนหน้า</span>
       </button>
 
-      <div id="slideDots" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+      <div id="bottomDotContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
         <!-- Populated by JS -->
       </div>
 
       <button
         id="nextSlideBtn"
         onclick="changeSlide(1)"
-        class="px-4 sm:px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none text-white border-2 border-slate-800 font-bold text-sm shadow-[2px_2px_0px_#1E293B] transition flex items-center gap-2"
+        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white border-2 border-slate-800 text-xs sm:text-sm font-bold shadow-[2px_2px_0px_#1E293B] transition flex items-center gap-1.5"
       >
         <span>ถัดไป</span>
-        <i class="fa-solid fa-chevron-right text-xs"></i>
+        <i class="fa-solid fa-chevron-right"></i>
       </button>
     </div>
   </footer>
 
+  <!-- INTERACTIVE PRESENTATION & DATA LOGIC -->
   <script>
-    // ==================== 1. LIVE FLIGHT COUNTDOWN (FEB 24, 2027 23:55 BKK) ====================
+    // 1. LIVE FLIGHT COUNTDOWN (Target: Feb 24, 2027 23:55:00 Bangkok Time UTC+7)
+    const FLIGHT_DEPARTURE_MS = new Date('2027-02-24T23:55:00+07:00').getTime();
+
     function updateFlightCountdown() {
-      const flightTime = new Date('2027-02-24T23:55:00+07:00').getTime();
       const now = Date.now();
-      const diff = Math.max(0, flightTime - now);
+      const diff = FLIGHT_DEPARTURE_MS - now;
+
+      const dEl = document.getElementById('cdDays');
+      const hEl = document.getElementById('cdHours');
+      const mEl = document.getElementById('cdMinutes');
+      const sEl = document.getElementById('cdSeconds');
+      const headEl = document.getElementById('headerCountdownDays');
+
+      if (diff <= 0) {
+        if (dEl) dEl.textContent = '0';
+        if (hEl) hEl.textContent = '00';
+        if (mEl) mEl.textContent = '00';
+        if (sEl) sEl.textContent = '00';
+        if (headEl) headEl.textContent = '0';
+        return;
+      }
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const minutes = Math.floor((diff / (1000 * 60)) % 60);
       const seconds = Math.floor((diff / 1000) % 60);
 
-      const elDays = document.getElementById('cdDays');
-      const elHours = document.getElementById('cdHours');
-      const elMinutes = document.getElementById('cdMinutes');
-      const elSeconds = document.getElementById('cdSeconds');
-      const elHeaderDays = document.getElementById('headerCountdownDays');
-
-      if (elDays) elDays.textContent = String(days);
-      if (elHours) elHours.textContent = String(hours).padStart(2, '0');
-      if (elMinutes) elMinutes.textContent = String(minutes).padStart(2, '0');
-      if (elSeconds) elSeconds.textContent = String(seconds).padStart(2, '0');
-      if (elHeaderDays) elHeaderDays.textContent = String(days);
+      if (dEl) dEl.textContent = days;
+      if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+      if (mEl) mEl.textContent = String(minutes).padStart(2, '0');
+      if (sEl) sEl.textContent = String(seconds).padStart(2, '0');
+      if (headEl) headEl.textContent = days;
     }
 
-    // ==================== 2. SLIDE NAVIGATION & SWIPE ====================
+    // 2. SLIDE DECK NAVIGATION STATE (13 SLIDES)
     const slides = Array.from(document.querySelectorAll('.slide-panel'));
-    const navPillsContainer = document.getElementById('slideNavPills');
-    const dotsContainer = document.getElementById('slideDots');
-    const counterBadge = document.getElementById('slideCounterBadge');
-    const progressBar = document.getElementById('topProgressBar');
-    const prevBtn = document.getElementById('prevSlideBtn');
-    const nextBtn = document.getElementById('nextSlideBtn');
+    let currentSlideIdx = 0;
 
-    let currentSlideIndex = 0;
+    function initNavigationUI() {
+      const navPills = document.getElementById('slideNavPills');
+      const dotContainer = document.getElementById('bottomDotContainer');
+      navPills.innerHTML = '';
+      dotContainer.innerHTML = '';
 
-    function initNavigation() {
       slides.forEach((slide, idx) => {
-        const title = slide.getAttribute('data-title') || `หน้า ${idx + 1}`;
-
+        const label = slide.getAttribute('data-title') || `Slide ${idx + 1}`;
         const pill = document.createElement('button');
-        pill.textContent = title;
-        pill.className = 'nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap';
+        pill.textContent = label;
+        pill.className = 'nav-pill px-2.5 py-1 rounded-xl text-xs font-bold whitespace-nowrap border transition';
         pill.onclick = () => goToSlide(idx);
-        navPillsContainer.appendChild(pill);
+        navPills.appendChild(pill);
 
         const dot = document.createElement('button');
-        dot.setAttribute('aria-label', title);
-        dot.className = 'slide-dot h-2.5 rounded-full transition-all duration-300';
+        dot.title = label;
+        dot.className = 'slide-dot h-2.5 rounded-full transition-all border border-slate-800';
         dot.onclick = () => goToSlide(idx);
-        dotsContainer.appendChild(dot);
+        dotContainer.appendChild(dot);
       });
 
-      renderTokyoOptions();
-      renderBudgetTable();
-      updateSlideUI();
-      updateFlightCountdown();
-      setInterval(updateFlightCountdown, 1000);
+      renderSlideState();
     }
 
-    function goToSlide(index) {
-      if (index < 0 || index >= slides.length) return;
-      currentSlideIndex = index;
-      updateSlideUI();
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      currentSlideIdx = idx;
+      renderSlideState();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function changeSlide(delta) {
-      goToSlide(currentSlideIndex + delta);
+      goToSlide(currentSlideIdx + delta);
     }
 
-    function updateSlideUI() {
+    function renderSlideState() {
       slides.forEach((slide, idx) => {
-        slide.classList.toggle('active', idx === currentSlideIndex);
+        slide.classList.toggle('active', idx === currentSlideIdx);
       });
 
-      const pills = navPillsContainer.querySelectorAll('.nav-pill');
+      const pills = document.querySelectorAll('.nav-pill');
       pills.forEach((pill, idx) => {
-        if (idx === currentSlideIndex) {
-          pill.className = 'nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white border border-slate-800 shadow-[2px_2px_0px_#1E293B] whitespace-nowrap transition';
-          pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        if (idx === currentSlideIdx) {
+          pill.className = 'nav-pill px-2.5 py-1 rounded-xl text-xs font-bold whitespace-nowrap bg-indigo-600 text-white border-2 border-slate-800 shadow-[2px_2px_0px_#1E293B] transition';
+          pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         } else {
-          pill.className = 'nav-pill shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-sky-100 whitespace-nowrap transition';
+          pill.className = 'nav-pill px-2.5 py-1 rounded-xl text-xs font-semibold whitespace-nowrap bg-white hover:bg-sky-50 text-slate-700 border border-slate-300 transition';
         }
       });
 
-      const dots = dotsContainer.querySelectorAll('.slide-dot');
+      const dots = document.querySelectorAll('.slide-dot');
       dots.forEach((dot, idx) => {
-        if (idx === currentSlideIndex) {
-          dot.className = 'slide-dot h-2.5 w-6 rounded-full bg-indigo-600 border border-slate-800 transition-all duration-300';
+        if (idx === currentSlideIdx) {
+          dot.className = 'slide-dot h-2.5 w-7 rounded-full bg-indigo-600 border border-slate-800 transition-all';
         } else {
-          dot.className = 'slide-dot h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300';
+          dot.className = 'slide-dot h-2.5 w-2.5 rounded-full bg-slate-200 hover:bg-slate-400 border border-slate-500 transition-all';
         }
       });
 
-      const numStr = String(currentSlideIndex + 1).padStart(2, '0');
+      const numStr = String(currentSlideIdx + 1).padStart(2, '0');
       const totalStr = String(slides.length).padStart(2, '0');
-      counterBadge.textContent = `${numStr} / ${totalStr}`;
+      document.getElementById('slideCounterBadge').textContent = `${numStr} / ${totalStr}`;
+      document.getElementById('topProgressBar').style.width = `${((currentSlideIdx + 1) / slides.length) * 100}%`;
 
-      const pct = ((currentSlideIndex + 1) / slides.length) * 100;
-      progressBar.style.width = `${pct}%`;
-
-      prevBtn.disabled = currentSlideIndex === 0;
-      nextBtn.disabled = currentSlideIndex === slides.length - 1;
+      document.getElementById('prevSlideBtn').disabled = currentSlideIdx === 0;
+      document.getElementById('nextSlideBtn').disabled = currentSlideIdx === slides.length - 1;
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       if (e.key === 'ArrowRight') changeSlide(1);
       if (e.key === 'ArrowLeft') changeSlide(-1);
     });
 
-    let touchStartX = 0;
-    let touchEndX = 0;
-    const viewport = document.getElementById('slideViewport');
-    viewport.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    viewport.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].screenX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 60) {
-        if (diff > 0) changeSlide(1);
-        else changeSlide(-1);
-      }
-    }, { passive: true });
-
-    // ==================== 3. TOKYO STAY VOTING BOARD ====================
-    const tokyoOptions = [
+    // 3. TOKYO ACCOMMODATION VOTING BOARD (LOCALSTORAGE)
+    const STORAGE_KEY_STAYS = 'jp2027_tokyo_stays_v5';
+    const defaultTokyoStays = [
       {
         id: 'tabata-house',
-        badge: 'จองสำรองไว้แล้ว · รหัส HM92RYB35B',
-        name: 'บ้านเช่าทั้งหลัง 55 ตร.ม. ใกล้ JR Tabata (โฮสต์ Shingo)',
+        name: 'ตัวเต็ง #1: บ้านใหม่เช่าทั้งหลัง 55 ตร.ม. ย่าน Higashitabata (จองสำรองแล้ว)',
+        code: 'รหัส HM92RYB35B · โฮสต์ Shingo · ตัดบัตร 20 ม.ค. / ยกเลิกฟรีก่อน 28 ม.ค. 2027',
         totalThb: 28915,
-        usdText: '$850.03 USD',
-        specs: '4 เตียง · 1.5 ห้องน้ำ · โต๊ะกินข้าว & ครัวทำชาบู · เครื่องซัก-อบผ้า · เดิน 5 นาทีถึง JR Tabata (Ueno 6 น. / Shinjuku 17 น.) · ยกเลิกฟรีก่อน 28 ม.ค. 2027',
+        usdNote: '$850.03 USD',
+        note: 'เดิน 5 นาทีจากสถานี JR Tabata (สาย Yamanote) · พักได้สูงสุด 6 คน · มีครัวและพื้นที่ส่วนกลางกว้าง',
         votes: 1,
-        isBackup: true,
+        isReserved: true
       },
       {
-        id: 'skytree-west',
-        badge: 'ตัวเลือกเทียบ #2 · มีลิฟต์',
-        name: 'Sky-tree West, Azumabashi (43 ตร.ม.)',
-        totalThb: 29255,
-        usdText: '$861 USD',
-        specs: '4 เตียงเดี่ยว · ตึกใหม่มีลิฟต์ขนกระเป๋าสบาย · รีวิว 5.0 ดาว · ใกล้รถไฟใต้ดิน Asakusa',
+        id: 'ueno-hotel-opt',
+        name: 'ตัวเลือกเปรียบเทียบ #2: โรงแรมโซน Ueno / Okachimachi (2 ห้อง Twin)',
+        code: 'รอเพื่อนเสนอราคา / ลิงก์เพิ่มเติมก่อน 28 ม.ค. 2027',
+        totalThb: 31500,
+        usdNote: '~฿31,500 รวม 4 คืน',
+        note: 'ใกล้ตลาด Ameyoko และต้นทางชินคันเซ็นไป GALA / Skyliner ไปนาริตะ (เพิ่มงบจากส่วนต่าง ~฿646/คน)',
         votes: 0,
-        isBackup: false,
-      },
+        isReserved: false
+      }
     ];
 
-    function renderTokyoOptions() {
-      const container = document.getElementById('tokyoOptionsList');
-      container.innerHTML = '';
+    let tokyoStays = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_STAYS);
+      tokyoStays = saved ? JSON.parse(saved) : defaultTokyoStays;
+    } catch (err) {
+      tokyoStays = defaultTokyoStays;
+    }
 
-      tokyoOptions.forEach((opt) => {
-        const perPerson = Math.round(opt.totalThb / 4);
+    function saveAndRenderStays() {
+      try {
+        localStorage.setItem(STORAGE_KEY_STAYS, JSON.stringify(tokyoStays));
+      } catch (e) {}
+
+      const listEl = document.getElementById('tokyoOptionsList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      tokyoStays.forEach((stay, idx) => {
+        const perPerson = Math.round(stay.totalThb / 4);
         const card = document.createElement('div');
-        card.className = opt.isBackup
-          ? 'p-4 rounded-2xl bg-sky-50 border-2 border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3'
-          : 'p-4 rounded-2xl bg-slate-50 border-2 border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+        card.className = stay.isReserved
+          ? 'rounded-2xl bg-indigo-50/70 border-2 border-slate-800 p-4 shadow-[3px_3px_0px_#6366F1]'
+          : 'rounded-2xl bg-white border-2 border-slate-800 p-4 shadow-[2px_2px_0px_#CBD5E1]';
 
         card.innerHTML = `
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg border border-slate-800 ${opt.isBackup ? 'bg-indigo-600 text-white' : 'bg-amber-200 text-slate-900'}">
-                ${opt.badge}
-              </span>
-              <span class="font-num text-xs font-bold text-slate-900">
-                ${opt.usdText ? opt.usdText + ' · ' : ''}฿${opt.totalThb.toLocaleString()} (ตกคนละ ฿${perPerson.toLocaleString()})
-              </span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${stay.isReserved ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-800'}">
+                  ${stay.isReserved ? '⭐ จองสำรองไว้แล้ว' : `ตัวเลือก #${idx + 1}`}
+                </span>
+                <span class="text-[11px] font-semibold text-slate-600">${stay.code}</span>
+              </div>
+              <h4 class="font-heading font-bold text-sm sm:text-base text-slate-900">${stay.name}</h4>
+              <p class="text-xs text-slate-700">${stay.note}</p>
             </div>
-            <h4 class="font-heading font-bold text-sm sm:text-base text-slate-900">${opt.name}</h4>
-            <p class="text-xs text-slate-700 leading-relaxed">${opt.specs}</p>
-          </div>
-          <div class="shrink-0 flex items-center gap-2 self-end sm:self-center">
-            <button
-              onclick="voteTokyoOption('${opt.id}')"
-              class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-100 border-2 border-slate-800 text-slate-900 font-bold text-xs shadow-[2px_2px_0px_#1E293B] transition flex items-center gap-1.5"
-            >
-              <i class="fa-solid fa-thumbs-up text-indigo-600"></i>
-              <span>โหวต (${opt.votes})</span>
-            </button>
+
+            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200">
+              <div class="text-left sm:text-right">
+                <p class="font-num font-extrabold text-lg text-slate-900">฿${perPerson.toLocaleString()} <span class="text-xs font-normal text-slate-500">/ คน</span></p>
+                <p class="text-[11px] text-slate-600">รวม 4 คืน: ฿${stay.totalThb.toLocaleString()} (${stay.usdNote})</p>
+              </div>
+              <button
+                onclick="voteTokyoStay('${stay.id}')"
+                class="px-3.5 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-950 border-2 border-slate-800 font-bold text-xs shadow-[2px_2px_0px_#1E293B] transition flex items-center gap-1.5"
+              >
+                <span>👍 โหวต (${stay.votes})</span>
+              </button>
+            </div>
           </div>
         `;
-        container.appendChild(card);
+        listEl.appendChild(card);
       });
     }
 
-    function voteTokyoOption(id) {
-      const target = tokyoOptions.find((o) => o.id === id);
+    function voteTokyoStay(id) {
+      const target = tokyoStays.find((s) => s.id === id);
       if (target) {
         target.votes += 1;
-        renderTokyoOptions();
+        saveAndRenderStays();
       }
     }
 
-    function addTokyoStayOption(e) {
-      e.preventDefault();
+    function addTokyoStayOption(event) {
+      event.preventDefault();
       const nameInput = document.getElementById('newStayName');
       const priceInput = document.getElementById('newStayPriceThb');
       const noteInput = document.getElementById('newStayNote');
 
       const name = nameInput.value.trim();
-      const totalThb = parseInt(priceInput.value, 10);
-      const specs = noteInput.value.trim() || 'ตัวเลือกที่เพื่อนแชร์เพิ่มเติมสำหรับโหวต';
+      const totalThb = Number(priceInput.value);
+      const note = noteInput.value.trim() || 'เพื่อนเสนอเพิ่มในวงพรีเซนต์';
 
-      if (!name || isNaN(totalThb)) return;
+      if (!name || !totalThb || totalThb <= 0) return;
 
-      tokyoOptions.push({
-        id: 'custom-' + Date.now(),
-        badge: `ตัวเลือกใหม่ #${tokyoOptions.length + 1}`,
-        name,
-        totalThb,
-        usdText: '',
-        specs,
+      tokyoStays.push({
+        id: 'stay-' + Date.now(),
+        name: name,
+        code: 'เสนอโดยเพื่อนในทริป',
+        totalThb: totalThb,
+        usdNote: `฿${totalThb.toLocaleString()} รวม 4 คืน`,
+        note: note,
         votes: 1,
-        isBackup: false,
+        isReserved: false
       });
 
       nameInput.value = '';
       priceInput.value = '';
       noteInput.value = '';
-      renderTokyoOptions();
+      saveAndRenderStays();
     }
 
-    // ==================== 4. ITEMIZED BUDGET TABLE (11 LINE ITEMS) ====================
-    const budgetItems = [
+    // 4. ITEMIZED 11-PART BUDGET TABLE WITH GROUP / PER-PERSON TOGGLE
+    const budgetLineItems = [
       {
-        title: 'ตั๋วเครื่องบินไป–กลับ (BKK–KIX / NRT–BKK)',
-        detail: 'รวมโหลดกระเป๋าเรียบร้อย (คนละ ฿11,000)',
+        code: '1',
+        category: 'ค่าตั๋วเครื่องบินไป–กลับ (BKK – KIX / NRT – BKK)',
+        detail: 'รวมค่าโดยสาร ภาษีสนามบิน และสัมภาระพื้นฐาน',
         perPerson: 11000,
-        groupTotal: 44000,
-        tag: '',
+        badge: 'จองแล้ว',
+        badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-400'
       },
       {
-        title: 'ที่พักโอซาก้า 2 คืน (Smile Hotel Higashishinsaibashi)',
-        detail: 'คอนเฟิร์มแล้ว · 2 ห้อง Twin (ยอดรวม 4 คน ฿7,514.32)',
+        code: '2.1',
+        category: 'ที่พักโอซาก้า 2 คืน (25 – 27 ก.พ. 2027)',
+        detail: 'Smile Hotel Premium Osaka (฿7,514 ÷ 4 คน)',
         perPerson: 1879,
-        groupTotal: 7514,
-        tag: 'คอนเฟิร์ม',
+        badge: 'จองแล้ว',
+        badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-400'
       },
       {
-        title: 'ที่พักโตเกียว 4 คืน (บ้านพัก JR Tabata · $850.03)',
-        detail: 'หาร 4 คน (มีงบส่วนต่างอีก ฿4,140 อัปเกรดได้ถึง ~฿32,000)',
+        code: '2.2',
+        category: 'ที่พักโตเกียว 4 คืน (27 ก.พ. – 3 มี.ค. 2027)',
+        detail: 'บ้านเช่า JR Tabata $850.03 (~฿28,915 ÷ 4 คน)',
         perPerson: 7229,
-        groupTotal: 28915,
-        tag: '',
+        badge: 'รอโหวตสรุป',
+        badgeClass: 'bg-indigo-100 text-indigo-900 border-indigo-400'
       },
       {
-        title: 'รถไฟในโอซาก้า (Day 1–3: Nankai + Metro + Shin-Osaka)',
-        detail: 'Nankai ¥970 + Metro ¥190 + เที่ยว Day 2 ¥720 + Shin-Osaka = ¥1,880',
+        code: '3.1',
+        category: 'รถไฟในโอซาก้า (Day 1 – Day 3)',
+        detail: 'Nankai ¥970 + Metro Day 1 ¥190 + เที่ยว Day 2 ¥720 + ไป Shin-Osaka ¥290 (ลดเหลือ ¥1,880)',
         perPerson: 423,
-        groupTotal: 1692,
-        tag: '',
+        badge: 'IC Card',
+        badgeClass: 'bg-slate-100 text-slate-800 border-slate-400'
       },
       {
-        title: 'ชินคันเซ็นข้ามเมือง (Nozomi: Shin-Osaka → JR Tokyo)',
-        detail: 'ระบุที่นั่งรอบสาย 11:00–11:30 น. (¥14,720 / คน)',
+        code: '3.2',
+        category: 'ชินคันเซ็นข้ามเมือง (Day 3)',
+        detail: 'Nozomi: Shin-Osaka ➔ JR Tokyo (¥14,720 × 0.225)',
         perPerson: 3312,
-        groupTotal: 13248,
-        tag: '',
+        badge: 'SmartEX',
+        badgeClass: 'bg-sky-100 text-sky-900 border-sky-400'
       },
       {
-        title: 'บัตร JR TOKYO Wide Pass (3 วันติดกัน: 28 ก.พ. – 2 มี.ค.)',
-        detail: 'ราคา Klook ฿3,405 − โค้ด VISABAY20 ลด ฿500 (ประหยัด ฿695/คน)',
+        code: '3.3',
+        category: 'บัตร JR TOKYO Wide Pass 3 วัน (ใช้ Day 4–6)',
+        detail: 'Klook ฿3,405 − โค้ด VISABAY20 ลด ฿500 (จากปกติ ¥15,000 = ฿3,600)',
         perPerson: 2905,
-        groupTotal: 11620,
-        tag: 'ลด ฿500',
+        badge: 'ลด -฿695',
+        badgeClass: 'bg-amber-100 text-amber-950 border-amber-400'
       },
       {
-        title: 'รถบัสเที่ยวฟูจิ (Kawaguchiko Red Line ไป–กลับ Oishi Park)',
-        detail: 'แตะบัตร IC Card ตามระยะทางจริง (~¥1,500 / คน)',
+        code: '3.4',
+        category: 'รถบัสเที่ยวภูเขาไฟฟูจิ (Day 5 แยกต่างหาก)',
+        detail: 'Kawaguchiko Sightseeing Bus (Red Line ไป–กลับ Oishi Park ~¥1,500)',
         perPerson: 338,
-        groupTotal: 1352,
-        tag: 'แยกหมวดฟูจิ',
+        badge: 'IC Card',
+        badgeClass: 'bg-slate-100 text-slate-800 border-slate-400'
       },
       {
-        title: 'รถไฟ JR วันกลับ (JR Tabata → JR Nippori)',
-        detail: 'นั่ง JR Yamanote 1 ป้ายเพื่อฝากกระเป๋าก่อนเที่ยวอาซากุสะ (¥150)',
+        code: '3.5',
+        category: 'รถไฟ JR ไปฝากกระเป๋า (Day 7 แยกต่างหาก)',
+        detail: 'JR Yamanote Line: JR Tabata ➔ JR Nippori 1 ป้าย (¥150)',
         perPerson: 34,
-        groupTotal: 136,
-        tag: '',
+        badge: 'IC Card',
+        badgeClass: 'bg-slate-100 text-slate-800 border-slate-400'
       },
       {
-        title: 'รถไฟด่วนไปสนามบินนาริตะ (Keisei Skyliner: Nippori → NRT)',
-        detail: 'วิ่งตรง 36 นาทีถึงสนามบินนาริตะ (¥2,470 / คน)',
+        code: '3.6',
+        category: 'รถไฟด่วนเข้าสนามบินนาริตะ (Day 7 แยกต่างหาก)',
+        detail: 'Keisei Skyliner: Nippori ➔ Narita Airport NRT (¥2,470)',
         perPerson: 555,
-        groupTotal: 2220,
-        tag: 'แยกหมวด NRT',
+        badge: 'Skyliner',
+        badgeClass: 'bg-sky-100 text-sky-900 border-sky-400'
       },
       {
-        title: 'ตั๋วกระเช้า & ลิฟต์ GALA Yuzawa (1-Day Early Bird)',
-        detail: '฿1,023 × 4 = ฿4,092 − โค้ด VISABAY20 ลด ฿500 (ประหยัด ฿340/คน)',
+        code: '4.1',
+        category: 'ตั๋วกระเช้าขึ้นลานหิมะ GALA Yuzawa (Day 4)',
+        detail: 'Early Bird Klook ฿1,023 × 4 − โค้ด VISABAY20 ลด ฿500 (จากปกติ ฿1,238)',
         perPerson: 898,
-        groupTotal: 3592,
-        tag: 'ลด ฿500',
+        badge: 'ลด -฿340',
+        badgeClass: 'bg-amber-100 text-amber-950 border-amber-400'
       },
       {
-        title: 'ตั๋วเข้า Tokyo Disneyland (1-Day Passport · อ. 2 มี.ค.)',
-        detail: 'เรตปกติ ~¥10,900 (รอกดโปรเลขเบิ้ล 01.01 / 02.02)',
+        code: '4.2',
+        category: 'บัตรเข้าสวนสนุก Tokyo Disneyland (Day 6)',
+        detail: '1-Day Passport (~¥10,900 · รอกดแคมเปญ 01.01 / 02.02 อาจลดเพิ่ม)',
         perPerson: 2452,
-        groupTotal: 9808,
-        tag: '',
-      },
+        badge: 'รอโปร',
+        badgeClass: 'bg-purple-100 text-purple-900 border-purple-400'
+      }
     ];
 
-    let currentBudgetMode = 'person';
+    let budgetViewMode = 'person';
 
     function setBudgetViewMode(mode) {
-      currentBudgetMode = mode;
+      budgetViewMode = mode;
       const btnPerson = document.getElementById('btnModePerPerson');
       const btnGroup = document.getElementById('btnModeGroup');
 
       if (mode === 'person') {
         btnPerson.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
         btnGroup.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition';
-        document.getElementById('budgetColHeader').textContent = 'ยอดสุทธิต่อคน';
-        document.getElementById('budgetFooterScope').textContent = '(ต่อคน · ยังไม่รวมอาหาร ช้อปปิ้งส่วนตัว และเช่าบูท GALA)';
-        document.getElementById('budgetGrandTotalCell').textContent = '฿31,025';
-        document.getElementById('savingsBadgeText').textContent = 'ประหยัดสุทธิ -฿1,035 / คน';
       } else {
         btnGroup.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
         btnPerson.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition';
-        document.getElementById('budgetColHeader').textContent = 'ยอดรวม 4 คน';
-        document.getElementById('budgetFooterScope').textContent = '(รวมทั้งแก๊ง 4 คน · ยังไม่รวมอาหาร ช้อปปิ้งส่วนตัว และเช่าบูท GALA)';
-        document.getElementById('budgetGrandTotalCell').textContent = '฿124,100';
-        document.getElementById('savingsBadgeText').textContent = 'ประหยัดสุทธิรวม -฿4,140 (4 คน)';
       }
 
       renderBudgetTable();
@@ -1849,36 +2221,65 @@
 
     function renderBudgetTable() {
       const tbody = document.getElementById('itemizedBudgetBody');
+      if (!tbody) return;
       tbody.innerHTML = '';
 
-      budgetItems.forEach((item, index) => {
-        const amount = currentBudgetMode === 'person' ? item.perPerson : item.groupTotal;
-        const isDiscounted = item.tag.includes('ลด');
+      const multiplier = budgetViewMode === 'group' ? 4 : 1;
+      let total = 0;
+
+      budgetLineItems.forEach((item) => {
+        const val = item.perPerson * multiplier;
+        total += val;
+
         const tr = document.createElement('tr');
-        tr.className = isDiscounted ? 'bg-emerald-50/60 hover:bg-emerald-100/60 transition' : 'hover:bg-sky-50/50 transition';
-
-        const badgeHtml = item.tag
-          ? `<span class="ml-1.5 inline-block px-2 py-0.5 rounded-md border border-slate-800 text-[10px] font-bold ${
-              isDiscounted ? 'bg-emerald-200 text-emerald-950' : 'bg-sky-100 text-slate-900'
-            }">${item.tag}</span>`
-          : '';
-
+        tr.className = 'hover:bg-sky-50/70 transition';
         tr.innerHTML = `
-          <td class="py-2.5 px-4 font-num text-xs text-slate-500 font-bold">${String(index + 1).padStart(2, '0')}</td>
-          <td class="py-2.5 px-4 font-bold text-slate-900">
-            ${item.title} ${badgeHtml}
-            <p class="text-[11px] text-slate-600 font-normal md:hidden mt-0.5">${item.detail}</p>
+          <td class="py-2.5 px-4 font-num font-bold text-slate-500">${item.code}</td>
+          <td class="py-2.5 px-4">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-semibold text-slate-900">${item.category}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${item.badgeClass}">${item.badge}</span>
+            </div>
+            <p class="text-[11px] text-slate-500 md:hidden mt-0.5">${item.detail}</p>
           </td>
           <td class="py-2.5 px-4 text-xs text-slate-600 hidden md:table-cell">${item.detail}</td>
-          <td class="py-2.5 px-4 text-right font-num font-bold ${isDiscounted ? 'text-emerald-700' : 'text-slate-900'}">
-            ฿${amount.toLocaleString()}
+          <td class="py-2.5 px-4 text-right font-num font-bold text-slate-900 whitespace-nowrap">
+            ฿${val.toLocaleString()}
           </td>
         `;
         tbody.appendChild(tr);
       });
+
+      document.getElementById('budgetColHeader').textContent =
+        budgetViewMode === 'group' ? 'ยอดรวมทั้งแก๊ง (4 คน)' : 'ยอดสุทธิต่อคน (1 คน)';
+      document.getElementById('budgetFooterScope').textContent =
+        budgetViewMode === 'group'
+          ? '(รวมทั้งกลุ่ม 4 คน · ยังไม่รวมค่าอาหาร ช้อปปิ้งส่วนตัว และเช่าบูท GALA)'
+          : '(ต่อคน · ยังไม่รวมค่าอาหาร ช้อปปิ้งส่วนตัว และเช่าบูท GALA)';
+      document.getElementById('budgetGrandTotalCell').textContent = `฿${total.toLocaleString()}`;
+      document.getElementById('savingsBadgeText').textContent =
+        budgetViewMode === 'group' ? 'ประหยัดสุทธิ -฿4,140 / ทั้งแก๊ง' : 'ประหยัดสุทธิ -฿1,035 / คน';
     }
 
-    window.addEventListener('DOMContentLoaded', initNavigation);
+    // 5. CHECKLIST PROGRESS COUNTER (SLIDE 13)
+    function updateChecklistProgress() {
+      const boxes = Array.from(document.querySelectorAll('.prep-chk'));
+      const checkedCount = boxes.filter((b) => b.checked).length;
+      const label = document.getElementById('checklistProgressText');
+      if (label) {
+        label.textContent = `${checkedCount} / ${boxes.length} รายการ`;
+      }
+    }
+
+    // INITIALIZE APP ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      initNavigationUI();
+      saveAndRenderStays();
+      renderBudgetTable();
+      updateFlightCountdown();
+      updateChecklistProgress();
+      setInterval(updateFlightCountdown, 1000);
+    });
   </script>
 </body>
 </html>
