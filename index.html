@@ -1,1414 +1,1687 @@
 <!DOCTYPE html>
-<html lang="th" class="scroll-smooth">
+<html lang="th" class="scroll-smooth" data-theme="sakura">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🇯🇵 JAPAN WINTER TRIP 2027 — โอซาก้า · กาล่า ยูซาว่า · ฟูจิ · โตเกียว</title>
+  <title>JAPAN WINTER TRIP 2027 🌸❄️ — แพลนเที่ยวญี่ปุ่น 7 วัน 6 คืน</title>
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Noto Sans Thai & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
+    /* =====================================================================
+     * 3-THEME COLOR TOKENS (Sakura Snow / Fuji Ice / Matcha Cream)
+     * ===================================================================== */
+    :root,
+    html[data-theme="sakura"] {
+      --bg-page: #FAFBFD;
+      --bg-card: #FFFFFF;
+      --border-soft: #ECEFF5;
+      --ink-main: #1E293B;
+      --ink-muted: #475569;
+      --accent-primary: #E05A7B;
+      --accent-primary-soft: #FFF1F5;
+      --accent-primary-border: #FBCFE8;
+      --accent-secondary: #3B82F6;
+      --accent-secondary-soft: #EBF5FF;
+      --accent-secondary-border: #BFDBFE;
+      --hero-gradient: linear-gradient(135deg, #FFF1F5 0%, #F4F7FF 50%, #EBF5FF 100%);
+      --fuji-fill-1: #93C5FD;
+      --fuji-fill-2: #60A5FA;
+      --promo-card-1: #FFF8FA;
+      --promo-card-2: #F2F8FF;
+      --footer-bg: #F8FAFC;
+    }
+
+    html[data-theme="fuji"] {
+      --bg-page: #F6FAFE;
+      --bg-card: #FFFFFF;
+      --border-soft: #DBEAFE;
+      --ink-main: #0F172A;
+      --ink-muted: #475569;
+      --accent-primary: #0284C7;
+      --accent-primary-soft: #E0F2FE;
+      --accent-primary-border: #BAE6FD;
+      --accent-secondary: #2563EB;
+      --accent-secondary-soft: #EFF6FF;
+      --accent-secondary-border: #BFDBFE;
+      --hero-gradient: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 50%, #EFF6FF 100%);
+      --fuji-fill-1: #38BDF8;
+      --fuji-fill-2: #0284C7;
+      --promo-card-1: #F0F9FF;
+      --promo-card-2: #EFF6FF;
+      --footer-bg: #F0F9FF;
+    }
+
+    html[data-theme="matcha"] {
+      --bg-page: #FAF8F2;
+      --bg-card: #FFFFFF;
+      --border-soft: #E7E2D5;
+      --ink-main: #1F2937;
+      --ink-muted: #4B5563;
+      --accent-primary: #3F7D58;
+      --accent-primary-soft: #EEF6F0;
+      --accent-primary-border: #C6E2CF;
+      --accent-secondary: #D97757;
+      --accent-secondary-soft: #FDF3EE;
+      --accent-secondary-border: #F5D0C0;
+      --hero-gradient: linear-gradient(135deg, #F5F7EE 0%, #FAF8F2 50%, #FDF3EE 100%);
+      --fuji-fill-1: #86B89A;
+      --fuji-fill-2: #3F7D58;
+      --promo-card-1: #F4F9F5;
+      --promo-card-2: #FDF6F2;
+      --footer-bg: #F4F1E8;
+    }
+
     body {
-      font-family: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #F4F7FB;
-      color: #0F172A;
+      font-family: 'Noto Sans Thai', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
       -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-    h1, h2, h3, .font-heading {
-      font-family: 'Prompt', 'Plus Jakarta Sans', sans-serif;
+
+    .font-en {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
     }
-    .font-num {
-      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+
+    .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
-    @keyframes subtleFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-    .float-badge {
-      animation: subtleFloat 3.6s ease-in-out infinite;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-    @keyframes shimmerSweep {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
+
+    section[id] {
+      scroll-margin-top: 5rem;
     }
-    .photo-shimmer {
-      background: linear-gradient(90deg, #0F294A 25%, #1E4976 50%, #0F294A 75%);
-      background-size: 200% 100%;
-      animation: shimmerSweep 1.6s infinite linear;
+
+    /* Theme-driven surfaces */
+    .hero-surface {
+      background: var(--hero-gradient);
+      border-bottom: 1px solid var(--border-soft);
     }
+
+    .soft-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.04);
+    }
+
+    .accent-btn {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+    .accent-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    .accent-badge {
+      background-color: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-primary-border);
+    }
+
+    .secondary-badge {
+      background-color: var(--accent-secondary-soft);
+      color: var(--accent-secondary);
+      border: 1px solid var(--accent-secondary-border);
+    }
+
+    .promo-surface-1 {
+      background-color: var(--promo-card-1);
+      border: 1px solid var(--accent-primary-border);
+    }
+
+    .promo-surface-2 {
+      background-color: var(--promo-card-2);
+      border: 1px solid var(--accent-secondary-border);
+    }
+
+    .footer-surface {
+      background-color: var(--footer-bg);
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* Smooth image fade-in */
     .real-photo-img {
       opacity: 0;
-      transition: opacity 0.6s ease, transform 0.5s ease;
+      transition: opacity 0.45s ease, transform 0.35s ease;
     }
-    .real-photo-img.loaded {
+    .real-photo-img.is-loaded {
       opacity: 1;
     }
-    .landmark-card:hover .real-photo-img.loaded {
-      transform: scale(1.03);
+    .photo-card:hover .real-photo-img.is-loaded {
+      transform: scale(1.04);
+    }
+
+    /* Checklist done strike-through */
+    .check-done {
+      text-decoration: line-through;
+      color: #94A3B8;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- ===================================================================== -->
-  <!-- 1) TOP HERO & LIVE COUNTDOWN                                          -->
+  <!-- 1) STICKY TOP NAVIGATION BAR (BRIGHT FROSTED GLASS + 3-THEME SWITCHER)-->
   <!-- ===================================================================== -->
-  <header class="relative bg-gradient-to-br from-[#0A192F] via-[#0F294A] to-[#134E7A] text-white overflow-hidden">
-    <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-sky-400/15 blur-3xl"></div>
-    <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-400/10 blur-3xl"></div>
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#ECEFF5] shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand -->
+      <a href="#top" class="shrink-0 flex items-center gap-2 font-extrabold text-sm sm:text-base tracking-tight text-[#1E293B]">
+        <span class="text-lg">🌸</span>
+        <span class="font-en">JAPAN 2027</span>
+      </a>
 
-    <!-- Top Navigation -->
-    <nav class="border-b border-white/10 bg-[#0A192F]/75 backdrop-blur-md">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 font-num font-extrabold tracking-wider text-sky-300">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>OSAKA · GALA YUZAWA · MT. FUJI · TOKYO</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 sm:gap-5 font-heading font-semibold text-slate-200">
-          <a href="#itinerary-section" class="hover:text-white transition">แพลนรายวัน (Day 1–7)</a>
-          <a href="#hours-section" class="hover:text-white transition">เวลาเปิด–ปิดสถานี/ร้าน</a>
-          <a href="#accommodation-section" class="hover:text-white transition">ที่พัก &amp; ค่าใช้จ่ายส่วนตัว</a>
-          <a href="#shared-fund-section" class="text-amber-300 hover:text-amber-200 transition">กองกลาง MAKE &amp; VISABAY20</a>
-        </div>
+      <!-- Jump Links + JR Pass External Link #1 -->
+      <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-xs sm:text-[13px] font-semibold">
+        <a href="#itinerary-section" class="shrink-0 px-2.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">แผน 7 วัน</a>
+        <a href="#stay-section" class="shrink-0 px-2.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">ที่พัก</a>
+        <a href="#budget-section" class="shrink-0 px-2.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">กองกลาง &amp; 4 งวด</a>
+        <a href="#promo-section" class="shrink-0 px-2.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">คู่มือกดโปรฯ</a>
+        <a href="#checklist-section" class="shrink-0 px-2.5 py-1.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">เช็กลิสต์</a>
+        <a href="https://komorebi-8888.github.io/-JR-Pass-3-/" target="_blank" rel="noopener" class="shrink-0 px-3 py-1.5 rounded-full accent-btn font-bold shadow-sm transition">
+          🚄 แผน JR Pass 3 วัน ↗
+        </a>
       </div>
-    </nav>
 
-    <div class="max-w-6xl mx-auto px-4 py-8 sm:py-11 relative z-10">
-      <div class="text-center max-w-3xl mx-auto">
-        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-sky-200 text-[11px] sm:text-xs font-heading font-bold px-3.5 py-1.5 rounded-full mb-3">
-          <span>❄️ WINTER HOLIDAY IN JAPAN 2027</span>
-          <span>•</span>
-          <span class="font-num">25 ก.พ. – 3 มี.ค. 2027 (7 วัน 6 คืน)</span>
+      <!-- 3-Theme Color Switcher Pill -->
+      <div class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-full border border-slate-200/80 text-[11px] font-bold" role="group" aria-label="สลับธีมสี">
+        <button type="button" data-set-theme="sakura" class="theme-btn px-2.5 py-1 rounded-full transition">🌸 Sakura Snow</button>
+        <button type="button" data-set-theme="fuji" class="theme-btn px-2.5 py-1 rounded-full transition">❄️ Fuji Ice</button>
+        <button type="button" data-set-theme="matcha" class="theme-btn px-2.5 py-1 rounded-full transition">🍵 Matcha Cream</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- 2) HERO BANNER (LUMINOUS PASTEL GRADIENT + FUJI SVG + LIVE COUNTDOWN) -->
+  <!-- ===================================================================== -->
+  <header id="top" class="hero-surface relative overflow-hidden">
+    <!-- Soft Fuji Silhouette SVG Accent -->
+    <svg class="pointer-events-none absolute bottom-0 left-0 w-full h-36 sm:h-48 opacity-25" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+      <path style="fill: var(--fuji-fill-1);" d="M0,240 L0,185 Q320,150 640,180 T1440,175 L1440,240 Z"></path>
+      <path style="fill: var(--fuji-fill-2);" d="M510,240 L720,42 L930,240 Z"></path>
+      <path fill="#FFFFFF" d="M720,42 L666,95 L694,88 L708,103 L724,90 L740,104 L756,89 L774,95 Z"></path>
+    </svg>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-10 sm:pt-12 sm:pb-14">
+      <div class="text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-slate-200/80 text-xs font-bold text-slate-700 shadow-sm mb-4">
+          <span>❄️ 25 ก.พ. – 3 มี.ค. 2027</span>
+          <span class="text-slate-300">•</span>
+          <span>7 วัน 6 คืน</span>
+          <span class="text-slate-300">•</span>
+          <span>MAKE by KBank</span>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl md:text-[40px] font-extrabold tracking-tight text-white leading-tight">
-          🇯🇵 JAPAN WINTER TRIP 2027
-          <span class="block text-sm sm:text-lg md:text-xl font-bold text-sky-200 mt-1.5">
-            Osaka • Tokyo • GALA Yuzawa • Mt. Fuji • Disneyland (25 ก.พ. – 3 มี.ค. 2027 · 7 วัน 6 คืน)
-          </span>
+        <h1 class="font-en text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1E293B] leading-tight">
+          JAPAN WINTER TRIP 2027 🌸❄️
         </h1>
-        <p class="mt-2.5 text-xs sm:text-base text-slate-200 font-medium">
-          ผู้ร่วมเดินทาง 4 คน: <span class="text-amber-300 font-bold">ขวัญเรียม (Kwan riam), นิว (New), จิมมี่ (Jimmie), ฟิล์ม (Feemm)</span>
+        <p class="mt-2.5 text-sm sm:text-lg text-slate-600 font-semibold">
+          โอซาก้า • โตเกียว • กาล่า ยูซาว่า • ภูเขาไฟฟูจิ • โตเกียวดิสนีย์แลนด์
         </p>
 
-        <!-- PROMINENT LIVE COUNTDOWN TIMER -->
-        <div class="mt-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-4 sm:p-6 shadow-xl">
-          <div class="text-[11px] sm:text-xs font-heading font-bold uppercase tracking-wider text-amber-300 mb-3">
-            ⏳ นับถอยหลังวันออกเดินทาง: พฤหัสบดี 25 ก.พ. 2027 เวลา 00:25 น. (นัดพบสุวรรณภูมิ 20:30 น. คืน 24 ก.พ.)
-          </div>
+        <!-- 4 Travelers Pills -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-[13px] font-semibold">
+          <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/80 text-slate-700 shadow-sm">🧣 ขวัญเรียม (Suphattra)</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/80 text-slate-700 shadow-sm">🧤 นิว (Nattapong)</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/80 text-slate-700 shadow-sm">🏂 จิมมี่ (Phonprasit)</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/90 border border-slate-200/80 text-slate-700 shadow-sm">⛄ ฟีม (Phimanthip)</span>
+        </div>
 
-          <div class="grid grid-cols-4 gap-2 sm:gap-4 max-w-xl mx-auto">
-            <div class="bg-[#0A192F]/85 border border-white/15 rounded-2xl py-3 sm:py-4 px-2">
-              <div id="cd-days" class="font-num text-2xl sm:text-4xl font-extrabold text-white">--</div>
-              <div class="text-[11px] sm:text-xs font-semibold text-sky-300 mt-1">วัน (Days)</div>
-            </div>
-            <div class="bg-[#0A192F]/85 border border-white/15 rounded-2xl py-3 sm:py-4 px-2">
-              <div id="cd-hours" class="font-num text-2xl sm:text-4xl font-extrabold text-white">--</div>
-              <div class="text-[11px] sm:text-xs font-semibold text-sky-300 mt-1">ชั่วโมง (Hrs)</div>
-            </div>
-            <div class="bg-[#0A192F]/85 border border-white/15 rounded-2xl py-3 sm:py-4 px-2">
-              <div id="cd-mins" class="font-num text-2xl sm:text-4xl font-extrabold text-white">--</div>
-              <div class="text-[11px] sm:text-xs font-semibold text-sky-300 mt-1">นาที (Mins)</div>
-            </div>
-            <div class="bg-[#0A192F]/85 border border-white/15 rounded-2xl py-3 sm:py-4 px-2">
-              <div id="cd-secs" class="font-num text-2xl sm:text-4xl font-extrabold text-amber-300">--</div>
-              <div class="text-[11px] sm:text-xs font-semibold text-amber-200 mt-1">วินาที (Secs)</div>
-            </div>
-          </div>
-          <div id="cd-status-note" class="mt-2.5 text-[11px] text-slate-300 font-num"></div>
+        <!-- Hero CTA Buttons + External Link #2 -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+          <a href="#itinerary-section" class="px-5 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-bold shadow-md transition">
+            🗺️ ดูแผนเที่ยว 7 วัน
+          </a>
+          <a href="https://komorebi-8888.github.io/-JR-Pass-3-/" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-slate-50 text-[#1E293B] border border-slate-200 text-xs sm:text-sm font-bold shadow-sm transition">
+            🚄 แผน JR Pass 3 วัน ↗
+          </a>
         </div>
       </div>
 
-      <!-- 4 READINESS STATUS CARDS -->
-      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-        <div class="bg-white/10 border border-white/15 rounded-2xl px-3.5 py-3 flex items-start gap-3">
-          <span class="text-xl shrink-0 mt-0.5">✈️</span>
-          <div class="text-xs leading-snug">
-            <div class="font-heading font-bold text-white">ตั๋วเครื่องบิน (โหลด 20 กก./คน)</div>
-            <div class="text-emerald-300 font-semibold font-num mt-0.5">Thai Vietjet VZ820 (BKK 00:25 → KIX 07:55, 25 ก.พ.) / VZ833 (NRT 19:00 → BKK 00:15+1, 3 มี.ค.)</div>
+      <!-- LIVE REAL-TIME COUNTDOWN TIMER -->
+      <div class="mt-7 max-w-2xl mx-auto rounded-3xl bg-white/85 backdrop-blur-md border border-white shadow-lg p-4 sm:p-6">
+        <div class="text-center text-xs sm:text-sm font-bold text-slate-600 mb-3.5">
+          ⏳ นับถอยหลังวันออกเดินทาง: พฤ. 25 ก.พ. 2027 เวลา 00:55 น. (BKK → KIX)
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 sm:gap-3.5">
+          <div class="rounded-2xl bg-[#FAFBFD] border border-[#ECEFF5] py-3 sm:py-4 px-1.5 text-center">
+            <div id="cd-days" class="font-en tabular-nums text-2xl sm:text-4xl font-extrabold text-[#1E293B]">00</div>
+            <div class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-1">วัน</div>
+          </div>
+          <div class="rounded-2xl bg-[#FAFBFD] border border-[#ECEFF5] py-3 sm:py-4 px-1.5 text-center">
+            <div id="cd-hours" class="font-en tabular-nums text-2xl sm:text-4xl font-extrabold text-[#1E293B]">00</div>
+            <div class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-1">ชั่วโมง</div>
+          </div>
+          <div class="rounded-2xl bg-[#FAFBFD] border border-[#ECEFF5] py-3 sm:py-4 px-1.5 text-center">
+            <div id="cd-mins" class="font-en tabular-nums text-2xl sm:text-4xl font-extrabold text-[#1E293B]">00</div>
+            <div class="text-[11px] sm:text-xs text-slate-500 font-semibold mt-1">นาที</div>
+          </div>
+          <div class="rounded-2xl accent-badge py-3 sm:py-4 px-1.5 text-center">
+            <div id="cd-secs" class="font-en tabular-nums text-2xl sm:text-4xl font-extrabold">00</div>
+            <div class="text-[11px] sm:text-xs font-semibold mt-1 opacity-90">วินาที</div>
           </div>
         </div>
 
-        <div class="bg-white/10 border border-white/15 rounded-2xl px-3.5 py-3 flex items-start gap-3">
-          <span class="text-xl shrink-0 mt-0.5">🏨</span>
-          <div class="text-xs leading-snug">
-            <div class="font-heading font-bold text-white">ที่พักครบ 6 คืน</div>
-            <div class="text-emerald-300 font-semibold mt-0.5">โอซาก้า Smile Hotel Premium (2 คืน · ชำระแล้ว) + โตเกียว Kimiko Jujo House (4 คืน · <span class="font-num">$552.84 USD</span>)</div>
-          </div>
-        </div>
-
-        <div class="bg-white/10 border border-white/15 rounded-2xl px-3.5 py-3 flex items-start gap-3">
-          <span class="text-xl shrink-0 mt-0.5">🛡️</span>
-          <div class="text-xs leading-snug">
-            <div class="font-heading font-bold text-white">ประกันเดินทาง</div>
-            <div class="text-emerald-300 font-semibold mt-0.5">MSIG Travel Insurance (คุ้มครอง Flight Delay + ค่ารักษาพยาบาล)</div>
-          </div>
-        </div>
-
-        <div class="bg-white/10 border border-white/15 rounded-2xl px-3.5 py-3 flex items-start gap-3">
-          <span class="text-xl shrink-0 mt-0.5">💳</span>
-          <div class="text-xs leading-snug">
-            <div class="font-heading font-bold text-white">บัตรรถไฟในเมือง</div>
-            <div class="text-emerald-300 font-semibold mt-0.5">IC Card (Suica / ICOCA) เพื่อนที่ญี่ปุ่นซื้อให้ครบ 4 ใบแล้ว</div>
-          </div>
-        </div>
+        <p id="cd-status" class="mt-3 text-center text-xs text-slate-500 font-medium"></p>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-7 sm:py-9 space-y-10">
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT CONTAINER                                                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-14">
 
-    <!-- ===================================================================== -->
-    <!-- 2) ROUTE MAP LINK BANNER                                              -->
-    <!-- ===================================================================== -->
-    <section aria-label="แผนที่รูทเดินทางโตเกียวและ JR Pass 3 วัน">
-      <div class="bg-gradient-to-r from-sky-50 via-white to-indigo-50 border-2 border-sky-200 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div class="space-y-1.5 max-w-2xl">
-          <div class="inline-flex items-center gap-1.5 bg-sky-100 text-[#0369A1] text-[11px] font-heading font-bold px-3 py-1 rounded-full">
-            <span>🚄 INTERACTIVE TOKYO TRANSIT &amp; JR PASS ROUTE MAP</span>
-          </div>
-          <h2 class="text-lg sm:text-xl font-extrabold text-[#0F294A]">
-            ผังเส้นทางรถไฟจากที่พักโตเกียว &amp; เส้นทางใช้ JR TOKYO Wide Pass (3 วัน)
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            ดูผังสถานีรถไฟรอบบ้านพัก <strong>Kimiko Jujo House</strong> (เดิน 2–5 นาทีถึง JR Jujo / Higashi-Jujo) พร้อมจุดต่อรถไป <strong>GALA Yuzawa · Mt. Fuji · Disneyland · สนามบินนาริตะ</strong> แบบ Interactive บนมือถือ
-          </p>
-        </div>
-
-        <div class="shrink-0">
-          <a href="https://komorebi-8888.github.io/-JR-Pass-3-/"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="float-badge w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-heading font-bold px-5 py-3.5 rounded-2xl shadow-md transition">
-            <span>เปิดดูแผนที่รูทเดินทางโตเกียว &amp; JR TOKYO Wide Pass 3 วัน ↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 3) DAY FILTER TABS (ALL DAYS, DAY 1 – DAY 7) + REAL LANDMARK PHOTOS   -->
-    <!-- ===================================================================== -->
-    <section id="itinerary-section" aria-labelledby="itinerary-heading" class="space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+    <!-- =================================================================== -->
+    <!-- SECTION 1: #itinerary-section (7-DAY ITINERARY + 3-LAYER PHOTOS)    -->
+    <!-- =================================================================== -->
+    <section id="itinerary-section" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <div class="font-num text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0284C7]">
-            DAY-BY-DAY ITINERARY &amp; REAL LANDMARK PHOTOGRAPHS · FEB 25 – MAR 3, 2027
+          <div class="font-en text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-primary);">
+            7-DAY ITINERARY &amp; DETAILED TRANSIT
           </div>
-          <h2 id="itinerary-heading" class="text-xl sm:text-2xl font-extrabold text-[#0F294A] mt-0.5">
-            ตารางแพลนเที่ยวรายวัน &amp; ภาพสถานที่จริง (Day 1 – Day 7)
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] mt-1">
+            แผนเที่ยว 7 วัน + การเดินทางละเอียดทุกสถานี &amp; ทางออก
           </h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            เลือกดูทุกวันพร้อมกัน (All Days) หรือกดเลือกเฉพาะวันที่ต้องการ (Day 1 – Day 7)
+          <p class="text-sm text-slate-600 mt-1">
+            แตะที่รูปภาพสถานที่จริงเพื่อขยายใหญ่ (Lightbox) หรือเลือกกรองเฉพาะวันที่ต้องการด้านล่าง
           </p>
         </div>
       </div>
 
-      <!-- 4x2 Grid on Mobile / 8-Column Row on Desktop -->
-      <div class="grid grid-cols-4 lg:grid-cols-8 gap-2" role="tablist" aria-label="เลือกวันเดินทาง All Days และ Day 1 ถึง Day 7">
-        <button type="button" data-day="all" class="day-tab-btn active flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-[#0F294A] text-white border-2 border-[#0F294A] shadow-sm transition">
-          <span class="font-num text-xs sm:text-sm font-extrabold">All Days</span>
-          <span class="text-[10px] sm:text-[11px] text-sky-200 font-num">7 วัน 6 คืน</span>
-          <span class="text-[9.5px] font-heading font-bold text-amber-300 mt-0.5 truncate max-w-full">ดูทั้งหมด</span>
+      <!-- Day Filter Bar -->
+      <div id="day-filter-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="ตัวกรองวันเดินทาง">
+        <button type="button" data-filter="all" class="day-filter-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold accent-btn shadow-sm transition">
+          ทั้งหมด (7 วัน)
         </button>
-
-        <button type="button" data-day="1" class="day-tab-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-sky-50 text-slate-700 border border-slate-200 transition">
-          <span class="font-num text-xs sm:text-sm font-extrabold">Day 1</span>
-          <span class="text-[10px] sm:text-[11px] text-slate-500 font-num">พฤ. 25 ก.พ.</span>
-          <span class="text-[9.5px] font-heading font-bold text-[#0284C7] mt-0.5 truncate max-w-full">ถึง KIX · ช้อป</span>
-        </button>
-
-        <button type="button" data-day="2" class="day-tab-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-sky-50 text-slate-700 border border-slate-200 transition">
-          <span class="font-num text-xs sm:text-sm font-extrabold">Day 2</span>
-          <span class="text-[10px] sm:text-[11px] text-slate-500 font-num">ศ. 26 ก.พ.</span>
-          <span class="text-[9.5px] font-heading font-bold text-[#0284C7] mt-0.5 truncate max-w-full">ปราสาทฯ</span>
-        </button>
-
-        <button type="button" data-day="3" class="day-tab-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-sky-50 text-slate-700 border border-slate-200 transition">
-          <span class="font-num text-xs sm:text-sm font-extrabold">Day 3</span>
-          <span class="text-[10px] sm:text-[11px] text-slate-500 font-num">ส. 27 ก.พ.</span>
-          <span class="text-[9.5px] font-heading font-bold text-indigo-700 mt-0.5 truncate max-w-full">เข้าโตเกียว</span>
-        </button>
-
-        <button type="button" data-day="4" class="day-tab-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-sky-50 text-slate-700 border border-slate-200 transition">
-          <span class="font-num text-xs sm:text-sm font-extrabold">Day 4</span>
-          <span class="text-[10px] sm:text-[11px] text-slate-500 font-num">อา. 28 ก.พ.</span>
-          <span class="text-[9.5px] font-heading font-bold text-[#0284C7] mt-0.5 truncate max-w-full">GALA+อากิบะ</span>
-        </button>
-
-        <button type="button" data-day="5" class="day-tab-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-orange-50 text-slate-700 border border-slate-200 transition">
-          <span class="font-num text-xs sm:text-sm font-extrabold">Day 5</span>
-          <span class="text-[10px] sm:text-[11px] text-slate-500 font-num">จ. 1 มี.ค.</span>
-          <span class="text-[9.5px] font-heading font-bold text-orange-600 mt-0.5 truncate max-w-full">ภูเขาไฟฟูจิ</span>
-        </button>
-
-        <button type="button" data-day="6" class="day-tab-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-rose-50 text-slate-700 border border-slate-200 transition">
-          <span class="font-num text-xs sm:text-sm font-extrabold">Day 6</span>
-          <span class="text-[10px] sm:text-[11px] text-slate-500 font-num">อ. 2 มี.ค.</span>
-          <span class="text-[9.5px] font-heading font-bold text-rose-600 mt-0.5 truncate max-w-full">Disneyland</span>
-        </button>
-
-        <button type="button" data-day="7" class="day-tab-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-indigo-50 text-slate-700 border border-slate-200 transition">
-          <span class="font-num text-xs sm:text-sm font-extrabold">Day 7</span>
-          <span class="text-[10px] sm:text-[11px] text-slate-500 font-num">พ. 3 มี.ค.</span>
-          <span class="text-[9.5px] font-heading font-bold text-indigo-700 mt-0.5 truncate max-w-full">กลับนาริตะ</span>
-        </button>
+        <button type="button" data-filter="1" class="day-filter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#ECEFF5] hover:border-slate-300 transition">Day 1 · 25 ก.พ.</button>
+        <button type="button" data-filter="2" class="day-filter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#ECEFF5] hover:border-slate-300 transition">Day 2 · 26 ก.พ.</button>
+        <button type="button" data-filter="3" class="day-filter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#ECEFF5] hover:border-slate-300 transition">Day 3 · 27 ก.พ.</button>
+        <button type="button" data-filter="4" class="day-filter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#ECEFF5] hover:border-slate-300 transition">Day 4 · 28 ก.พ.</button>
+        <button type="button" data-filter="5" class="day-filter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#ECEFF5] hover:border-slate-300 transition">Day 5 · 1 มี.ค.</button>
+        <button type="button" data-filter="6" class="day-filter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#ECEFF5] hover:border-slate-300 transition">Day 6 · 2 มี.ค.</button>
+        <button type="button" data-filter="7" class="day-filter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#ECEFF5] hover:border-slate-300 transition">Day 7 · 3 มี.ค.</button>
       </div>
 
-      <!-- =================================================================== -->
-      <!-- DAY PANELS CONTAINER (DAY 1 – DAY 7)                                -->
-      <!-- =================================================================== -->
-      <div class="space-y-6">
-
-        <!-- DAY 1 PANEL -->
-        <article data-day-panel="1" class="day-panel-card landmark-card bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
-          <div class="relative h-56 sm:h-68 photo-shimmer overflow-hidden"
-               data-photo-slot
-               data-local-src="./images/day1.jpg"
-               data-wiki-query="Dotonbori Osaka night Glico"
-               data-caption="📍 Dotonbori, Kuromon Market &amp; Shinsaibashi · โอซาก้า">
-            <div class="photo-loader absolute inset-0 flex flex-col items-center justify-center text-sky-200 text-xs font-heading font-semibold gap-1.5 z-10">
-              <i data-lucide="camera" class="w-5 h-5 animate-pulse text-sky-300"></i>
-              <span>กำลังโหลดภาพสถานที่จริง...</span>
-            </div>
-            <img alt="Dotonbori Osaka night Glico" class="real-photo-img w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
-            <div class="caption-badge hidden absolute top-3 left-3.5 bg-black/55 backdrop-blur-md border border-white/20 text-white text-[11px] font-heading font-semibold px-3 py-1 rounded-full z-20"></div>
-            <div class="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white z-20">
-              <div>
-                <span class="bg-[#0284C7] text-white font-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">DAY 1 · พฤหัสบดี 25 ก.พ. 2027</span>
-                <h3 class="text-lg sm:text-xl font-extrabold mt-1">บิน VZ820 ถึง KIX · ฝากกระเป๋า · Kuromon · Dotonbori · ช้อปชุดกันหนาว</h3>
-              </div>
-              <span class="font-num text-xs font-extrabold bg-black/55 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full">
-                IC Card + Tax-Free 10%
-              </span>
-            </div>
-          </div>
-
-          <div class="p-5 sm:p-6">
-            <ol class="space-y-2.5 text-sm sm:text-[15px] text-slate-700 border-l-2 border-[#0284C7] pl-4 ml-1 leading-relaxed">
-              <li><strong class="font-num text-[#0F294A]">00:25 – 07:55 น.</strong> ออกเดินทางจากสนามบินสุวรรณภูมิ (BKK) ด้วยเที่ยวบิน <strong>Thai Vietjet Air VZ820</strong> (โหลดกระเป๋า 20 กก./คน) → ถึงสนามบินนานาชาติคันไซ (KIX) เวลา <strong class="font-num">07:55 น.</strong> ผ่าน ตม. และสแกน QR Code <strong>Visit Japan Web</strong></li>
-              <li><strong class="font-num text-[#0F294A]">09:15 น.</strong> แตะบัตร <strong>IC Card</strong> ขึ้นรถไฟ <strong>Nankai Express → Namba</strong> (<span class="font-num">~45 นาที · ¥970</span>) ต่อ Osaka Metro ลงสถานี <strong>Nagahoribashi Exit 7</strong> (มีลิฟต์) เดิน 350 ม. ฝากกระเป๋าที่โรงแรม <strong>Smile Hotel Premium Osaka Higashi-Shinsaibashi</strong></li>
-              <li><strong class="font-num text-[#0F294A]">ช่วงสาย–เที่ยง:</strong> เดินตะลุยกินของทะเลสดๆ และสตรีทฟู้ดที่ <strong>ตลาดปลา Kuromon Ichiba Market</strong></li>
-              <li><strong class="font-num text-[#0F294A]">14:00 น.</strong> เช็กอินเข้าห้องพัก <strong>Smile Hotel Premium Osaka Higashi-Shinsaibashi</strong> <em>(ยอดห้องพัก 2 คืน <span class="font-num font-bold">฿7,514.32</span> ชำระเรียบร้อยแล้ว)</em></li>
-              <li><strong class="font-num text-[#0F294A]">ช่วงเย็น–ค่ำ:</strong> ถ่ายรูปคู่ป้ายกูลิโกะริมคลอง <strong>Dotonbori</strong> และรีบแวะช้อปชุดกันหนาวที่ <strong>UNIQLO Shinsaibashi / GU Namba Marui</strong> <em>(ซื้อครบ <span class="font-num">¥5,500</span> ยื่นพาสปอร์ตตัวจริงทำ Tax-Free ลดเพิ่ม 10% ทันที)</em></li>
-            </ol>
-          </div>
-        </article>
-
-        <!-- DAY 2 PANEL -->
-        <article data-day-panel="2" class="day-panel-card landmark-card bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
-          <div class="relative h-56 sm:h-68 photo-shimmer overflow-hidden"
-               data-photo-slot
-               data-local-src="./images/day2.jpg"
-               data-wiki-query="Osaka Castle tenshu"
-               data-caption="📍 Osaka Castle, Umeda &amp; Shinsekai Tsutenkaku · โอซาก้า">
-            <div class="photo-loader absolute inset-0 flex flex-col items-center justify-center text-sky-200 text-xs font-heading font-semibold gap-1.5 z-10">
-              <i data-lucide="camera" class="w-5 h-5 animate-pulse text-sky-300"></i>
-              <span>กำลังโหลดภาพสถานที่จริง...</span>
-            </div>
-            <img alt="Osaka Castle tenshu" class="real-photo-img w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
-            <div class="caption-badge hidden absolute top-3 left-3.5 bg-black/55 backdrop-blur-md border border-white/20 text-white text-[11px] font-heading font-semibold px-3 py-1 rounded-full z-20"></div>
-            <div class="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white z-20">
-              <div>
-                <span class="bg-[#0284C7] text-white font-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">DAY 2 · ศุกร์ 26 ก.พ. 2027</span>
-                <h3 class="text-lg sm:text-xl font-extrabold mt-1">ปราสาทโอซาก้า · ย่านช้อป Umeda · ย่านย้อนยุค Shinsekai / Tsutenkaku</h3>
-              </div>
-              <span class="font-num text-xs font-extrabold bg-black/55 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full">
-                ค่าเข้าปราสาท ¥1,200/คน · IC Card
-              </span>
-            </div>
-          </div>
-
-          <div class="p-5 sm:p-6">
-            <ol class="space-y-2.5 text-sm sm:text-[15px] text-slate-700 border-l-2 border-[#0284C7] pl-4 ml-1 leading-relaxed">
-              <li><strong class="font-num text-[#0F294A]">09:00 – 12:00 น.</strong> เดินทางไป <strong>ปราสาทโอซาก้า (Osaka Castle)</strong> ถ่ายรูปคู่ตัวปราสาทและเข้าชมพิพิธภัณฑ์บนหอคอย <em>(ค่าเข้าชมปรับราคาใหม่ตั้งแต่ เม.ย. 2025 เป็น <strong class="font-num text-amber-800">¥1,200 / คน</strong> · รวม 4 คน = <span class="font-num">¥4,800</span> จ่ายหน้างาน)</em></li>
-              <li><strong class="font-num text-[#0F294A]">12:30 – 16:30 น.</strong> นั่งรถไฟต่อไปเดินเล่น ทานมื้อเที่ยง และช้อปปิ้งย่าน <strong>Umeda</strong> (ห้าง Grand Front Osaka / HEP FIVE / Lucua)</li>
-              <li><strong class="font-num text-[#0F294A]">17:00 – 20:30 น.</strong> นั่งรถไฟใต้ดินสาย Midosuji / Sakaisuji ไปเดินถ่ายรูปไฟนีออนและทานของทอดเสียบไม้คุชิคัตสึที่ย่าน <strong>Shinsekai &amp; หอคอย Tsutenkaku</strong> ก่อนกลับโรงแรมจัดกระเป๋า</li>
-            </ol>
-          </div>
-        </article>
-
-        <!-- DAY 3 PANEL -->
-        <article data-day-panel="3" class="day-panel-card landmark-card bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
-          <div class="relative h-56 sm:h-68 photo-shimmer overflow-hidden"
-               data-photo-slot
-               data-local-src="./images/day3.jpg"
-               data-wiki-query="Shinkansen N700 train"
-               data-caption="📍 Tokaido Shinkansen Nozomi 18 &amp; Yanaka Ginza · โตเกียว">
-            <div class="photo-loader absolute inset-0 flex flex-col items-center justify-center text-sky-200 text-xs font-heading font-semibold gap-1.5 z-10">
-              <i data-lucide="camera" class="w-5 h-5 animate-pulse text-sky-300"></i>
-              <span>กำลังโหลดภาพสถานที่จริง...</span>
-            </div>
-            <img alt="Shinkansen N700 train" class="real-photo-img w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
-            <div class="caption-badge hidden absolute top-3 left-3.5 bg-black/55 backdrop-blur-md border border-white/20 text-white text-[11px] font-heading font-semibold px-3 py-1 rounded-full z-20"></div>
-            <div class="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white z-20">
-              <div>
-                <span class="bg-indigo-600 text-white font-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">DAY 3 · เสาร์ 27 ก.พ. 2027</span>
-                <h3 class="text-lg sm:text-xl font-extrabold mt-1">ชินคันเซ็น Nozomi 18 · แลก JR Pass &amp; จองตั๋วล่วงหน้า · Yanaka Ginza · Kimiko Jujo</h3>
-              </div>
-              <span class="font-num text-xs font-extrabold bg-black/55 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full">
-                Nozomi 18 (11:00–13:25) · ที่นั่งฝั่ง E
-              </span>
-            </div>
-          </div>
-
-          <div class="p-5 sm:p-6 space-y-3">
-            <ol class="space-y-2.5 text-sm sm:text-[15px] text-slate-700 border-l-2 border-indigo-500 pl-4 ml-1 leading-relaxed">
-              <li><strong class="font-num text-[#0F294A]">09:30 น.</strong> เช็กเอาต์จากโรงแรมโอซาก้า นั่ง Osaka Metro (<span class="font-num">¥290</span>) ไปสถานี <strong>Shin-Osaka</strong></li>
-              <li><strong class="font-num text-[#0F294A]">11:00 – 13:25 น.</strong> ขึ้นชินคันเซ็น <strong>Nozomi 18</strong> (Shin-Osaka → Tokyo, <strong>ที่นั่งฝั่ง E</strong> ชมวิวภูเขาไฟฟูจิระหว่างทาง + จองที่นั่งแถวหลังสุดวางกระเป๋าใหญ่) → ถึง <strong>JR Tokyo Station</strong> เวลา <strong class="font-num">13:25 น.</strong></li>
-              <li><strong class="font-num text-[#0F294A]">13:30 – 14:15 น. (ภารกิจสำคัญที่ JR Tokyo Station):</strong> แวะเคาน์เตอร์ <strong>JR East Travel Service Center</strong> (เปิด <span class="font-num">07:30–20:30 น.</span>) <strong>แลกบัตรแข็ง JR TOKYO Wide Pass</strong> (กำหนดวันเริ่มใช้พรุ่งนี้ 28 ก.พ.) พร้อม <strong>กดจองที่นั่งระบุที่นั่งล่วงหน้าทันที 2 เส้นทาง</strong> เพราะวันอาทิตย์หน้าหนาวขบวนแน่นมาก:
-                <ul class="mt-1.5 ml-3 space-y-1 text-xs sm:text-[13.5px] bg-indigo-50/75 border border-indigo-200 rounded-xl p-3 text-indigo-950">
-                  <li>• <strong>Joetsu Shinkansen (Day 4):</strong> ขาไป <strong>Tanigawa 77</strong> (<span class="font-num font-bold">Omiya 07:38 → GALA Yuzawa 08:40</span>) และขากลับ <strong>Tanigawa 82</strong> (<span class="font-num font-bold">GALA Yuzawa 13:51 → Ueno 15:02</span>)</li>
-                  <li>• <strong>Fuji Excursion (Day 5):</strong> ขาไป <strong>Fuji Excursion 3</strong> (<span class="font-num font-bold">Shinjuku 07:30 → Shimoyoshida 09:13</span>) และขากลับ (<span class="font-num font-bold">15:03 / 16:51 / 17:36 น.</span>)</li>
-                </ul>
-              </li>
-              <li><strong class="font-num text-[#0F294A]">14:30 – 16:30 น.</strong> นั่งสาย JR Yamanote / Keihin-Tohoku (<span class="font-num">¥180</span>) ลงสถานี <strong>JR Nippori</strong> ฝากกระเป๋าใหญ่ที่ตู้ล็อกเกอร์ (<span class="font-num">¥700–¥1,000/ตู้ · 2 ตู้ = ¥1,400–¥2,000</span>) แล้วเดินเล่นชิมของกินและถ่ายรูปย่านเมืองเก่า <strong>Yanaka Ginza</strong></li>
-              <li><strong class="font-num text-[#0F294A]">17:00 น.</strong> รับกระเป๋าที่ Nippori นั่งสาย <strong>JR Keihin-Tohoku Line</strong> (<span class="font-num">¥180 · 10 นาที</span>) ลงสถานี <strong>JR Higashi-Jujo</strong> เดิน 3–5 นาทีเข้าเช็กอินที่พัก <strong>Kimiko Jujo House</strong> (บ้านพักทั้งหลัง Kita City · <em>เช็กอินก่อน 22:00 น.</em>)</li>
-            </ol>
-          </div>
-        </article>
-
-        <!-- DAY 4 PANEL (DUAL REAL PHOTOS: GALA YUZAWA + AKIHABARA) -->
-        <article data-day-panel="4" class="day-panel-card bg-white rounded-3xl border-2 border-[#0284C7]/45 overflow-hidden shadow-sm">
-          <div class="grid grid-cols-1 sm:grid-cols-2 bg-slate-900">
-            <!-- Photo 1: GALA Yuzawa -->
-            <div class="relative h-52 sm:h-64 photo-shimmer overflow-hidden landmark-card border-b sm:border-b-0 sm:border-r border-white/15"
-                 data-photo-slot
-                 data-local-src="./images/day4-gala.jpg"
-                 data-wiki-query="Gala Yuzawa snow ski"
-                 data-caption="📍 GALA Yuzawa Snow Resort · Tanigawa 77 &amp; 82">
-              <div class="photo-loader absolute inset-0 flex flex-col items-center justify-center text-sky-200 text-xs font-heading font-semibold gap-1.5 z-10">
-                <i data-lucide="camera" class="w-5 h-5 animate-pulse text-sky-300"></i>
-                <span>กำลังโหลดภาพสถานที่จริง...</span>
-              </div>
-              <img alt="Gala Yuzawa snow ski" class="real-photo-img w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none"></div>
-              <div class="caption-badge hidden absolute top-3 left-3 bg-black/55 backdrop-blur-md border border-white/20 text-white text-[10.5px] font-heading font-semibold px-2.5 py-1 rounded-full z-20"></div>
-              <div class="absolute bottom-3 left-3.5 right-3.5 text-white z-20">
-                <span class="bg-[#0284C7] font-num text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full">เช้า–บ่ายต้น · 08:40 – 13:51 น.</span>
-                <div class="font-heading text-sm sm:text-base font-extrabold mt-0.5">❄️ GALA Yuzawa (Tanigawa 77 / 82)</div>
-              </div>
-            </div>
-
-            <!-- Photo 2: Akihabara -->
-            <div class="relative h-52 sm:h-64 photo-shimmer overflow-hidden landmark-card"
-                 data-photo-slot
-                 data-local-src="./images/day4-akihabara.jpg"
-                 data-wiki-query="Akihabara Electric Town Tokyo"
-                 data-caption="📍 Ameyoko · ตึกม่วง Takeya &amp; Akihabara · โตเกียว">
-              <div class="photo-loader absolute inset-0 flex flex-col items-center justify-center text-sky-200 text-xs font-heading font-semibold gap-1.5 z-10">
-                <i data-lucide="camera" class="w-5 h-5 animate-pulse text-sky-300"></i>
-                <span>กำลังโหลดภาพสถานที่จริง...</span>
-              </div>
-              <img alt="Akihabara Electric Town Tokyo" class="real-photo-img w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent pointer-events-none"></div>
-              <div class="caption-badge hidden absolute top-3 left-3 bg-black/55 backdrop-blur-md border border-white/20 text-white text-[10.5px] font-heading font-semibold px-2.5 py-1 rounded-full z-20"></div>
-              <div class="absolute bottom-3 left-3.5 right-3.5 text-white z-20">
-                <span class="bg-indigo-600 font-num text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full">บ่าย–ค่ำ · 15:10 – 19:45 น.</span>
-                <div class="font-heading text-sm sm:text-base font-extrabold mt-0.5">🎌 Ameyoko · ตึกม่วง Takeya &amp; Akihabara</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-5 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="bg-[#0284C7] text-white font-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">JR Pass (Day 1/3)</span>
-                  <span class="font-num text-xs font-extrabold text-[#0284C7]">DAY 4 · อาทิตย์ 28 ก.พ. 2027</span>
-                </div>
-                <h3 class="text-lg sm:text-xl font-extrabold text-[#0F294A]">
-                  เล่นหิมะ GALA Yuzawa → ตลาด Ameyoko &amp; ตึกม่วง Takeya → ย่านอนิเมะ Akihabara
-                </h3>
-              </div>
-              <span class="font-num text-xs font-extrabold bg-sky-50 text-[#0369A1] border border-sky-200 px-3 py-1 rounded-full">
-                ใช้ JR TOKYO Wide Pass ฟรีตลอดวัน
-              </span>
-            </div>
-
-            <ol class="space-y-2.5 text-sm sm:text-[15px] text-slate-700 border-l-2 border-[#0284C7] pl-4 ml-1 leading-relaxed">
-              <li><strong class="font-num text-[#0F294A]">07:05 น.</strong> ออกจากที่พัก <strong>Kimiko Jujo House</strong> เดิน 2–5 นาทีขึ้น <span class="font-num font-bold text-emerald-700">JR Saikyo Line</span> ที่สถานี <strong>JR Jujo</strong> (<span class="font-num">~07:10 น.</span>) → ถึงสถานีชุมทาง <strong>JR Omiya</strong> เวลา <strong class="font-num">07:28 น.</strong></li>
-              <li><strong class="font-num text-[#0F294A]">07:38 – 08:40 น.</strong> ต่อชินคันเซ็นขบวนระบุที่นั่ง <strong>Joetsu Shinkansen Tanigawa 77</strong> (<span class="font-num">Omiya 07:38 → GALA Yuzawa 08:40</span>)</li>
-              <li><strong class="font-num text-[#0F294A]">08:45 – 13:30 น.</strong> ขึ้นกระเช้า <strong>Diligence Gondola</strong> เล่นหิมะบนลานสกี <strong>GALA Yuzawa</strong> (ถ่ายรูปจุดชมวิวระฆังแห่งความรัก, เล่นถาดเลื่อนหิมะ และทานมื้อเที่ยง)</li>
-              <li><strong class="font-num text-[#0F294A]">13:51 – 15:02 น.</strong> นั่งชินคันเซ็นขากลับขบวนระบุที่นั่ง <strong>Joetsu Shinkansen Tanigawa 82</strong> (<span class="font-num">GALA Yuzawa 13:51 → JR Ueno 15:02</span>)</li>
-              <li><strong class="font-num text-[#0F294A]">15:10 – 17:25 น.</strong> เดินช้อปตลาด <strong>Ameyoko</strong> (ออก <em>Hirokoji / Shinobazu Exit</em>) และเหมาขนม/ของฝากที่ <strong>ตึกม่วง Takeya</strong> ใกล้สถานี <em>JR Okachimachi</em> <em>(เคาน์เตอร์ Tax-Free ปิด ~19:45 น. พกพาสปอร์ตตัวจริงไปด้วย)</em></li>
-              <li><strong class="font-num text-[#0F294A]">17:35 – 19:45 น.</strong> นั่งรถไฟสาย <strong>JR Yamanote / Keihin-Tohoku</strong> จาก <em>JR Okachimachi</em> (<span class="font-num">1 สถานี · 2 นาที</span>) ลง <strong>JR Akihabara</strong> เดินช้อปย่านอนิเมะ (ตึก <strong>Radio Kaikan</strong>, <strong>Animate</strong>, <strong>Mandarake</strong> ปิด <span class="font-num">20:00 น.</span> ในวันอาทิตย์)</li>
-              <li><strong class="font-num text-[#0F294A]">19:55 – 20:17 น. (ขากลับที่พัก):</strong> ขึ้น <span class="font-num font-bold text-sky-700">JR Keihin-Tohoku Line</span> (สีฟ้า · <em>ชานชาลา 1</em>) จาก <strong>JR Akihabara</strong> (<span class="font-num">17 นาที</span>) ลง <strong>JR Higashi-Jujo</strong> เดิน 3–5 นาทีกลับถึง <strong>Kimiko Jujo House</strong></li>
-            </ol>
-          </div>
-        </article>
-
-        <!-- DAY 5 PANEL (MT. FUJI + RED LINE BUS OPTIONS + JORUDAN TIMETABLE NOTE) -->
-        <article data-day-panel="5" class="day-panel-card landmark-card bg-white rounded-3xl border-2 border-orange-400/50 overflow-hidden shadow-sm">
-          <div class="relative h-56 sm:h-68 photo-shimmer overflow-hidden"
-               data-photo-slot
-               data-local-src="./images/day5.jpg"
-               data-wiki-query="Chureito Pagoda Mount Fuji"
-               data-caption="📍 Chureito Pagoda &amp; Lake Kawaguchiko · ยามานาชิ">
-            <div class="photo-loader absolute inset-0 flex flex-col items-center justify-center text-sky-200 text-xs font-heading font-semibold gap-1.5 z-10">
-              <i data-lucide="camera" class="w-5 h-5 animate-pulse text-sky-300"></i>
-              <span>กำลังโหลดภาพสถานที่จริง...</span>
-            </div>
-            <img alt="Chureito Pagoda Mount Fuji" class="real-photo-img w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
-            <div class="caption-badge hidden absolute top-3 left-3.5 bg-black/55 backdrop-blur-md border border-white/20 text-white text-[11px] font-heading font-semibold px-3 py-1 rounded-full z-20"></div>
-            <div class="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white z-20">
-              <div>
-                <span class="bg-orange-600 text-white font-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">DAY 5 · จันทร์ 1 มี.ค. 2027 · JR Pass (Day 2/3)</span>
-                <h3 class="text-lg sm:text-xl font-extrabold mt-1">ภูเขาไฟฟูจิ · เจดีย์แดง Chureito · ทะเลสาบ Kawaguchiko &amp; Oishi Park</h3>
-              </div>
-              <span class="font-num text-xs font-extrabold bg-black/55 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full">
-                Fuji Excursion 3 (07:30 น.) · ฟรี JR Pass
-              </span>
-            </div>
-          </div>
-
-          <div class="p-5 sm:p-6 space-y-4">
-            <ol class="space-y-2.5 text-sm sm:text-[15px] text-slate-700 border-l-2 border-orange-500 pl-4 ml-1 leading-relaxed">
-              <li><strong class="font-num text-[#0F294A]">06:50 น.</strong> ออกจากที่พัก <strong>Kimiko Jujo House</strong> เดิน 2–5 นาทีขึ้น <span class="font-num font-bold text-emerald-700">JR Saikyo Line</span> ที่ <strong>JR Jujo</strong> (<span class="font-num">~07:00 – 07:11 น.</span>) → ถึง <strong>JR Shinjuku</strong> เดินเปลี่ยนชานชาลา <strong>9 หรือ 10</strong> <em>(หมายเหตุ: แนะนำเช็กตารางเวลาขบวนย่อยในโตเกียว <span class="font-num">Jujo → Shinjuku</span> ผ่านแอป <strong>Jorudan</strong> หรือ <strong>Google Maps</strong> อีกครั้งหลังตารางรถไฟรอบเดือน มี.ค. 2027 ประกาศช่วงปลาย ม.ค. 2027)</em></li>
-              <li><strong class="font-num text-[#0F294A]">07:30 – 09:13 น.</strong> นั่งรถไฟด่วน <strong>Fuji Excursion 3</strong> (ใช้ JR Pass จองที่นั่งฟรี) ลงสถานี <strong>Shimoyoshida</strong> (<span class="font-num">09:13 น.</span>) เดินขึ้นชมวิวเจดีย์แดง <strong>Chureito Pagoda</strong> คู่ภูเขาไฟฟูจิช่วงเช้าที่ฟ้าเปิดชัดที่สุด</li>
-              <li><strong class="font-num text-[#0F294A]">11:00 – 14:45 น.</strong> นั่งรถไฟสาย Fujikyuko (<span class="font-num">2 สถานี · ฟรี JR Pass</span>) ไปสุดสายที่ <strong>Kawaguchiko</strong> แล้วต่อรถบัส <strong>Red Line</strong> ไปสวนริมทะเลสาบ <strong>Oishi Park</strong> (ดูตารางเปรียบเทียบค่ารถบัส Red Line ด้านล่าง)</li>
-              <li><strong class="font-num text-[#0F294A]">ขากลับโตเกียว:</strong> นั่งรถไฟด่วน <strong>Fuji Excursion</strong> จากสถานี Kawaguchiko รอบบ่าย <strong class="font-num text-orange-800">15:03 / 16:51 / 17:36 น.</strong> (ใช้ JR Pass จองที่นั่งฟรี) กลับเข้า <strong>JR Shinjuku</strong></li>
-            </ol>
-
-            <!-- Red Line Bus Payment Comparison (IC Card Pay-Per-Ride vs 1-Day Pass) -->
-            <div class="bg-orange-50/75 border border-orange-200 rounded-2xl p-4 space-y-2.5">
-              <div class="font-heading text-xs sm:text-sm font-bold text-orange-950">
-                🚌 เปรียบเทียบวิธีจ่ายค่ารถบัสรอบทะเลสาบ Kawaguchiko (Red Line Bus · จ่ายส่วนตัวนอกกองกลาง):
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-[13px]">
-                <div class="bg-white rounded-xl border border-orange-200 p-3.5">
-                  <div class="font-heading font-bold text-[#0F294A] flex items-center justify-between">
-                    <span>1. แตะบัตร IC Card รายเที่ยว (แนะนำถ้าไปแค่ Oishi Park)</span>
-                    <span class="font-num text-emerald-700 font-extrabold">~¥1,000–¥1,500/คน</span>
-                  </div>
-                  <p class="text-slate-600 mt-1 leading-relaxed">
-                    ค่าโดยสารไป–กลับระหว่างสถานี Kawaguchiko ↔ สวน <strong>Oishi Park</strong> ตกเที่ยวละ <span class="font-num font-bold">¥530</span> (ไป–กลับ <span class="font-num font-bold">¥1,060</span>) สะดวก ไม่ต้องต่อคิวซื้อตั๋วกระดาษ หากนั่งไม่เกิน 2–3 เที่ยวจ่ายรายเที่ยวคุ้มกว่า
-                  </p>
-                </div>
-                <div class="bg-white rounded-xl border border-orange-200 p-3.5">
-                  <div class="font-heading font-bold text-[#0F294A] flex items-center justify-between">
-                    <span>2. ตั๋วเหมา Sightseeing Bus 1-Day Pass</span>
-                    <span class="font-num text-orange-700 font-extrabold">¥1,500/คน</span>
-                  </div>
-                  <p class="text-slate-600 mt-1 leading-relaxed">
-                    ขึ้นลงรถบัส Red Line / Green Line ได้ไม่จำกัดรอบภายใน 1 วัน ซื้อได้ที่เคาน์เตอร์หน้าสถานี Kawaguchiko เหมาะสำหรับวันที่ต้องการแวะลงถ่ายรูปหลายป้าย (เช่น Oishi Park + Music Forest + กระเช้า Kachi Kachi)
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Interactive 3-Option Fuji Photo Angle Selector -->
-            <div class="pt-3 border-t border-slate-100">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div class="font-heading text-xs sm:text-sm font-bold text-[#0F294A]">
-                  📸 โหวตมุมถ่ายรูปฟูจิ (บันทึกแผนที่เลือกไว้ลงเครื่องอัตโนมัติ):
-                </div>
-                <span id="main-fuji-vote-badge" class="font-num text-xs font-extrabold bg-orange-50 border border-orange-200 text-orange-800 px-3 py-1 rounded-xl">
-                  แผนที่เลือกไว้: แผน A
-                </span>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-[13px]">
-                <div id="main-fuji-card-A" class="bg-orange-50/40 rounded-2xl border-2 border-orange-500 p-4 flex flex-col justify-between">
-                  <div>
-                    <div class="font-heading font-bold text-orange-700 mb-1">แผน A: เจดีย์แดง Chureito + Oishi Park</div>
-                    <p class="text-slate-600 leading-relaxed">เช้าขึ้นเจดีย์แดง <strong>Chureito Pagoda</strong> (ชมวิวฟูจิคู่เจดีย์ 5 ชั้น) → บ่ายนั่งบัส Red Line ไปสวนริมทะเลสาบ <strong>Oishi Park</strong> ชมวิวฟูจิเต็มตาไม่มีอะไรบัง</p>
-                  </div>
-                  <button type="button" data-fuji-plan="A" class="main-fuji-btn mt-3 w-full py-2 rounded-xl font-heading font-bold bg-orange-600 text-white transition">✓ เลือกแผน A ไว้แล้ว</button>
-                </div>
-
-                <div id="main-fuji-card-B" class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-                  <div>
-                    <div class="font-heading font-bold text-sky-700 mb-1">แผน B: Lawson วิวฟูจิ + กระเช้า Kachi Kachi</div>
-                    <p class="text-slate-600 leading-relaxed">แวะถ่ายรูปมุมฮิต <strong>Lawson หน้าสถานี Kawaguchiko</strong> → ขึ้นกระเช้า <strong>Mt. Fuji Panoramic Ropeway (Kachi Kachi)</strong> ชมวิวทะเลสาบมุมสูงจากยอดเขา</p>
-                  </div>
-                  <button type="button" data-fuji-plan="B" class="main-fuji-btn mt-3 w-full py-2 rounded-xl font-heading font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">กดเลือกแผน B</button>
-                </div>
-
-                <div id="main-fuji-card-C" class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between">
-                  <div>
-                    <div class="font-heading font-bold text-emerald-700 mb-1">แผน C: เน้นชิลรอบทะเลสาบ + คาเฟ่วิวฟูจิ</div>
-                    <p class="text-slate-600 leading-relaxed">ไม่เน้นเดินขึ้นบันไดสูง นั่งบัสแวะคาเฟ่วิวฟูจิริมทะเลสาบ เดินเล่นถ่ายรูปริมน้ำและหมู่บ้านโบราณ <strong>Oshino Hakkai</strong> แบบสบายๆ</p>
-                  </div>
-                  <button type="button" data-fuji-plan="C" class="main-fuji-btn mt-3 w-full py-2 rounded-xl font-heading font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">กดเลือกแผน C</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- DAY 6 PANEL -->
-        <article data-day-panel="6" class="day-panel-card landmark-card bg-white rounded-3xl border-2 border-rose-400/45 overflow-hidden shadow-sm">
-          <div class="relative h-56 sm:h-68 photo-shimmer overflow-hidden"
-               data-photo-slot
-               data-local-src="./images/day6.jpg"
-               data-wiki-query="Tokyo Disneyland Cinderella Castle"
-               data-caption="📍 Tokyo Disneyland · สถานี JR Maihama">
-            <div class="photo-loader absolute inset-0 flex flex-col items-center justify-center text-sky-200 text-xs font-heading font-semibold gap-1.5 z-10">
-              <i data-lucide="camera" class="w-5 h-5 animate-pulse text-sky-300"></i>
-              <span>กำลังโหลดภาพสถานที่จริง...</span>
-            </div>
-            <img alt="Tokyo Disneyland Cinderella Castle" class="real-photo-img w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
-            <div class="caption-badge hidden absolute top-3 left-3.5 bg-black/55 backdrop-blur-md border border-white/20 text-white text-[11px] font-heading font-semibold px-3 py-1 rounded-full z-20"></div>
-            <div class="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white z-20">
-              <div>
-                <span class="bg-rose-600 text-white font-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">DAY 6 · อังคาร 2 มี.ค. 2027 · JR Pass (Day 3/3)</span>
-                <h3 class="text-lg sm:text-xl font-extrabold mt-1">Tokyo Disneyland เต็มวันตั้งแต่เช้าจรดค่ำ</h3>
-              </div>
-              <span class="font-num text-xs font-extrabold bg-black/55 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full">
-                JR Keiyo Line → Maihama · ฟรี JR Pass
-              </span>
-            </div>
-          </div>
-
-          <div class="p-5 sm:p-6">
-            <ol class="space-y-2.5 text-sm sm:text-[15px] text-slate-700 border-l-2 border-rose-500 pl-4 ml-1 leading-relaxed">
-              <li><strong class="font-num text-[#0F294A]">07:15 น.</strong> ออกจากบ้าน <strong>Kimiko Jujo House</strong> เดิน 3–5 นาทีไปขึ้นสาย <span class="font-num font-bold text-sky-700">JR Keihin-Tohoku Line</span> ที่ <strong>JR Higashi-Jujo</strong> (<span class="font-num">23 นาที</span>) → <strong>JR Tokyo</strong> → ต่อสาย <span class="font-num font-bold text-rose-600">JR Keiyo Line</span> (<span class="font-num">15 นาที</span>) → ถึงสถานี <strong>JR Maihama</strong> เวลาประมาณ <strong class="font-num">08:15 น.</strong> (รวม ~50 นาที ใช้ JR Pass วันสุดท้ายฟรีตลอดสาย)</li>
-              <li><strong class="font-num text-[#0F294A]">ตลอดทั้งวัน:</strong> สนุกกับเครื่องเล่น ขบวนพาเหรด และโชว์พลุช่วงค่ำที่ <strong>Tokyo Disneyland</strong> เต็มวันก่อนนั่งรถไฟกลับที่พัก</li>
-            </ol>
-          </div>
-        </article>
-
-        <!-- DAY 7 PANEL -->
-        <article data-day-panel="7" class="day-panel-card landmark-card bg-white rounded-3xl border-2 border-indigo-400/50 overflow-hidden shadow-sm">
-          <div class="relative h-56 sm:h-68 photo-shimmer overflow-hidden"
-               data-photo-slot
-               data-local-src="./images/day7.jpg"
-               data-wiki-query="Kaminarimon Sensoji Asakusa Tokyo"
-               data-caption="📍 Senso-ji Temple (Asakusa) &amp; Keisei Skyliner · โตเกียว">
-            <div class="photo-loader absolute inset-0 flex flex-col items-center justify-center text-sky-200 text-xs font-heading font-semibold gap-1.5 z-10">
-              <i data-lucide="camera" class="w-5 h-5 animate-pulse text-sky-300"></i>
-              <span>กำลังโหลดภาพสถานที่จริง...</span>
-            </div>
-            <img alt="Kaminarimon Sensoji Asakusa Tokyo" class="real-photo-img w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
-            <div class="caption-badge hidden absolute top-3 left-3.5 bg-black/55 backdrop-blur-md border border-white/20 text-white text-[11px] font-heading font-semibold px-3 py-1 rounded-full z-20"></div>
-            <div class="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-end justify-between gap-2 text-white z-20">
-              <div>
-                <span class="bg-indigo-700 text-white font-num text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">DAY 7 · พุธ 3 มี.ค. 2027 · วันกลับไทย</span>
-                <h3 class="text-lg sm:text-xl font-extrabold mt-1">เช็กเอาต์ · ฝากกระเป๋า Nippori · วัดอาซากุสะ Senso-ji · Skyliner · บินกลับ VZ833</h3>
-              </div>
-              <span class="font-num text-xs font-extrabold bg-black/55 backdrop-blur-sm border border-white/20 px-3 py-1 rounded-full">
-                Keisei Skyliner ¥2,580/คน · VZ833 (19:00 น.)
-              </span>
-            </div>
-          </div>
-
-          <div class="p-5 sm:p-6">
-            <ol class="space-y-2.5 text-sm sm:text-[15px] text-slate-700 border-l-2 border-indigo-600 pl-4 ml-1 leading-relaxed">
-              <li><strong class="font-num text-[#0F294A]">09:30 น.</strong> เช็กเอาต์ออกจากบ้าน <strong>Kimiko Jujo House</strong> เดิน 3–5 นาทีไปสถานี <strong>JR Higashi-Jujo</strong></li>
-              <li><strong class="font-num text-[#0F294A]">09:45 – 09:55 น.</strong> นั่งสาย <span class="font-num font-bold text-sky-700">JR Keihin-Tohoku Line</span> ตรง 10 นาที (<span class="font-num">¥180</span>) ลงสถานี <strong>Nippori</strong> → <strong class="font-num">10:00 น.</strong> ฝากกระเป๋าใบใหญ่ที่ตู้ล็อกเกอร์ฝั่ง <strong>Keisei Nippori / Ueno</strong> (<span class="font-num">¥700–¥1,000/ตู้</span>)</li>
-              <li><strong class="font-num text-[#0F294A]">10:35 – 15:00 น.</strong> เที่ยววัด <strong>Senso-ji (Asakusa)</strong> ถ่ายรูปประตูโคมแดง Kaminarimon เดินเล่นถนน Nakamise ทานมื้อเที่ยง และถ่ายรูปคู่ <strong>Tokyo Skytree</strong></li>
-              <li><strong class="font-num text-[#0F294A]">15:25 น.</strong> กลับมารับกระเป๋าที่ <strong>Nippori</strong> → <strong class="font-num">16:00 น.</strong> นั่งรถไฟด่วน <strong>Keisei Skyliner</strong> (<span class="font-num">36 นาที · ¥2,580 / คน</span>) ถึง <strong>สนามบินนาริตะ Terminal 1 (NRT)</strong> เวลา <strong class="font-num">16:36 น.</strong></li>
-              <li><strong class="font-num text-[#0F294A]">19:00 น.</strong> บินกลับกรุงเทพฯ ด้วยเที่ยวบิน <strong>Thai Vietjet Air VZ833</strong> <em>(ถึงสนามบินสุวรรณภูมิ BKK เวลา <strong class="font-num">00:15 น.</strong> เช้าวันพฤหัสบดีที่ <strong>4 มี.ค. 2027</strong>)</em></li>
-            </ol>
-          </div>
-        </article>
-
-      </div>
+      <!-- Dynamic 7-Day Itinerary Cards Rendered Here -->
+      <div id="itinerary-container" class="space-y-6"></div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 4) OPENING & CLOSING HOURS TABLE (STATIONS, COUNTERS & SUNDAY SHOPS)  -->
-    <!-- ===================================================================== -->
-    <section id="hours-section" aria-labelledby="hours-heading" class="space-y-5">
+    <!-- =================================================================== -->
+    <!-- SECTION 2: #stay-section (ACCOMMODATIONS — SECURE & ACCURATE)       -->
+    <!-- =================================================================== -->
+    <section id="stay-section" class="space-y-5 pt-6 border-t border-[#ECEFF5]">
       <div>
-        <div class="font-num text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0284C7]">
-          STATION &amp; SHOP OPERATING HOURS · TOKYO &amp; KANTO
+        <div class="font-en text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-secondary);">
+          ACCOMMODATIONS (6 NIGHTS)
         </div>
-        <h2 id="hours-heading" class="text-xl sm:text-2xl font-extrabold text-[#0F294A] mt-0.5">
-          เวลาเปิด–ปิดสถานีรถไฟ เคาน์เตอร์ JR Pass และร้านค้าสำคัญ
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">
-          สรุปเวลาทำการของสถานีรถไฟ จุดแลกบัตร และร้านค้าในวันอาทิตย์ (28 ก.พ.) เพื่อให้วางแผนเดินช้อปได้ทันเวลา
-        </p>
-      </div>
-
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[680px]">
-            <thead>
-              <tr class="bg-[#0F294A] text-white text-[11.5px] font-heading font-bold uppercase tracking-wider">
-                <th class="py-3.5 px-4">หมวดหมู่</th>
-                <th class="py-3.5 px-4">สถานี / ร้านค้า / จุดบริการ</th>
-                <th class="py-3.5 px-4">เวลาเปิด – ปิด</th>
-                <th class="py-3.5 px-4">หมายเหตุสำหรับทริปของเรา</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
-              <tr class="bg-sky-50/40">
-                <td class="py-3.5 px-4"><span class="bg-sky-100 text-[#0369A1] text-[11px] font-heading font-bold px-2.5 py-1 rounded-lg">สถานี JR ในเมือง</span></td>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">JR Jujo · Higashi-Jujo · Ueno · Okachimachi · Akihabara · Shinjuku · Tokyo · Maihama</td>
-                <td class="py-3.5 px-4 font-num font-extrabold text-[#0284C7]">04:30 – 00:45 น.</td>
-                <td class="py-3.5 px-4 text-slate-600">เปิดตามขบวนแรก–สุดท้าย รถไฟออกถี่ทุก 3–7 นาที</td>
-              </tr>
-
-              <tr>
-                <td class="py-3.5 px-4"><span class="bg-cyan-100 text-cyan-800 text-[11px] font-heading font-bold px-2.5 py-1 rounded-lg">ลานสกี GALA</span></td>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">สถานี GALA Yuzawa &amp; กระเช้า Diligence (Day 4)</td>
-                <td class="py-3.5 px-4 font-num font-extrabold text-cyan-800">สถานี: 07:30 – 19:00 น.<br>กระเช้าปิด: 16:30 น.</td>
-                <td class="py-3.5 px-4 text-slate-600">ขาไป <strong>Tanigawa 77 (07:38–08:40)</strong> · ขากลับ <strong>Tanigawa 82 (13:51–15:02)</strong></td>
-              </tr>
-
-              <tr class="bg-orange-50/35">
-                <td class="py-3.5 px-4"><span class="bg-orange-100 text-orange-800 text-[11px] font-heading font-bold px-2.5 py-1 rounded-lg">รถไฟด่วนฟูจิ</span></td>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">Limited Express Fuji Excursion (Shinjuku ↔ Kawaguchiko)</td>
-                <td class="py-3.5 px-4 font-num font-extrabold text-orange-800">ขาไปรอบแรก: 07:30 น.<br>ขากลับ: 15:03 / 16:51 / 17:36 น.</td>
-                <td class="py-3.5 px-4 text-slate-600">จอดสถานี <strong>Shimoyoshida (09:13 น.)</strong> ใช้ JR Pass จองที่นั่งฟรีล่วงหน้า</td>
-              </tr>
-
-              <tr>
-                <td class="py-3.5 px-4"><span class="bg-indigo-100 text-indigo-800 text-[11px] font-heading font-bold px-2.5 py-1 rounded-lg">เคาน์เตอร์ JR Pass</span></td>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">JR East Travel Service Center (จุดแลกบัตรแข็ง &amp; จองที่นั่ง)</td>
-                <td class="py-3.5 px-4 font-num font-extrabold text-indigo-800">Tokyo Sta.: 07:30 – 20:30 น.<br>Ueno: 08:00 – 18:00 น. · Shinjuku: 08:00 – 19:00 น.</td>
-                <td class="py-3.5 px-4 text-slate-600"><strong>Day 3 (27 ก.พ.)</strong> ลงชินคันเซ็นที่ Tokyo Sta. แวะแลกบัตร + จองที่นั่ง Tanigawa &amp; Fuji ทันที</td>
-              </tr>
-
-              <tr class="bg-slate-50/60">
-                <td class="py-3.5 px-4"><span class="bg-slate-200 text-slate-800 text-[11px] font-heading font-bold px-2.5 py-1 rounded-lg">วันกลับนาริตะ</span></td>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">สถานี Nippori (ตู้ล็อกเกอร์ &amp; Keisei Skyliner · Day 7)</td>
-                <td class="py-3.5 px-4 font-num font-extrabold text-slate-800">ล็อกเกอร์: 04:45 – 00:45 น.<br>Skyliner: 05:40 – 22:40 น.</td>
-                <td class="py-3.5 px-4 text-slate-600">ฝากกระเป๋า 10:00 น. กลับมารับขึ้น Skyliner รอบ 16:00 น. (36 นาทีถึง NRT)</td>
-              </tr>
-
-              <tr class="bg-rose-50/40">
-                <td class="py-3.5 px-4"><span class="bg-rose-100 text-rose-800 text-[11px] font-heading font-bold px-2.5 py-1 rounded-lg">ช้อปปิ้ง (อา. 28 ก.พ.)</span></td>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">ตลาด Ameyoko (Ueno) &amp; ตึกม่วง Takeya (Okachimachi)</td>
-                <td class="py-3.5 px-4 font-num font-extrabold text-rose-700">Ameyoko: 10:00 – 19:30 น.<br>Takeya: 09:30 – 20:00 น.</td>
-                <td class="py-3.5 px-4 text-slate-600">เคาน์เตอร์ Tax-Free ตึกม่วงปิด ~19:45 น. ช้อปช่วง <strong>15:10 – 17:25 น.</strong></td>
-              </tr>
-
-              <tr>
-                <td class="py-3.5 px-4"><span class="bg-purple-100 text-purple-800 text-[11px] font-heading font-bold px-2.5 py-1 rounded-lg">อนิเมะ (อา. 28 ก.พ.)</span></td>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">Radio Kaikan · Animate · Mandarake · ตู้คีบตุ๊กตา GiGO/Taito</td>
-                <td class="py-3.5 px-4 font-num font-extrabold text-purple-800">Radio Kaikan &amp; Animate: 10:00 – 20:00 น.<br>Mandarake: 12:00 – 20:00 น. · GiGO/Taito: 10:00 – 23:00 น.</td>
-                <td class="py-3.5 px-4 text-slate-600">เดินช้อปช่วง <strong>17:35 – 19:45 น.</strong> ทันก่อนร้านอนิเมะปิดเวลา 20:00 น.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 5) ACCOMMODATIONS (NO REF/PIN) & PERSONAL EXPENSES OUTSIDE FUND       -->
-    <!-- ===================================================================== -->
-    <section id="accommodation-section" aria-labelledby="accom-heading" class="space-y-6">
-      <div>
-        <div class="font-num text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#0284C7]">
-          ACCOMMODATION &amp; PERSONAL EXPENSES OUTSIDE SHARED FUND
-        </div>
-        <h2 id="accom-heading" class="text-xl sm:text-2xl font-extrabold text-[#0F294A] mt-0.5">
-          ข้อมูลที่พักทั้ง 2 เมือง &amp; ค่าใช้จ่ายส่วนตัวนอกงบกองกลาง
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] mt-1">
+          ที่พักตลอดทริป (โอซาก้า 2 คืน + โตเกียว 4 คืน)
         </h2>
       </div>
 
-      <!-- 2 Accommodation Cards (Strict Privacy: NO Booking REF or PIN displayed) -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="bg-sky-100 text-[#0369A1] text-xs font-heading font-bold px-3 py-1 rounded-full">โอซาก้า · 2 คืน (25–27 ก.พ. 2027)</span>
-            <span class="font-num text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">✓ ชำระเงินแล้ว</span>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Osaka Hotel -->
+        <div class="soft-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">
+              โอซาก้า · 2 คืน (25–27 ก.พ. 2027)
+            </span>
+            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">
+              จองยืนยันแล้ว · รอตัดจ่าย 22 ก.พ. 2027
+            </span>
           </div>
-          <h3 class="text-base sm:text-lg font-extrabold text-[#0F294A]">
+          <h3 class="text-lg font-extrabold text-[#1E293B]">
             Smile Hotel Premium Osaka Higashi-Shinsaibashi
           </h3>
-          <div class="mt-2 inline-flex items-center gap-1.5 text-[11px] text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
-            <span>🔒 ซ่อนหมายเลข Booking REF / PIN เพื่อความปลอดภัยบนหน้าเว็บสาธารณะ</span>
+          <div class="inline-flex items-start gap-2 px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-600 text-xs font-semibold leading-relaxed">
+            <span class="shrink-0">🔒</span>
+            <span>สงวนรหัสการจอง (Booking REF/PIN) ไว้ในแชตกลุ่มส่วนตัวเพื่อความปลอดภัย</span>
           </div>
-          <ul class="mt-3.5 space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <li>• <strong>รูปแบบห้อง:</strong> 2 ห้อง Standard Twin (สำหรับผู้ใหญ่ 4 คน)</li>
-            <li>• <strong>ยอดชำระรวม (รวมในกองกลางแล้ว):</strong> <strong class="font-num text-[#0F294A]">฿7,514.32</strong> (<span class="font-num">฿1,878.58 / คน</span>)</li>
-            <li>• <strong>การเดินทาง:</strong> ลงสถานี Nagahoribashi ทางออก 7 (มีลิฟต์) เดิน 350 เมตร</li>
+          <ul class="space-y-1.5 text-sm text-slate-600">
+            <li>• <strong class="text-[#1E293B]">ยอดรวม 2 คืน:</strong> <strong class="tabular-nums text-[#1E293B]">฿7,514.32</strong> (<span class="tabular-nums">฿1,878.58/คน</span>)</li>
+            <li>• <strong class="text-[#1E293B]">สถานีใกล้สุด:</strong> Nagahoribashi (K16) ออก <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-xs">Exit 7 / Exit 5A (มีลิฟต์)</span> เดิน ~5 นาที</li>
           </ul>
         </div>
 
-        <div class="bg-white rounded-3xl border-2 border-emerald-500/35 p-5 sm:p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span class="bg-emerald-100 text-emerald-800 text-xs font-heading font-bold px-3 py-1 rounded-full">โตเกียว · 4 คืน (27 ก.พ. – 3 มี.ค. 2027)</span>
-            <span class="font-num text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">จองแล้วผ่าน Airbnb</span>
+        <!-- Tokyo Airbnb -->
+        <div class="soft-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-xs font-bold">
+              โตเกียว · 4 คืน (27 ก.พ. – 3 มี.ค. 2027)
+            </span>
+            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold">
+              จองแล้ว · ยกเลิกฟรีถึง 28 ม.ค. · รอตัดบัตร ~20 ม.ค. 2027
+            </span>
           </div>
-          <h3 class="text-base sm:text-lg font-extrabold text-[#0F294A]">
-            Kimiko Jujo House | Kita City (บ้านพักทั้งหลัง)
+          <h3 class="text-lg font-extrabold text-[#1E293B]">
+            Kimiko Jujo House (Kita City) — Airbnb
           </h3>
-          <div class="mt-2 text-xs text-slate-500">
-            บ้านทั้งหลัง <strong>3 ห้องนอน 2 ห้องน้ำ</strong> · ใกล้ JR Jujo (2–5 น.) &amp; JR Higashi-Jujo (3–5 น.)
+          <div class="inline-flex items-start gap-2 px-3.5 py-2.5 rounded-2xl bg-sky-50/70 border border-sky-100 text-sky-900 text-xs font-semibold leading-relaxed">
+            <span class="shrink-0">🏠</span>
+            <span>บ้านพักย่าน Jujo เดินผ่านถนนช้อปปิ้ง Jujo Ginza ใกล้สถานี JR Saikyo Line เดินทางไป Shinjuku/Shibuya/Omiya สะดวกมาก</span>
           </div>
-          <ul class="mt-3.5 space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <li>• <strong>ยอดล็อกราคาสุทธิ:</strong> <strong class="font-num text-emerald-700">$552.84 USD</strong> (<span class="font-num">≈ ฿18,989.00</span> / <span class="font-num">฿4,747.25 / คน</span>)</li>
-            <li>• <strong>การชำระเงิน &amp; ยกเลิกฟรี:</strong> ตัดบัตร Travel Card อัตโนมัติ <strong class="font-num text-[#0F294A]">~20 ม.ค. 2027</strong> (ยกเลิกฟรีถึง <strong class="font-num">28 ม.ค. 2027</strong>)</li>
-            <li>• <strong>ทริคประหยัดค่า FX:</strong> สลับวิธีจ่ายในแอป Airbnb เป็น Travel Card และเติมเงิน USD ไว้ก่อน 20 ม.ค. 2027</li>
+          <ul class="space-y-1.5 text-sm text-slate-600">
+            <li>• <strong class="text-[#1E293B]">ราคา Airbnb:</strong> <strong class="tabular-nums text-indigo-700">$552.84 USD</strong> (<span class="tabular-nums">~฿18,989</span> / <span class="tabular-nums">~฿4,747.25/คน</span>)</li>
+            <li>• <strong class="text-[#1E293B]">สถานีใกล้สุด:</strong> JR Jujo Station (JA14) ออก <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-xs">North Exit</span></li>
           </ul>
-        </div>
-      </div>
-
-      <!-- Personal Expenses Outside Shared Fund Table -->
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-[#0F294A]">
-              รายการค่าใช้จ่ายส่วนตัวนอกงบกองกลาง (จ่ายแยกตามจริงหน้างาน / บัตร IC Card)
-            </h3>
-            <p class="text-xs text-slate-500">รายการเหล่านี้ไม่รวมอยู่ในยอดกองกลาง ฿16,305.83 / คน</p>
-          </div>
-          <span class="font-num text-xs font-extrabold text-[#0369A1] bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
-            เตรียมเงินเยน / IC Card ส่วนตัว
-          </span>
-        </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[650px]">
-            <thead>
-              <tr class="bg-slate-50/70 border-b border-slate-200 text-[11px] font-heading font-bold uppercase text-slate-500">
-                <th class="py-3 px-4">รายการค่าใช้จ่ายส่วนตัว</th>
-                <th class="py-3 px-4">วันที่ใช้งาน</th>
-                <th class="py-3 px-4 text-right">ราคาต่อคน (JPY)</th>
-                <th class="py-3 px-4 text-right">รวม 4 คน (JPY)</th>
-                <th class="py-3 px-4">วิธีชำระเงิน &amp; รายละเอียด</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
-              <tr>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">ค่าเข้าหอคอยปราสาทโอซาก้า (Osaka Castle)</td>
-                <td class="py-3.5 px-4 font-num text-slate-600">Day 2 (ศ. 26 ก.พ.)</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">¥1,200</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">¥4,800</td>
-                <td class="py-3.5 px-4 text-slate-600">ปรับราคาใหม่ตั้งแต่ เม.ย. 2025 (จากเดิม ¥600)</td>
-              </tr>
-              <tr class="bg-slate-50/50">
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">ค่าตู้ล็อกเกอร์ฝากกระเป๋าใหญ่ สถานี Nippori</td>
-                <td class="py-3.5 px-4 font-num text-slate-600">Day 3 (ส. 27 ก.พ.) &amp; Day 7</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">¥350 – ¥500</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">¥1,400 – ¥2,000</td>
-                <td class="py-3.5 px-4 text-slate-600">ตู้ใหญ่ ¥700–¥1,000/ตู้ (แชร์ 2 ตู้ใหญ่)</td>
-              </tr>
-              <tr>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">ค่ารถบัส Red Line Kawaguchiko (เลือก 1 แบบ)</td>
-                <td class="py-3.5 px-4 font-num text-slate-600">Day 5 (จ. 1 มี.ค.)</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-orange-700">¥1,000 – ¥1,500</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">¥4,000 – ¥6,000</td>
-                <td class="py-3.5 px-4 text-slate-600">แตะ <strong>IC Card รายเที่ยว</strong> (~¥1,000–¥1,500) หรือซื้อ <strong>1-Day Pass (¥1,500)</strong></td>
-              </tr>
-              <tr class="bg-slate-50/50">
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">ค่ารถไฟด่วน Keisei Skyliner (Nippori/Ueno → Narita)</td>
-                <td class="py-3.5 px-4 font-num text-slate-600">Day 7 (พ. 3 มี.ค.)</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-indigo-700">¥2,580</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">¥10,320</td>
-                <td class="py-3.5 px-4 text-slate-600">บัตร JR Pass หมดอายุแล้ว ซื้อตั๋วระบุที่นั่งวันเดินทาง</td>
-              </tr>
-              <tr>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">ค่าเติมบัตร IC Card (Suica / ICOCA) รถไฟในเมือง</td>
-                <td class="py-3.5 px-4 font-num text-slate-600">Day 1–3 &amp; Day 7</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">~¥2,500 – ¥3,000</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">~¥10,000 – ¥12,000</td>
-                <td class="py-3.5 px-4 text-slate-600">Nankai สนามบินคันไซ, Metro โอซาก้า, JR ช่วงนอกพาส</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 6) SHARED FUND (MAKE BY KBANK) · ZERO-DEFICIT SCHEDULE & VISABAY20    -->
-    <!-- ===================================================================== -->
-    <section id="shared-fund-section" aria-labelledby="fund-heading" class="pt-6 border-t-2 border-slate-200/80 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
-        <div>
-          <div class="font-num text-[11px] font-extrabold uppercase tracking-[0.14em] text-emerald-700">
-            SHARED FUND &amp; ZERO-DEFICIT CASH FLOW · MAKE BY KBANK
-          </div>
-          <h2 id="fund-heading" class="text-xl sm:text-2xl font-extrabold text-[#0F294A] mt-0.5">
-            สรุปงบกองกลาง &amp; ตารางเก็บเงิน 4 งวดใหม่ (ไม่ติดลบทุกวันเปิดขายตั๋ว)
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            ปรับงวดที่ 2 และงวดที่ 3 ใหม่ให้พอดีกับวันเปิดขายจริงของตั๋ว Tokyo Disneyland (2 ม.ค.), ตัดบัตร Airbnb (20 ม.ค.) และชินคันเซ็น Nozomi 18 (27 ม.ค.)
-          </p>
+    <!-- =================================================================== -->
+    <!-- SECTION 3: #budget-section (SHARED FUND & 4-INSTALLMENT ZERO-DEFICIT)-->
+    <!-- =================================================================== -->
+    <section id="budget-section" class="space-y-6 pt-6 border-t border-[#ECEFF5]">
+      <div>
+        <div class="font-en text-xs font-extrabold uppercase tracking-widest text-emerald-600">
+          SHARED FUND &amp; ZERO-DEFICIT CASH FLOW
         </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] mt-1">
+          งบกองกลาง · ตารางโอน 4 งวด &amp; ค่าใช้จ่ายส่วนตัว
+        </h2>
+      </div>
 
-        <div class="bg-[#0F294A] text-white px-4 py-3 rounded-2xl shadow-sm flex items-center gap-4">
-          <div>
-            <div class="text-[11px] text-sky-300 font-semibold">ยอดกองกลางรวมต่อคน</div>
-            <div class="font-num text-lg sm:text-xl font-extrabold text-amber-300">฿16,305.83</div>
-          </div>
-          <div class="h-8 w-px bg-white/15"></div>
-          <div>
-            <div class="text-[11px] text-sky-300 font-semibold">ยอดรวม 4 คน</div>
-            <div class="font-num text-lg sm:text-xl font-extrabold text-white">฿65,223.32</div>
-          </div>
+      <!-- Summary Metric Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="soft-card rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-500">รวมกองกลาง 4 คน</div>
+          <div class="font-en text-lg sm:text-xl font-extrabold text-[#1E293B] tabular-nums mt-1">฿65,223.32</div>
+        </div>
+        <div class="soft-card rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-500">เฉลี่ย / คน</div>
+          <div class="font-en text-lg sm:text-xl font-extrabold text-emerald-600 tabular-nums mt-1">฿16,305.83</div>
+        </div>
+        <div class="soft-card rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-500">บัญชีกองกลาง</div>
+          <div class="font-en text-base sm:text-lg font-extrabold text-[#1E293B] mt-1">MAKE by KBank</div>
+        </div>
+        <div class="soft-card rounded-2xl p-4">
+          <div class="text-xs font-semibold text-slate-500">ยอดปิดบัญชี (22 ก.พ.)</div>
+          <div class="font-en text-lg sm:text-xl font-extrabold text-emerald-600 tabular-nums mt-1">฿0.00 ✅</div>
         </div>
       </div>
 
-      <!-- 6 ITEMS INCLUDED IN SHARED FUND -->
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm sm:text-base font-extrabold text-[#0F294A]">
-            รายการค่าใช้จ่ายทั้งหมดในกองกลาง (6 รายการ · รวม ฿65,223.32)
+      <!-- Table 1: Shared Fund 6 Categories -->
+      <div class="soft-card rounded-3xl overflow-hidden">
+        <div class="px-5 py-4 bg-slate-50/80 border-b border-[#ECEFF5] flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-[#1E293B] text-sm sm:text-base">
+            ตารางที่ 1: รายการค่าใช้จ่ายกองกลาง 6 หมวด
           </h3>
-          <span class="text-xs font-heading font-bold text-[#0F294A] bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
-            เรียงตามวันจ่ายจริง
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums">
+            รวม ฿65,223.32 (฿16,305.83/คน)
           </span>
         </div>
-
         <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[660px]">
+          <table class="w-full text-left border-collapse min-w-[640px]">
             <thead>
-              <tr class="bg-slate-50/70 border-b border-slate-200 text-[11px] font-heading font-bold uppercase text-slate-500">
+              <tr class="bg-slate-50/50 border-b border-[#ECEFF5] text-xs font-bold text-slate-500">
                 <th class="py-3 px-4">รายการในกองกลาง</th>
-                <th class="py-3 px-4">กำหนดวันจอง / ตัดบัตร</th>
-                <th class="py-3 px-4 text-right">เฉลี่ยต่อคน</th>
-                <th class="py-3 px-4 text-right">ยอดรวม 4 คน</th>
-                <th class="py-3 px-4">สถานะ / ช่องทางจอง</th>
+                <th class="py-3 px-4 text-right">รวม 4 คน</th>
+                <th class="py-3 px-4 text-right">เฉลี่ย / คน</th>
+                <th class="py-3 px-4">กำหนดจ่าย / สถานะ</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
-              <tr class="bg-emerald-50/40">
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">1. ที่พักโอซาก้า 2 คืน (Smile Hotel Premium)</td>
-                <td class="py-3.5 px-4 font-num font-bold text-emerald-700">ชำระเงินแล้ว</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">฿1,878.58</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">฿7,514.32</td>
-                <td class="py-3.5 px-4"><span class="bg-emerald-100 text-emerald-800 text-[11px] font-heading font-bold px-2.5 py-0.5 rounded-full">✓ จ่ายแล้ว</span></td>
+            <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#1E293B]">1. JR TOKYO Wide Pass (4 ใบ)</td>
+                <td class="py-3 px-4 text-right font-bold tabular-nums">฿11,544.00</td>
+                <td class="py-3 px-4 text-right tabular-nums">฿2,886.00</td>
+                <td class="py-3 px-4 text-amber-700 font-semibold">กดซื้อ 10 ธ.ค. 2026 (โค้ด VISABAY20)</td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">2. JR TOKYO Wide Pass (3 วัน) 4 ใบ</td>
-                <td class="py-3.5 px-4 font-num font-bold text-amber-800">พฤ. 10 ธ.ค. 2026</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">฿2,886.00</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">฿11,544.00</td>
-                <td class="py-3.5 px-4 text-slate-600">Klook ฿3,386 − โค้ด <strong>VISABAY20</strong> ฿500 (แยก 4 ออเดอร์)</td>
-              </tr>
-              <tr class="bg-rose-50/35">
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">3. ตั๋ว Tokyo Disneyland (2 มี.ค. 2027) 4 ใบ</td>
-                <td class="py-3.5 px-4 font-num font-bold text-rose-700">ส. 2 ม.ค. 2027 (12:00 น. ไทย)</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">฿2,452.00</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">฿9,808.00</td>
-                <td class="py-3.5 px-4 text-slate-600">เปิดขายล่วงหน้า 2 เดือน เวลา <strong>14:00 น. ญี่ปุ่น (12:00 น. ไทย)</strong></td>
+                <td class="py-3 px-4 font-semibold text-[#1E293B]">2. Kimiko Jujo House (Airbnb โตเกียว 4 คืน · $552.84)</td>
+                <td class="py-3 px-4 text-right font-bold tabular-nums">฿18,989.00</td>
+                <td class="py-3 px-4 text-right tabular-nums">฿4,747.25</td>
+                <td class="py-3 px-4 text-indigo-700 font-semibold">ตัดบัตร ~20 ม.ค. 2027</td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">4. ที่พักโตเกียว Airbnb 4 คืน ($552.84 USD)</td>
-                <td class="py-3.5 px-4 font-num font-bold text-indigo-700">~20 ม.ค. 2027</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">฿4,747.25</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">฿18,989.00</td>
-                <td class="py-3.5 px-4 text-slate-600">ตัดบัตร Travel Card อัตโนมัติ (ยกเลิกฟรีถึง 28 ม.ค. 2027)</td>
-              </tr>
-              <tr class="bg-sky-50/35">
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">5. ชินคันเซ็น Nozomi 18 (Shin-Osaka → Tokyo) 4 ที่นั่ง</td>
-                <td class="py-3.5 px-4 font-num font-bold text-[#0284C7]">~พ. 27 ม.ค. 2027</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">฿3,092.00</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">฿12,368.00</td>
-                <td class="py-3.5 px-4 text-slate-600">จองผ่านแอป <strong>SmartEX</strong> (เลือกที่นั่งฝั่ง <strong>E</strong> ชมฟูจิ)</td>
+                <td class="py-3 px-4 font-semibold text-[#1E293B]">3. Shinkansen Nozomi 18 (4 ใบ)</td>
+                <td class="py-3 px-4 text-right font-bold tabular-nums">฿12,368.00</td>
+                <td class="py-3 px-4 text-right tabular-nums">฿3,092.00</td>
+                <td class="py-3 px-4 text-sky-700 text-xs sm:text-sm">จอง 30 ม.ค. 2027 (หากได้โปรฯ EX Hayatoku 21 เหลือ ~฿10,904)</td>
               </tr>
               <tr>
-                <td class="py-3.5 px-4 font-bold text-[#0F294A]">6. กระเช้า GALA Yuzawa Gondola + Snow Play 4 ใบ</td>
-                <td class="py-3.5 px-4 font-num font-bold text-slate-700">~จ. 15 ก.พ. 2027</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">฿1,250.00</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">฿5,000.00</td>
-                <td class="py-3.5 px-4 text-slate-600">ซื้อตั๋วกระเช้า Diligence + เซตเล่นหิมะ (รองเท้าบูท/ถาดเลื่อน)</td>
+                <td class="py-3 px-4 font-semibold text-[#1E293B]">4. Tokyo Disneyland 1-Day (4 ใบ)</td>
+                <td class="py-3 px-4 text-right font-bold tabular-nums">฿9,808.00</td>
+                <td class="py-3 px-4 text-right tabular-nums">฿2,452.00</td>
+                <td class="py-3 px-4 text-rose-600 font-semibold">ซื้อ 15 ก.พ. 2027</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-semibold text-[#1E293B]">5. GALA Yuzawa Gondola (4 ใบ)</td>
+                <td class="py-3 px-4 text-right font-bold tabular-nums">฿5,000.00</td>
+                <td class="py-3 px-4 text-right tabular-nums">฿1,250.00</td>
+                <td class="py-3 px-4 text-slate-700 font-semibold">ซื้อ 15 ก.พ. 2027</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-[#1E293B]">6. Smile Hotel Premium Osaka (2 คืน)</td>
+                <td class="py-3 px-4 text-right font-bold tabular-nums">฿7,514.32</td>
+                <td class="py-3 px-4 text-right tabular-nums">฿1,878.58</td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">จองยืนยันแล้ว · รอตัดจ่าย 22 ก.พ. 2027</span></td>
               </tr>
             </tbody>
+            <tfoot>
+              <tr class="bg-slate-50 border-t-2 border-slate-200 font-extrabold text-[#1E293B] text-sm">
+                <td class="py-3.5 px-4">รวมยอดกองกลางทั้งหมด</td>
+                <td class="py-3.5 px-4 text-right tabular-nums text-emerald-700">฿65,223.32</td>
+                <td class="py-3.5 px-4 text-right tabular-nums">฿16,305.83</td>
+                <td class="py-3.5 px-4 text-xs font-normal text-slate-500">ไม่รวมตั๋วเครื่องบินและค่าอาหารส่วนตัว</td>
+              </tr>
+            </tfoot>
           </table>
         </div>
       </div>
 
-      <!-- KLOOK VISABAY20 RULES & BACKUP PLAN BOX -->
-      <div class="bg-gradient-to-br from-amber-50 via-white to-orange-50 border-2 border-amber-300 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="bg-amber-500 text-slate-950 font-num text-xs font-extrabold px-3 py-1 rounded-full">🎫 กติกาจอง JR TOKYO Wide Pass (10 ธ.ค. 2026)</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-[#0F294A]">
-              เงื่อนไขโค้ด Klook <span class="font-num text-amber-800">VISABAY20</span> &amp; แผนสำรองหากสิทธิ์เต็ม
-            </h3>
-          </div>
-          <span class="font-num text-xs font-extrabold bg-white border border-amber-300 text-amber-900 px-3 py-1 rounded-xl">
-            เป้าตามงบ: ฿2,886/ใบ × 4 = ฿11,544
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <!-- Primary Plan -->
-          <div class="bg-white rounded-2xl border border-amber-200 p-4 space-y-2">
-            <div class="font-heading font-bold text-emerald-800 flex items-center gap-1.5">
-              <span>✅ แผนหลัก: แยกกด 4 ออเดอร์ ผ่าน 2 บัญชี Klook (3+1)</span>
-            </div>
-            <ul class="space-y-1.5 text-slate-700 leading-relaxed">
-              <li>• <strong>ส่วนลดสูงสุด:</strong> โค้ด <span class="font-num font-bold text-amber-800">VISABAY20</span> ลดสูงสุด <span class="font-num font-bold">฿500 ต่อออเดอร์</span> (<span class="font-num">฿3,386 − ฿500 = ฿2,886/ใบ</span>) <strong>ห้ามกดรวม 4 ใบในออเดอร์เดียวเด็ดขาด</strong> เพราะจะลดได้แค่ ฿500 รวมเป็น <span class="font-num font-bold text-rose-600">฿13,044</span></li>
-              <li>• <strong>จำกัดสิทธิ์ต่อบัญชี:</strong> ใช้ได้สูงสุด <span class="font-num font-bold">3 ครั้ง / บัญชี Klook</span> จึงต้องแยกกด <strong>4 ออเดอร์ (ออเดอร์ละ 1 ใบ)</strong> โดยใช้บัญชีที่ 1 กด <strong>3 ออเดอร์</strong> และบัญชีที่ 2 กด <strong>1 ออเดอร์</strong></li>
-              <li>• <strong>เงื่อนไขบัตร &amp; วันหมดอายุ:</strong> ต้องชำระด้วยบัตร <strong>Krungsri Boarding Card (Visa)</strong> เท่านั้น · สิทธิ์โค้ดมีจำนวนจำกัดและหมดอายุ <strong>31 ธ.ค. 2026</strong></li>
-            </ul>
-          </div>
-
-          <!-- Backup Plan -->
-          <div class="bg-white rounded-2xl border border-rose-200 p-4 space-y-2">
-            <div class="font-heading font-bold text-rose-700 flex items-center gap-1.5">
-              <span>🛡️ แผนสำรอง: กรณีโค้ดถูกปฏิเสธหรือสิทธิ์เต็ม</span>
-            </div>
-            <ul class="space-y-1.5 text-slate-700 leading-relaxed">
-              <li>• <strong>ราคาเต็ม Klook:</strong> หากโค้ดเต็มหรือใช้ไม่ได้ จะซื้อในราคาปกติ <span class="font-num font-bold">฿3,386 / ใบ</span> (รวม 4 ใบ = <span class="font-num font-bold text-rose-700">฿13,544.00</span> เพิ่มจากงบตั้งต้น <span class="font-num">+฿2,000</span>)</li>
-              <li>• <strong>วิธีปรับยอดเก็บเงิน:</strong> เงินกองกลางงวดที่ 1 (<span class="font-num">฿12,000</span>) + งวดที่ 2 (<span class="font-num">฿30,000</span>) ยังหมุนจ่ายได้ตามปกติ แล้วนำไป<strong>บวกเพิ่มในงวดที่ 4 อีกคนละ <span class="font-num font-bold text-rose-700">+฿500.00</span></strong> (จาก <span class="font-num">฿2,305.83</span> เป็น <span class="font-num font-bold">฿2,805.83 / คน</span>)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- REVISED 4-INSTALLMENT CASH FLOW TABLE (ZERO-DEFICIT) -->
-      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm sm:text-base font-extrabold text-[#0F294A]">
-            ตารางกระแสเงินสดกองกลาง 4 งวดใหม่ (MAKE by KBank · ยอดคงเหลือเป็นบวกทุกงวด)
+      <!-- Table 2: 4-Installment Zero-Deficit Cash Flow -->
+      <div class="soft-card rounded-3xl overflow-hidden">
+        <div class="px-5 py-4 bg-slate-50/80 border-b border-[#ECEFF5] flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-bold text-[#1E293B] text-sm sm:text-base">
+            ตารางที่ 2: แบ่งโอนกองกลาง 4 งวด (3,000 + 5,000 + 5,000 + 3,305.83) — Zero-Deficit
           </h3>
-          <span class="text-xs font-heading font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-            ไม่ติดลบตอนจ่าย Disneyland (2 ม.ค.) &amp; Airbnb (20 ม.ค.)
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+            ปิดบัญชี ฿0.00 พอดี 100% วันที่ 22 ก.พ. 2027
           </span>
         </div>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[740px]">
-            <thead>
-              <tr class="bg-slate-50/70 border-b border-slate-200 text-[11px] font-heading font-bold uppercase text-slate-500">
-                <th class="py-3 px-4">งวดที่</th>
-                <th class="py-3 px-4">กำหนดวันโอนเข้า MAKE</th>
-                <th class="py-3 px-4 text-right">เก็บต่อคน</th>
-                <th class="py-3 px-4 text-right">เงินเข้า (4 คน)</th>
-                <th class="py-3 px-4">รายการหักจ่ายออกตามไทม์ไลน์จริง</th>
-                <th class="py-3 px-4 text-right">คงเหลือในกองกลาง</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
-              <tr class="bg-emerald-50/40">
-                <td class="py-3.5 px-4 font-extrabold text-emerald-800">งวดที่ 1</td>
-                <td class="py-3.5 px-4 font-num font-bold text-emerald-700">เก็บแล้ว (02/12/2026)</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">฿3,000.00</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">+฿12,000.00</td>
-                <td class="py-3.5 px-4 text-slate-700">จ่าย <strong>JR Pass</strong> วันที่ 10 ธ.ค. (<span class="font-num font-bold text-rose-600">-฿11,544.00</span>)</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-emerald-700">+฿456.00</td>
-              </tr>
-              <tr>
-                <td class="py-3.5 px-4 font-extrabold text-[#0F294A]">งวดที่ 2</td>
-                <td class="py-3.5 px-4 font-num font-bold text-slate-700">ภายใน พ. 30/12/2026</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">฿7,500.00</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">+฿30,000.00<br><span class="text-[11px] text-slate-400">(รวม ฿30,456.00)</span></td>
-                <td class="py-3.5 px-4 text-slate-700">• จ่าย <strong>Tokyo Disneyland</strong> 2 ม.ค. (<span class="font-num font-bold text-rose-600">-฿9,808.00</span>)<br>• ตัดบัตร <strong>Airbnb โตเกียว</strong> 20 ม.ค. (<span class="font-num font-bold text-rose-600">-฿18,989.00</span>)</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-emerald-700">+฿1,659.00</td>
-              </tr>
-              <tr>
-                <td class="py-3.5 px-4 font-extrabold text-[#0F294A]">งวดที่ 3</td>
-                <td class="py-3.5 px-4 font-num font-bold text-slate-700">ภายใน จ. 25/01/2027</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0F294A]">฿3,500.00</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">+฿14,000.00<br><span class="text-[11px] text-slate-400">(รวม ฿15,659.00)</span></td>
-                <td class="py-3.5 px-4 text-slate-700">จองชินคันเซ็น <strong>Nozomi 18</strong> วันที่ 27 ม.ค. (<span class="font-num font-bold text-rose-600">-฿12,368.00</span>)</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-emerald-700">+฿3,291.00</td>
-              </tr>
-              <tr>
-                <td class="py-3.5 px-4 font-extrabold text-[#0F294A]">งวดที่ 4</td>
-                <td class="py-3.5 px-4 font-num font-bold text-slate-700">ภายใน จ. 15/02/2027</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-[#0284C7]">฿2,305.83</td>
-                <td class="py-3.5 px-4 text-right font-num font-bold text-slate-700">+฿9,223.32<br><span class="text-[11px] text-slate-400">(รวม ฿12,514.32)</span></td>
-                <td class="py-3.5 px-4 text-slate-700">ซื้อกระเช้า <strong>GALA Yuzawa</strong> 15 ก.พ. (<span class="font-num font-bold text-rose-600">-฿5,000.00</span>)</td>
-                <td class="py-3.5 px-4 text-right font-num font-extrabold text-emerald-700">+฿7,514.32<br><span class="text-[11px] font-normal text-slate-500">(ตรงยอด รร.โอซาก้า)</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- INTERACTIVE PER-PERSON PAYMENT CHECKLIST -->
-      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h3 class="text-base sm:text-lg font-extrabold text-[#0F294A]">
-              เช็กสถานะการโอนเงินกองกลางรายบุคคล (กดคลิกปุ่มเพื่อเปลี่ยนสถานะได้)
-            </h3>
-            <p class="text-xs text-slate-500">บันทึกสถานะลงในเครื่องอัตโนมัติ (งวดที่ 1 เก็บแล้วครบทั้ง 4 คน)</p>
-          </div>
-          <div class="text-right">
-            <div id="fund-progress-text" class="font-num text-xs sm:text-sm font-extrabold text-emerald-700">
-              เก็บแล้ว ฿12,000.00 / ฿65,223.32 (18.4%)
-            </div>
-          </div>
-        </div>
-
-        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
-          <div id="fund-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-all duration-300" style="width: 18.4%"></div>
-        </div>
-
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse min-w-[680px]">
             <thead>
-              <tr class="border-b border-slate-200 text-[11px] font-heading font-bold text-slate-500">
-                <th class="py-3 px-3">สมาชิก (4 คน)</th>
-                <th class="py-3 px-2 text-center font-num">งวด 1 (เก็บแล้ว)<br><span class="text-[#0F294A]">฿3,000.00</span></th>
-                <th class="py-3 px-2 text-center font-num">งวด 2 (30/12/2026)<br><span class="text-[#0F294A]">฿7,500.00</span></th>
-                <th class="py-3 px-2 text-center font-num">งวด 3 (25/01/2027)<br><span class="text-[#0F294A]">฿3,500.00</span></th>
-                <th class="py-3 px-2 text-center font-num">งวด 4 (15/02/2027)<br><span class="text-[#0F294A]">฿2,305.83</span></th>
-                <th class="py-3 px-3 text-right">รวมโอนแล้ว</th>
+              <tr class="bg-slate-50/50 border-b border-[#ECEFF5] text-xs font-bold text-slate-500">
+                <th class="py-3 px-4">งวดที่ / กำหนดโอน</th>
+                <th class="py-3 px-4 text-right">โอน / คน</th>
+                <th class="py-3 px-4 text-right">รวม 4 คน</th>
+                <th class="py-3 px-4">รายการจ่ายออกในรอบนั้น</th>
+                <th class="py-3 px-4 text-right">ยอดคงเหลือสุทธิ</th>
               </tr>
             </thead>
-            <tbody id="member-checklist-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
-              <!-- Populated dynamically via JS -->
+            <tbody class="divide-y divide-slate-100 text-sm text-slate-700">
+              <tr class="bg-emerald-50/30">
+                <td class="py-3.5 px-4">
+                  <div class="font-bold text-emerald-800">งวดที่ 1</div>
+                  <div class="text-xs text-emerald-700 font-semibold">✓ เก็บครบแล้ว</div>
+                </td>
+                <td class="py-3.5 px-4 text-right font-bold tabular-nums">฿3,000.00</td>
+                <td class="py-3.5 px-4 text-right tabular-nums">฿12,000.00</td>
+                <td class="py-3.5 px-4"><strong>10 ธ.ค. 2026:</strong> ซื้อ JR Pass (<span class="text-rose-600 font-semibold tabular-nums">-฿11,544.00</span>)</td>
+                <td class="py-3.5 px-4 text-right font-bold text-emerald-700 tabular-nums">+฿456.00</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4">
+                  <div class="font-bold text-[#1E293B]">งวดที่ 2</div>
+                  <div class="text-xs text-slate-500">ภายใน 30 ธ.ค. 2026</div>
+                </td>
+                <td class="py-3.5 px-4 text-right font-bold tabular-nums">฿5,000.00</td>
+                <td class="py-3.5 px-4 text-right tabular-nums">฿20,000.00</td>
+                <td class="py-3.5 px-4"><strong>20 ม.ค. 2027:</strong> ตัดบัตร Airbnb โตเกียว (<span class="text-rose-600 font-semibold tabular-nums">-฿18,989.00</span>)</td>
+                <td class="py-3.5 px-4 text-right font-bold text-emerald-700 tabular-nums">+฿1,467.00</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4">
+                  <div class="font-bold text-[#1E293B]">งวดที่ 3</div>
+                  <div class="text-xs text-slate-500">ภายใน 30 ม.ค. 2027</div>
+                </td>
+                <td class="py-3.5 px-4 text-right font-bold tabular-nums">฿5,000.00</td>
+                <td class="py-3.5 px-4 text-right tabular-nums">฿20,000.00</td>
+                <td class="py-3.5 px-4"><strong>30 ม.ค. 2027:</strong> จอง Nozomi 18 (<span class="text-rose-600 font-semibold tabular-nums">-฿12,368.00</span>)</td>
+                <td class="py-3.5 px-4 text-right font-bold text-emerald-700 tabular-nums">+฿9,099.00</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4">
+                  <div class="font-bold text-sky-800">งวดที่ 4 (ปิดยอด)</div>
+                  <div class="text-xs text-slate-500">ภายใน 15 ก.พ. 2027</div>
+                </td>
+                <td class="py-3.5 px-4 text-right font-bold text-sky-800 tabular-nums">฿3,305.83</td>
+                <td class="py-3.5 px-4 text-right tabular-nums">฿13,223.32</td>
+                <td class="py-3.5 px-4 space-y-1">
+                  <div>• <strong>15 ก.พ. 2027:</strong> ซื้อ Disneyland (<span class="text-rose-600 font-semibold tabular-nums">-฿9,808.00</span>) + GALA (<span class="text-rose-600 font-semibold tabular-nums">-฿5,000.00</span>) → <em>เหลือ +฿7,514.32</em></div>
+                  <div>• <strong>22 ก.พ. 2027:</strong> ตัดจ่ายโรงแรมโอซาก้า (<span class="text-rose-600 font-semibold tabular-nums">-฿7,514.32</span>)</div>
+                </td>
+                <td class="py-3.5 px-4 text-right">
+                  <div class="font-extrabold text-emerald-700 tabular-nums text-base">฿0.00</div>
+                  <div class="text-[11px] text-emerald-700 font-semibold">ปิดบัญชีพอดี 100%!</div>
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
+      </div>
+
+      <!-- Table 3: Out-of-Pocket Personal Expenses -->
+      <div class="soft-card rounded-3xl overflow-hidden">
+        <div class="px-5 py-4 bg-amber-50/50 border-b border-amber-100 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-[#1E293B] text-sm sm:text-base">
+              ตารางที่ 3: ค่าใช้จ่ายส่วนตัวนอกกองกลาง (ชำระหน้างาน / แยกจ่าย)
+            </h3>
+            <p class="text-xs text-slate-500">รายการเหล่านี้ไม่รวมอยู่ในยอดกองกลาง ฿16,305.83/คน</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900">
+            จ่ายส่วนตัว
+          </span>
+        </div>
+        <div class="divide-y divide-slate-100 text-sm text-slate-700">
+          <div class="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div><strong class="text-[#1E293B]">✈️ ตั๋วเครื่องบินไป-กลับ &amp; ประกันเดินทาง MSIG</strong></div>
+            <div class="font-bold tabular-nums text-[#1E293B]">ตั๋ว ~฿11,000/คน · ประกัน MSIG ฿325/คน</div>
+          </div>
+          <div class="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50/50">
+            <div><strong class="text-[#1E293B]">🏯 ค่าเข้าหอคอยปราสาทโอซาก้า</strong> <span class="text-xs text-slate-500">(ปรับราคา เม.ย. 2025)</span></div>
+            <div class="font-bold tabular-nums text-rose-600">¥1,200/คน <span class="text-xs font-normal text-slate-500">(รวม 4 คน ¥4,800)</span></div>
+          </div>
+          <div class="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div><strong class="text-[#1E293B]">🚆 Keisei Skyliner (Day 7 · Nippori → NRT)</strong></div>
+            <div class="font-bold tabular-nums text-indigo-700">¥2,580/คน <span class="text-xs font-normal text-slate-500">(รวม 4 คน ¥10,320)</span></div>
+          </div>
+          <div class="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50/50">
+            <div><strong class="text-[#1E293B]">🧳 ล็อกเกอร์ฝากกระเป๋า Nippori (Day 7)</strong></div>
+            <div class="font-bold tabular-nums text-[#1E293B]">¥700 – ¥1,000 / ตู้</div>
+          </div>
+          <div class="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <div><strong class="text-[#1E293B]">💳 เติมเงิน IC Card (รถไฟในเมือง) + บัส Red Line ฟูจิ</strong></div>
+            <div class="font-bold tabular-nums text-[#1E293B]">IC ~¥6,660/คน · บัส ~¥1,120 หรือเหมา ¥1,500</div>
+          </div>
+          <div class="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-slate-50/50">
+            <div><strong class="text-[#1E293B]">📶 eSIM + อาหาร &amp; ช้อปปิ้งส่วนตัว</strong></div>
+            <div class="font-bold tabular-nums text-slate-600">eSIM ฿250–400 + ตามใช้จริง</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: #promo-section (SOFT PASTEL PROMO GUIDE CARDS)           -->
+    <!-- =================================================================== -->
+    <section id="promo-section" class="space-y-6 pt-6 border-t border-[#ECEFF5]">
+      <div>
+        <div class="font-en text-xs font-extrabold uppercase tracking-widest" style="color: var(--accent-primary);">
+          PROMO BOOKING GUIDES
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] mt-1">
+          คู่มือภารกิจกดตั๋ว &amp; โปรโมชันให้ได้ราคาตามงบ
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- PROMO CARD 1: KLOOK VISABAY20 (SOFT LIGHT TINTED) -->
+        <div class="promo-surface-1 rounded-3xl shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-black/5 flex flex-wrap items-center justify-between gap-2 bg-white/60">
+            <div>
+              <div class="text-xs font-extrabold" style="color: var(--accent-primary);">
+                🎯 10 ธ.ค. 2026 · KLOOK
+              </div>
+              <h3 class="text-lg font-extrabold text-[#1E293B] mt-0.5">คู่มือกด JR TOKYO Wide Pass (VISABAY20)</h3>
+            </div>
+            <button type="button" id="copy-promo-btn" class="px-3.5 py-2 rounded-xl accent-btn text-xs font-bold shadow-sm transition">
+              📋 คัดลอก VISABAY20
+            </button>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-4 text-sm text-slate-700 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200/80 rounded-2xl px-4 py-3">
+              <span class="font-bold text-[#1E293B]">โค้ดส่วนลด: <span class="font-en" style="color: var(--accent-primary);">VISABAY20</span></span>
+              <span class="font-extrabold text-emerald-700 tabular-nums">฿2,886/ใบ (รวม ฿11,544)</span>
+            </div>
+
+            <ul class="space-y-2 leading-relaxed text-xs sm:text-sm">
+              <li>• <strong class="text-[#1E293B]">เงื่อนไขโค้ด:</strong> ลดสูงสุด <strong class="tabular-nums text-[#1E293B]">฿500/ออเดอร์</strong>, ใช้ได้สูงสุด <strong class="text-[#1E293B]">3 ครั้ง/บัญชี Klook</strong>, ต้องชำระด้วยบัตร <strong class="text-[#1E293B]">Krungsri Boarding Card (Visa)</strong> เท่านั้น, สิทธิ์จำกัดและหมดอายุ <strong class="text-[#1E293B]">31 ธ.ค. 2026</strong></li>
+              <li>• <strong class="text-[#1E293B]">วิธีจองให้ตรงงบ:</strong> แยกจอง <strong class="text-emerald-700">4 ออเดอร์ (1 ใบ/ออเดอร์) ผ่าน 2 บัญชี (3+1)</strong> จะได้ใบละ <strong class="tabular-nums">฿2,886</strong> (รวม <strong class="tabular-nums">฿11,544</strong>)</li>
+            </ul>
+
+            <div class="rounded-2xl bg-rose-50 border border-rose-200 p-3.5 text-xs sm:text-sm text-rose-800">
+              <strong>⚠️ คำเตือน:</strong> หากกดรวม 4 ใบในออเดอร์เดียว จะลดได้แค่ ฿500 รวมเป็น <strong class="tabular-nums">฿13,044</strong> (แพงขึ้นทันที ฿1,500)
+            </div>
+
+            <div class="rounded-2xl bg-white/90 border border-slate-200 p-3.5 text-xs sm:text-sm text-slate-700">
+              <strong class="text-[#1E293B]">🛡️ แผนสำรองกรณีโค้ดเต็ม/ถูกปฏิเสธ:</strong> ราคาเต็มบน Klook คือ <strong class="tabular-nums">฿3,386/ใบ</strong> (รวม 4 ใบ = <strong class="tabular-nums">฿13,544</strong> — แจ้งเพิ่มคนละ <strong class="tabular-nums">฿500</strong> ในงวดที่ 4)
+            </div>
+
+            <!-- External Link #4: Inside VISABAY20 Card -->
+            <div class="pt-1">
+              <a href="https://komorebi-8888.github.io/-JR-Pass-3-/" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 text-[#1E293B] border border-slate-200 text-xs sm:text-sm font-bold shadow-sm transition">
+                🚄 แผน JR Pass 3 วัน ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROMO CARD 2: SMARTEX EX HAYATOKU 21 (SOFT LIGHT TINTED) -->
+        <div class="promo-surface-2 rounded-3xl shadow-sm overflow-hidden flex flex-col">
+          <div class="px-5 py-4 border-b border-black/5 flex flex-wrap items-center justify-between gap-2 bg-white/60">
+            <div>
+              <div class="text-xs font-extrabold" style="color: var(--accent-secondary);">
+                🚄 30 ม.ค. 2027 (หลังเก็บงวด 3) · SMARTEX
+              </div>
+              <h3 class="text-lg font-extrabold text-[#1E293B] mt-0.5">คู่มือกดโปรฯ EX Hayatoku 21</h3>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold tabular-nums">
+              ประหยัด ¥1,540/คน!
+            </span>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-4 text-sm text-slate-700 flex-1">
+            <!-- Price Comparison -->
+            <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white text-xs sm:text-sm">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-50 text-slate-500 font-bold text-xs">
+                  <tr>
+                    <th class="py-2 px-3">ประเภทตั๋ว (Nozomi)</th>
+                    <th class="py-2 px-3 text-right">ราคา / คน</th>
+                    <th class="py-2 px-3 text-right">เทียบเงินบาท</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-2 px-3 text-slate-600">ราคาหน้าตู้สถานี</td>
+                    <td class="py-2 px-3 text-right tabular-nums text-slate-500">¥14,720</td>
+                    <td class="py-2 px-3 text-right tabular-nums text-slate-500">~฿3,092</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 px-3 text-slate-600">SmartEX ปกติ</td>
+                    <td class="py-2 px-3 text-right tabular-nums text-slate-500">¥14,520</td>
+                    <td class="py-2 px-3 text-right tabular-nums text-slate-500">~฿3,050</td>
+                  </tr>
+                  <tr class="bg-emerald-50/70 font-bold text-emerald-800">
+                    <td class="py-2.5 px-3">⭐ EX Hayatoku 21</td>
+                    <td class="py-2.5 px-3 text-right tabular-nums">¥12,980</td>
+                    <td class="py-2.5 px-3 text-right tabular-nums">~฿2,726 (ลด 4 คน ~฿1,300)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Visual Mini Seat Map -->
+            <div class="rounded-2xl bg-white border border-slate-200/80 p-3.5">
+              <div class="text-xs font-bold text-slate-600 text-center mb-2">
+                ผังที่นั่ง Tokaido Shinkansen (มุ่งหน้า Tokyo ⬆️)
+              </div>
+              <div class="flex items-center justify-center gap-1.5 sm:gap-2 text-xs font-bold">
+                <div class="px-2.5 py-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-400">A</div>
+                <div class="px-2.5 py-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-400">B</div>
+                <div class="px-2.5 py-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-400">C</div>
+                <div class="px-2 py-2 text-[11px] text-slate-400 font-normal">| ทางเดิน |</div>
+                <div class="px-2.5 py-2 rounded-lg bg-sky-50 border-2 border-sky-400 text-sky-800">D</div>
+                <div class="px-3 py-2 rounded-lg bg-amber-50 border-2 border-amber-400 text-amber-900 shadow-sm">E 🗻 ฝั่งชมภูเขาไฟฟูจิ</div>
+              </div>
+            </div>
+
+            <!-- Numbered Steps -->
+            <ol class="space-y-1.5 text-xs sm:text-sm leading-relaxed">
+              <li><strong class="text-[#1E293B]">1.</strong> เข้าแอป/เว็บ <strong>SmartEX</strong> วันที่ <strong>30 ม.ค. 2027</strong> (หลังเก็บงวด 3 ครบ) เลือก <strong>Shin-Osaka → Tokyo</strong> วันที่ <strong>27 ก.พ. 2027</strong></li>
+              <li><strong class="text-[#1E293B]">2.</strong> เลือกขบวน <strong>Nozomi 18 (~11:00)</strong> → เลือกตั๋วโปรฯ <strong class="text-emerald-700">EX Hayatoku 21</strong> (เปิดจองถึง 6 ก.พ. 2027)</li>
+              <li><strong class="text-[#1E293B]">3.</strong> เปิด <strong>Seat Map</strong> เลือกแถวคู่ฝั่งขวา <strong>D + E</strong> (แนะนำตู้ 7–10)</li>
+            </ol>
+
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs sm:text-sm text-amber-900">
+              <strong>📌 เงื่อนไขสำคัญ:</strong> เปลี่ยนที่นั่งในขบวนเดิมได้ฟรี <strong>แต่ห้ามเปลี่ยนเวลา/ขบวนรถ</strong> (หากเปลี่ยนต้องกดยกเลิกแล้วซื้อใหม่ในราคาปกติ)
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5: #checklist-section (INTERACTIVE PRE-TRIP CHECKLIST)      -->
+    <!-- =================================================================== -->
+    <section id="checklist-section" class="space-y-5 pt-6 border-t border-[#ECEFF5]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div class="font-en text-xs font-extrabold uppercase tracking-widest text-emerald-600">
+            PRE-TRIP CHECKLIST
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E293B] mt-1">
+            เช็กลิสต์เตรียมตัวก่อนออกเดินทาง
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            แตะติ๊กรายการที่ทำเสร็จแล้ว ระบบจะบันทึกความคืบหน้าไว้ในเครื่องให้อัตโนมัติ
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 self-start sm:self-auto">
+          <span id="checklist-progress-label" class="font-bold text-sm text-emerald-700 tabular-nums">
+            0 / 8 รายการ
+          </span>
+          <button type="button" id="checklist-reset-btn" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold shadow-sm transition">
+            ล้างค่า
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-3 rounded-full bg-slate-200/80 overflow-hidden">
+        <div id="checklist-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--accent-primary);"></div>
+      </div>
+
+      <!-- 8 Checklist Items -->
+      <div class="soft-card rounded-3xl divide-y divide-slate-100 overflow-hidden">
+        <label class="flex items-start gap-3.5 p-4 hover:bg-slate-50/70 cursor-pointer transition">
+          <input type="checkbox" data-check-id="c1" class="trip-check mt-1 w-5 h-5 rounded border-slate-300 text-rose-500 focus:ring-rose-400 shrink-0" />
+          <div>
+            <div class="check-text font-bold text-sm sm:text-base text-[#1E293B]">10 ธ.ค. 2026 — กดซื้อ JR TOKYO Wide Pass (โค้ด VISABAY20 แยก 4 ออเดอร์ / 2 บัญชี)</div>
+            <div class="text-xs text-slate-500 mt-0.5">จ่ายด้วยบัตร Krungsri Boarding Card (Visa) ให้ได้ราคา ฿2,886/ใบ (รวม ฿11,544)</div>
+          </div>
+        </label>
+        <label class="flex items-start gap-3.5 p-4 hover:bg-slate-50/70 cursor-pointer transition">
+          <input type="checkbox" data-check-id="c2" class="trip-check mt-1 w-5 h-5 rounded border-slate-300 text-rose-500 focus:ring-rose-400 shrink-0" />
+          <div>
+            <div class="check-text font-bold text-sm sm:text-base text-[#1E293B]">28–29 ธ.ค. 2026 — ขวัญเรียมทำพาสปอร์ต 10 ปี (อุบลฯ + EMS)</div>
+            <div class="text-xs text-slate-500 mt-0.5">ค่าทำ ฿1,500 + ส่ง EMS ฿40 ไปชลบุรี แล้วนำเลขเล่มอัปเดตในบุ๊กกิ้งตั๋วเครื่องบิน</div>
+          </div>
+        </label>
+        <label class="flex items-start gap-3.5 p-4 hover:bg-slate-50/70 cursor-pointer transition">
+          <input type="checkbox" data-check-id="c3" class="trip-check mt-1 w-5 h-5 rounded border-slate-300 text-rose-500 focus:ring-rose-400 shrink-0" />
+          <div>
+            <div class="check-text font-bold text-sm sm:text-base text-[#1E293B]">30 ธ.ค. 2026 — โอนกองกลางงวดที่ 2 (฿5,000/คน) เข้า MAKE by KBank</div>
+            <div class="text-xs text-slate-500 mt-0.5">เตรียมเงินกองกลางรองรับการตัดบัตรบ้านพัก Airbnb โตเกียว</div>
+          </div>
+        </label>
+        <label class="flex items-start gap-3.5 p-4 hover:bg-slate-50/70 cursor-pointer transition">
+          <input type="checkbox" data-check-id="c4" class="trip-check mt-1 w-5 h-5 rounded border-slate-300 text-rose-500 focus:ring-rose-400 shrink-0" />
+          <div>
+            <div class="check-text font-bold text-sm sm:text-base text-[#1E293B]">20 ม.ค. 2027 — ตรวจสอบตัดบัตรค่าบ้านพัก Airbnb Kimiko Jujo House ($552.84)</div>
+            <div class="text-xs text-slate-500 mt-0.5">ยกเลิกฟรีถึง 28 ม.ค. 2027 · ตรวจยอดเงินใน Travel Card ให้พร้อม</div>
+          </div>
+        </label>
+        <label class="flex items-start gap-3.5 p-4 hover:bg-slate-50/70 cursor-pointer transition">
+          <input type="checkbox" data-check-id="c5" class="trip-check mt-1 w-5 h-5 rounded border-slate-300 text-rose-500 focus:ring-rose-400 shrink-0" />
+          <div>
+            <div class="check-text font-bold text-sm sm:text-base text-[#1E293B]">30 ม.ค. 2027 — โอนกองกลางงวดที่ 3 (฿5,000/คน) + จอง Nozomi 18 (EX Hayatoku 21 ที่นั่ง D+E)</div>
+            <div class="text-xs text-slate-500 mt-0.5">กดจองบน SmartEX เลือกฝั่งขวา D+E ชมวิวภูเขาไฟฟูจิ</div>
+          </div>
+        </label>
+        <label class="flex items-start gap-3.5 p-4 hover:bg-slate-50/70 cursor-pointer transition">
+          <input type="checkbox" data-check-id="c6" class="trip-check mt-1 w-5 h-5 rounded border-slate-300 text-rose-500 focus:ring-rose-400 shrink-0" />
+          <div>
+            <div class="check-text font-bold text-sm sm:text-base text-[#1E293B]">15 ก.พ. 2027 — โอนกองกลางงวดที่ 4 (฿3,305.83/คน) + ซื้อตั๋ว Disneyland &amp; GALA Gondola</div>
+            <div class="text-xs text-slate-500 mt-0.5">หลังซื้อจะเหลือเงินสำรองในกองกลาง +฿7,514.32 ไว้รอตัดค่าโรงแรมโอซาก้า</div>
+          </div>
+        </label>
+        <label class="flex items-start gap-3.5 p-4 hover:bg-amber-50/40 cursor-pointer transition">
+          <input type="checkbox" data-check-id="c7" class="trip-check mt-1 w-5 h-5 rounded border-slate-300 text-rose-500 focus:ring-rose-400 shrink-0" />
+          <div>
+            <div class="check-text font-bold text-sm sm:text-base text-[#1E293B]">22 ก.พ. 2027 — ตรวจสอบตัดจ่ายโรงแรมโอซาก้า Smile Hotel Premium (฿7,514.32) ปิดบัญชี ฿0.00</div>
+            <div class="text-xs text-amber-700 font-semibold mt-0.5">ตัดยอดครบ ปิดบัญชีกองกลางคงเหลือสุทธิ ฿0.00 พอดี 100%!</div>
+          </div>
+        </label>
+        <label class="flex items-start gap-3.5 p-4 hover:bg-slate-50/70 cursor-pointer transition">
+          <input type="checkbox" data-check-id="c8" class="trip-check mt-1 w-5 h-5 rounded border-slate-300 text-rose-500 focus:ring-rose-400 shrink-0" />
+          <div>
+            <div class="check-text font-bold text-sm sm:text-base text-[#1E293B]">ก่อนบิน — เทียบตารางรถไฟโตเกียวกับ Jorudan / Google Maps หลังตาราง มี.ค. 2027 ประกาศ + เตรียมรองเท้าผ้าใบ/ฮีทเทค/eSIM</div>
+            <div class="text-xs text-slate-500 mt-0.5">ลงทะเบียน Visit Japan Web, ซื้อประกัน MSIG (฿325), เตรียมสายรัดกระเป๋า TSA</div>
+          </div>
+        </label>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="bg-[#0A192F] text-slate-300 py-6 px-4 mt-10">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-      <div>
-        <strong class="text-white font-num">🇯🇵 JAPAN WINTER TRIP 2027</strong> · 25 ก.พ. – 3 มี.ค. 2027 (7 วัน 6 คืน) · ขวัญเรียม · นิว · จิมมี่ · ฟิล์ม
+  <!-- ===================================================================== -->
+  <!-- PHOTO LIGHTBOX MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+      <button type="button" id="lightbox-close" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slate-800 font-bold shadow-md flex items-center justify-center transition" aria-label="ปิดรูปภาพ">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" class="w-full max-h-[75vh] object-contain bg-slate-50" />
+      <div id="lightbox-caption" class="px-5 py-3.5 text-sm font-bold text-[#1E293B] bg-white border-t border-slate-100 text-center"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST MESSAGE (SAFE REPLACEMENT FOR ALERT)                            -->
+  <!-- ===================================================================== -->
+  <div id="toast-box" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-white text-[#1E293B] text-xs sm:text-sm font-bold shadow-xl border border-slate-200 opacity-0 pointer-events-none transition-opacity duration-300">
+    คัดลอกแล้ว!
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (SOFT LIGHT SURFACE + EXTERNAL LINK #5)                        -->
+  <!-- ===================================================================== -->
+  <footer class="footer-surface text-slate-600 py-8 px-4 mt-10">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="text-center sm:text-left">
+        <strong class="font-en text-[#1E293B]">JAPAN WINTER TRIP 2027 🌸❄️</strong>
+        <span class="block sm:inline sm:ml-2 text-slate-500">25 ก.พ. – 3 มี.ค. 2027 (7 วัน 6 คืน) · ขวัญเรียม · นิว · จิมมี่ · ฟีม</span>
       </div>
-      <a href="https://komorebi-8888.github.io/-JR-Pass-3-/"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="font-heading font-bold text-sky-300 hover:text-white transition">
-        เปิดดูแผนที่รูทเดินทางโตเกียว &amp; JR TOKYO Wide Pass 3 วัน ↗
-      </a>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <!-- External Link #5: Footer -->
+        <a href="https://komorebi-8888.github.io/-JR-Pass-3-/" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full accent-btn font-bold text-xs shadow-sm transition">
+          🚄 แผน JR Pass 3 วัน ↗
+        </a>
+        <a href="#top" class="font-semibold text-slate-600 hover:text-[#1E293B] transition">
+          กลับขึ้นด้านบน ↑
+        </a>
+      </div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- INTERACTIVE JAVASCRIPT & LIVE WIKIMEDIA COMMONS REAL PHOTO LOADER     -->
+  <!-- SELF-CONTAINED JAVASCRIPT                                             -->
   <!-- ===================================================================== -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) {
-        lucide.createIcons();
-      }
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
 
-      // =====================================================================
-      // 1. LIVE REAL PHOTOGRAPHY LOADER (LOCAL ./images/ OVERRIDE + WIKIMEDIA API)
-      // =====================================================================
-      const photoSlots = document.querySelectorAll('[data-photo-slot]');
+      /* -------------------------------------------------------------------
+       * 1) 3-THEME COLOR SWITCHER (PERSISTED SAFELY IN LOCALSTORAGE)
+       * ------------------------------------------------------------------- */
+      var THEME_KEY = 'jp_winter_2027_theme_v1';
+      var themeBtns = document.querySelectorAll('.theme-btn');
 
-      function markPhotoLoaded(slot, imgEl, srcUrl, captionText) {
-        imgEl.onload = () => {
-          imgEl.classList.add('loaded');
-          slot.classList.remove('photo-shimmer');
-          const loader = slot.querySelector('.photo-loader');
-          if (loader) loader.classList.add('hidden');
-          const badge = slot.querySelector('.caption-badge');
-          if (badge && captionText) {
-            badge.textContent = captionText;
-            badge.classList.remove('hidden');
-          }
-        };
-        imgEl.src = srcUrl;
-      }
+      function applyTheme(themeName) {
+        var valid = (themeName === 'fuji' || themeName === 'matcha') ? themeName : 'sakura';
+        document.documentElement.setAttribute('data-theme', valid);
 
-      async function fetchWikimediaRealPhoto(query) {
-        const endpoint =
-          'https://commons.wikimedia.org/w/api.php?action=query&generator=search' +
-          '&gsrsearch=' + encodeURIComponent(query) +
-          '&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*';
-
-        const resp = await fetch(endpoint);
-        if (!resp.ok) throw new Error('Wikimedia API HTTP error');
-        const data = await resp.json();
-        const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
-
-        pages.sort((a, b) => (a.index || 999) - (b.index || 999));
-
-        const excludedKeywords = ['map', 'logo', 'diagram', 'icon', 'flag', 'coat_of_arms', 'locator', 'route', 'plan', 'chart'];
-
-        for (const page of pages) {
-          const titleLower = (page.title || '').toLowerCase();
-          const info = page.imageinfo && page.imageinfo[0];
-          if (!info) continue;
-
-          const candidateUrl = info.thumburl || info.url || '';
-          const urlLower = candidateUrl.toLowerCase();
-
-          const isValidExt = /\.(jpe?g|png)(\?|$)/i.test(titleLower) || /\.(jpe?g|png)(\?|$)/i.test(urlLower);
-          const isExcludedExt = /\.(svg|pdf|tiff?|gif|webp)(\?|$)/i.test(titleLower);
-          const hasExcludedWord = excludedKeywords.some((kw) => titleLower.includes(kw));
-
-          if (isValidExt && !isExcludedExt && !hasExcludedWord && candidateUrl) {
-            return candidateUrl;
-          }
-        }
-        return null;
-      }
-
-      function loadSlotPhotograph(slot) {
-        const imgEl = slot.querySelector('img.real-photo-img');
-        if (!imgEl) return;
-
-        const localSrc = slot.getAttribute('data-local-src');
-        const wikiQuery = slot.getAttribute('data-wiki-query');
-        const captionText = slot.getAttribute('data-caption') || '';
-
-        const probeLocal = new Image();
-        probeLocal.onload = () => {
-          markPhotoLoaded(slot, imgEl, localSrc, captionText);
-        };
-        probeLocal.onerror = async () => {
-          try {
-            const realPhotoUrl = await fetchWikimediaRealPhoto(wikiQuery);
-            if (realPhotoUrl) {
-              markPhotoLoaded(slot, imgEl, realPhotoUrl, captionText);
-            } else {
-              const loader = slot.querySelector('.photo-loader');
-              if (loader) {
-                loader.innerHTML = `<span class="text-sky-100 font-bold text-sm px-4 text-center">${captionText}</span>`;
-              }
-            }
-          } catch (err) {
-            const loader = slot.querySelector('.photo-loader');
-            if (loader) {
-              loader.innerHTML = `<span class="text-sky-100 font-bold text-sm px-4 text-center">${captionText}</span>`;
-            }
-          }
-        };
-        probeLocal.src = localSrc;
-      }
-
-      photoSlots.forEach((slot) => loadSlotPhotograph(slot));
-
-      // =====================================================================
-      // 2. LIVE COUNTDOWN TIMER TO FEB 25, 2027 00:25:00 +07:00
-      // =====================================================================
-      const targetDeparture = new Date('2027-02-25T00:25:00+07:00').getTime();
-      const cdDays = document.getElementById('cd-days');
-      const cdHours = document.getElementById('cd-hours');
-      const cdMins = document.getElementById('cd-mins');
-      const cdSecs = document.getElementById('cd-secs');
-      const cdNote = document.getElementById('cd-status-note');
-
-      function updateCountdown() {
-        const now = Date.now();
-        const diff = targetDeparture - now;
-
-        if (diff <= 0) {
-          if (cdDays) cdDays.textContent = '0';
-          if (cdHours) cdHours.textContent = '00';
-          if (cdMins) cdMins.textContent = '00';
-          if (cdSecs) cdSecs.textContent = '00';
-          if (cdNote) cdNote.textContent = '✈️ ถึงเวลาออกเดินทางสู่ประเทศญี่ปุ่นแล้ว! ขอให้เดินทางปลอดภัยและสนุกตลอดทริปครับ';
-          return;
-        }
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const mins = Math.floor((diff / (1000 * 60)) % 60);
-        const secs = Math.floor((diff / 1000) % 60);
-
-        if (cdDays) cdDays.textContent = String(days);
-        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
-        if (cdMins) cdMins.textContent = String(mins).padStart(2, '0');
-        if (cdSecs) cdSecs.textContent = String(secs).padStart(2, '0');
-        if (cdNote) cdNote.textContent = `เหลือเวลาเตรียมตัวอีก ${days} วัน ก่อนออกเดินทาง VZ820 (25 ก.พ. 2027 · 00:25 น.)`;
-      }
-
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
-      // =====================================================================
-      // 3. DAY FILTER TABS (ALL DAYS, DAY 1 – DAY 7)
-      // =====================================================================
-      const dayTabBtns = document.querySelectorAll('.day-tab-btn');
-      const dayPanels = document.querySelectorAll('.day-panel-card');
-      let activeDay = 'all';
-
-      function renderDaySelection() {
-        dayTabBtns.forEach((btn) => {
-          const d = btn.getAttribute('data-day');
-          const subSpans = btn.querySelectorAll('span');
-          if (d === activeDay) {
-            btn.className = 'day-tab-btn active flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-[#0F294A] text-white border-2 border-[#0F294A] shadow-sm transition';
-            if (subSpans[1]) subSpans[1].className = 'text-[10px] sm:text-[11px] text-sky-200 font-num';
-            if (subSpans[2]) subSpans[2].className = 'text-[9.5px] font-heading font-bold text-amber-300 mt-0.5 truncate max-w-full';
+        for (var i = 0; i < themeBtns.length; i++) {
+          var b = themeBtns[i];
+          var isMatch = b.getAttribute('data-set-theme') === valid;
+          if (isMatch) {
+            b.className = 'theme-btn px-2.5 py-1 rounded-full bg-white text-[#1E293B] shadow-sm transition';
           } else {
-            btn.className = 'day-tab-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white hover:bg-sky-50 text-slate-700 border border-slate-200 transition';
-            if (subSpans[1]) subSpans[1].className = 'text-[10px] sm:text-[11px] text-slate-500 font-num';
-            if (subSpans[2]) subSpans[2].className = 'text-[9.5px] font-heading font-bold text-[#0284C7] mt-0.5 truncate max-w-full';
+            b.className = 'theme-btn px-2.5 py-1 rounded-full text-slate-500 hover:text-slate-800 transition';
           }
-        });
-
-        dayPanels.forEach((panel) => {
-          const pDay = panel.getAttribute('data-day-panel');
-          if (activeDay === 'all' || pDay === activeDay) {
-            panel.classList.remove('hidden');
-          } else {
-            panel.classList.add('hidden');
-          }
-        });
-      }
-
-      dayTabBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeDay = btn.getAttribute('data-day');
-          renderDaySelection();
-        });
-      });
-
-      renderDaySelection();
-
-      // =====================================================================
-      // 4. MT. FUJI 3-OPTION PHOTO ANGLE VOTER (LOCALSTORAGE PERSISTED)
-      // =====================================================================
-      const FUJI_VOTE_KEY = 'japan2027_main_fuji_plan_vote_v5';
-      let selectedFujiPlan = 'A';
-      try {
-        const saved = localStorage.getItem(FUJI_VOTE_KEY);
-        if (saved && ['A', 'B', 'C'].includes(saved)) {
-          selectedFujiPlan = saved;
         }
-      } catch (e) {}
-
-      const fujiBadge = document.getElementById('main-fuji-vote-badge');
-      const fujiBtns = document.querySelectorAll('.main-fuji-btn');
-      const fujiCards = {
-        A: document.getElementById('main-fuji-card-A'),
-        B: document.getElementById('main-fuji-card-B'),
-        C: document.getElementById('main-fuji-card-C')
-      };
-
-      function updateFujiVoteUI(plan) {
-        selectedFujiPlan = plan;
         try {
-          localStorage.setItem(FUJI_VOTE_KEY, plan);
+          window.localStorage.setItem(THEME_KEY, valid);
         } catch (e) {}
+      }
 
-        if (fujiBadge) {
-          fujiBadge.textContent = `แผนที่เลือกไว้: แผน ${plan}`;
-        }
+      var initialTheme = 'sakura';
+      try {
+        var savedTheme = window.localStorage.getItem(THEME_KEY);
+        if (savedTheme) initialTheme = savedTheme;
+      } catch (e) {}
+      applyTheme(initialTheme);
 
-        ['A', 'B', 'C'].forEach((k) => {
-          const card = fujiCards[k];
-          if (!card) return;
-          if (k === plan) {
-            card.className = 'bg-orange-50/40 rounded-2xl border-2 border-orange-500 p-4 flex flex-col justify-between';
-          } else {
-            card.className = 'bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between';
-          }
-        });
-
-        fujiBtns.forEach((btn) => {
-          const p = btn.getAttribute('data-fuji-plan');
-          if (p === plan) {
-            btn.className = 'main-fuji-btn mt-3 w-full py-2 rounded-xl font-heading font-bold bg-orange-600 text-white transition';
-            btn.textContent = `✓ เลือกแผน ${p} ไว้แล้ว`;
-          } else {
-            btn.className = 'main-fuji-btn mt-3 w-full py-2 rounded-xl font-heading font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
-            btn.textContent = `กดเลือกแผน ${p}`;
-          }
+      for (var tb = 0; tb < themeBtns.length; tb++) {
+        themeBtns[tb].addEventListener('click', function () {
+          applyTheme(this.getAttribute('data-set-theme'));
         });
       }
 
-      updateFujiVoteUI(selectedFujiPlan);
-      fujiBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          updateFujiVoteUI(btn.getAttribute('data-fuji-plan'));
-        });
-      });
-
-      // =====================================================================
-      // 5. SHARED FUND MEMBER PAYMENT CHECKLIST (ZERO-DEFICIT 4 INSTALLMENTS)
-      // =====================================================================
-      const FUND_STORAGE_KEY = 'japan2027_make_kbank_checklist_v5_zerodeficit';
-      const INSTALLMENT_AMOUNTS = [3000.00, 7500.00, 3500.00, 2305.83];
-      const TOTAL_FUND_GOAL = 65223.32;
-
-      const defaultMembers = [
-        { id: 'kwan', name: 'ขวัญเรียม (Kwan riam)', paid: [true, false, false, false] },
-        { id: 'new', name: 'นิว (New)', paid: [true, false, false, false] },
-        { id: 'jimmie', name: 'จิมมี่ (Jimmie)', paid: [true, false, false, false] },
-        { id: 'feemm', name: 'ฟิล์ม (Feemm)', paid: [true, false, false, false] }
+      /* -------------------------------------------------------------------
+       * 2) 7-DAY ITINERARY DATA (EXACT WIKI / JAWIKI / COMMONS + TRANSIT)
+       * ------------------------------------------------------------------- */
+      var itineraryData = [
+        {
+          day: 1,
+          headerBg: 'bg-[#FFF3F7]',
+          headerBorder: 'border-rose-100',
+          dateBadge: 'DAY 1 · พฤ. 25 ก.พ. 2027 · โอซาก้า',
+          weather: '🌤️ 4°C – 11°C',
+          passBadge: 'IC Card',
+          passBadgeClass: 'bg-sky-100 text-sky-800',
+          title: 'ลงเครื่อง KIX (07:55) • ฝากกระเป๋า • ตลาดคุโรมง • ชินไซบาชิ & โดทงโบริ',
+          photos: [
+            { wiki: 'Kansai International Airport', jawiki: '関西国際空港', commons: 'Kansai International Airport', label: 'สนามบินคันไซ (KIX)', emoji: '✈️' },
+            { wiki: 'Kuromon Ichiba Market', jawiki: '黒門市場', commons: 'Kuromon Ichiba Market Osaka', label: 'ตลาดปลาคุโรมง (Kuromon)', emoji: '🍣' },
+            { wiki: 'Dotonbori', jawiki: '道頓堀', commons: 'Dotonbori Osaka Glico', label: 'คลองโดทงโบริ & ป้ายกูลิโกะ', emoji: '🦀' }
+          ],
+          steps: [
+            {
+              time: '07:55',
+              title: 'ลงเครื่องสนามบินคันไซ (KIX Terminal 1) → ผ่าน ตม. & ซื้อ/แตะ IC Card',
+              lineName: 'Nankai Airport Express + Sakaisuji Line',
+              lineBg: '#004EA2',
+              duration: '~46 นาที',
+              fare: 'IC Card ¥970 + ¥240',
+              train: 'ขึ้น <strong>Nankai Airport Express (สีน้ำเงิน, ¥970, ~40 นาที)</strong> จาก <strong>Kansai Airport</strong> → ลง <strong>Tengachaya (NK05)</strong> <em>(เปลี่ยนสายที่นี่ลากกระเป๋าง่ายกว่า Namba ไม่ต้องเดินไกล)</em> → ต่อ <strong>Osaka Metro Sakaisuji Line (สีน้ำตาล #814721, ¥240, ~6 นาที)</strong>',
+              exit: 'ลงสถานี <strong>Nagahoribashi (K16)</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Exit 7 (หรือ Exit 5A มีลิฟต์สำหรับกระเป๋าใหญ่)</span> เดิน ~5 นาทีถึง <strong>Smile Hotel Premium</strong>'
+            },
+            {
+              time: '11:00',
+              title: 'ฝากกระเป๋าที่โรงแรม → ทานมื้อเที่ยงที่ตลาด Kuromon Ichiba',
+              lineName: 'Osaka Metro Sakaisuji Line',
+              lineBg: '#814721',
+              duration: '2 นาที (หรือเดิน ~10 นาที)',
+              fare: 'IC Card ¥190',
+              train: 'เดินไปหรือนั่ง 1 สถานีจาก <strong>Nagahoribashi (K16)</strong> → ลง <strong>Nippombashi (K17)</strong>',
+              exit: 'สถานี <strong>Nippombashi (K17)</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Exit 10</span> เดิน 2 นาทีเข้าตลาดคุโรมง'
+            },
+            {
+              time: '15:00 – 17:00',
+              title: 'เช็กอินโรงแรมพักผ่อน → ช้อป UNIQLO & GU Shinsaibashi + โดทงโบริ',
+              lineName: 'เดินช้อปปิ้ง / Midosuji Line',
+              lineBg: '#E5171F',
+              duration: 'เดิน 7–10 นาที',
+              fare: 'เดินจากโรงแรมได้',
+              train: 'เดินช้อปเสื้อโค้ท/กันหนาวที่ <strong>UNIQLO &amp; GU Shinsaibashi</strong> + ถ่ายรูปป้ายกูลิโกะ &amp; ทานมื้อเย็นที่ <strong>Dotonbori</strong>',
+              exit: 'จุดสังเกต: <strong>Shinsaibashi (M19)</strong> <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Exit 6</span>'
+            }
+          ]
+        },
+        {
+          day: 2,
+          headerBg: 'bg-[#F0F7FF]',
+          headerBorder: 'border-sky-100',
+          dateBadge: 'DAY 2 · ศ. 26 ก.พ. 2027 · โอซาก้า',
+          weather: '🌤️ 5°C – 12°C',
+          passBadge: 'IC Card',
+          passBadgeClass: 'bg-sky-100 text-sky-800',
+          title: 'ปราสาทโอซาก้า (¥1,200) • ย่านชินเซไก/หอคอยซึเทนคาคุ • ช้อปปิ้งนัมบะ/ชินไซบาชิ',
+          photos: [
+            { wiki: 'Osaka Castle', jawiki: '大阪城', commons: 'Osaka Castle', label: 'ปราสาทโอซาก้า (Osaka Castle)', emoji: '🏯' },
+            { wiki: 'Shinsekai', jawiki: '新世界 (大阪)', commons: 'Shinsekai Tsutenkaku Osaka', label: 'ย่านชินเซไก & หอคอยซึเทนคาคุ', emoji: '🗼' },
+            { wiki: 'Shinsaibashi', jawiki: '心斎橋', commons: 'Shinsaibashi Osaka', label: 'ย่านช้อปปิ้งชินไซบาชิ', emoji: '🛍️' }
+          ],
+          steps: [
+            {
+              time: '09:00 – 09:30',
+              title: 'เที่ยวปราสาทโอซาก้า (Osaka Castle) — ค่าเข้าหอคอย ¥1,200/คน (4 คน = ¥4,800)',
+              lineName: 'Nagahori Tsurumi-ryokuchi Line',
+              lineBg: '#A9CC51',
+              lineTextDark: true,
+              duration: '~10 นาที',
+              fare: 'IC Card ¥240 · ค่าเข้า ¥1,200',
+              train: 'จาก <strong>Nagahoribashi (N16)</strong> นั่งสายสีเขียวอ่อน → ลง <strong>Osaka Business Park (N21)</strong> หรือ <strong>Morinomiya (N20)</strong> <em>(อัปเดตค่าเข้าหอคอย เม.ย. 2025 เป็น ¥1,200/คน · จ่ายส่วนตัว)</em>',
+              exit: '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Osaka Business Park (N21) Exit 1</span> (เดิน 15 นาทีชมวิวสวน) หรือ <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Morinomiya (N20) Exit 3-B</span>'
+            },
+            {
+              time: '13:30',
+              title: 'ย่านชินเซไก & หอคอยซึเทนคาคุ (Shinsekai & Tsutenkaku) ทานคุชิคัตสึ',
+              lineName: 'Osaka Metro Sakaisuji Line',
+              lineBg: '#814721',
+              duration: '~15 นาที',
+              fare: 'IC Card ¥240',
+              train: 'นั่ง <strong>Sakaisuji Line (สีน้ำตาล)</strong> ลงสถานี <strong>Ebisucho (K18)</strong>',
+              exit: 'สถานี <strong>Ebisucho (K18)</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Exit 3</span> โผล่ตรงหน้าหอคอย Tsutenkaku'
+            },
+            {
+              time: '17:30',
+              title: 'กลับมาช้อปปิ้งเก็บตก & มื้อเย็นย่าน Namba / Shinsaibashi / Amerikamura',
+              lineName: 'Osaka Metro Sakaisuji / Midosuji',
+              lineBg: '#E5171F',
+              duration: '~6 นาที',
+              fare: 'IC Card ¥190',
+              train: 'นั่งรถไฟกลับลง <strong>Namba / Shinsaibashi</strong> เดินเก็บตกของฝากและแพ็กกระเป๋าเตรียมย้ายเมืองพรุ่งนี้',
+              exit: '<strong>Shinsaibashi (M19)</strong> <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Exit 7</span> (ฝั่ง Amerikamura)'
+            }
+          ]
+        },
+        {
+          day: 3,
+          headerBg: 'bg-[#F5F3FF]',
+          headerBorder: 'border-violet-100',
+          dateBadge: 'DAY 3 · ส. 27 ก.พ. 2027 · โอซาก้า → โตเกียว',
+          weather: '☀️ 3°C – 10°C',
+          passBadge: 'SmartEX + IC Card',
+          passBadgeClass: 'bg-indigo-100 text-indigo-800',
+          title: 'ชินคันเซ็น Nozomi 18 (ฝั่งฟูจิ D+E) • แลก JR Pass & จองที่นั่ง • เช็กอิน Jujo • ชิบูย่า',
+          photos: [
+            { wiki: 'N700S series Shinkansen', jawiki: '新幹線N700S系電車', commons: 'N700S Shinkansen', label: 'ชินคันเซ็น Nozomi (N700S)', emoji: '🚄' },
+            { wiki: 'Mount Fuji', jawiki: '富士山', commons: 'Mount Fuji from Shinkansen', label: 'วิวภูเขาไฟฟูจิจากฝั่ง D+E', emoji: '🗻' },
+            { wiki: 'Shibuya Crossing', jawiki: '渋谷スクランブル交差点', commons: 'Shibuya Crossing Tokyo', label: 'ห้าแยกชิบูย่า (Shibuya)', emoji: '🚦' }
+          ],
+          steps: [
+            {
+              time: '09:30 – 11:00',
+              title: 'เช็กเอาต์ → Shin-Osaka → ขึ้นชินคันเซ็น Nozomi 18 (~11:00–13:30)',
+              lineName: 'Midosuji Line + Tokaido Shinkansen Nozomi 18',
+              lineBg: '#0068B7',
+              duration: '14 นาที + 2 ชม. 30 นาที',
+              fare: 'Midosuji ¥240 · SmartEX',
+              train: 'นั่ง <strong>Midosuji Line (สีแดง #E5171F, 14 นาที)</strong> จาก <strong>Shinsaibashi (M19)</strong> → <strong>Shin-Osaka (M13)</strong> → ต่อ <strong>Shinkansen Nozomi 18</strong> จองแถว <strong>D + E ฝั่งขวาชมวิวภูเขาไฟฟูจิ</strong> ถึง Tokyo Station ~13:30',
+              exit: 'สถานี <strong>Shin-Osaka (M13)</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">North/Central Gate</span> เดินตามป้าย Shinkansen Transfer Gate'
+            },
+            {
+              time: '13:45',
+              title: '⭐ ภารกิจสำคัญที่ Tokyo Station: แลก JR TOKYO Wide Pass & จองที่นั่งล่วงหน้า!',
+              lineName: 'JR EAST Travel Service Center',
+              lineBg: '#008000',
+              duration: '~40 นาที',
+              fare: 'สำคัญมาก ห้ามลืม!',
+              train: 'แลกบัตร <strong>JR TOKYO Wide Pass</strong> ตัวจริง + <strong>จองที่นั่งชินคันเซ็น Joetsu</strong> สำหรับวันอาทิตย์ (<strong>Tanigawa 77</strong> ขาไป <code>07:38→08:40</code> และ <strong>Tanigawa 82</strong> ขากลับ <code>13:51→15:02</code>) + จองที่นั่ง <strong>Fuji Excursion 3</strong> (<code>07:30</code>) และขากลับ (<code>15:03 / 16:51 / 17:36</code>)',
+              exit: 'ตำแหน่งศูนย์บริการ: <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Marunouchi North Exit</span>'
+            },
+            {
+              time: '14:30 & 17:30',
+              title: 'เช็กอิน Kimiko Jujo House → เย็นเดินเล่น 5 แยกชิบูย่า (Shibuya Crossing)',
+              lineName: 'JR Keihin-Tohoku + JR Saikyo Line',
+              lineBg: '#00AC9A',
+              duration: '~25 นาที + 16 นาทีไปชิบูย่า',
+              fare: 'IC Card',
+              train: 'จาก Tokyo Station นั่ง <strong>JR Keihin-Tohoku</strong> เปลี่ยนที่ <strong>Akabane</strong> ต่อ <strong>JR Saikyo Line (สีเขียว)</strong> ลง <strong>Jujo (JA14)</strong> เดินผ่าน <strong>Jujo Ginza</strong> เช็กอิน → เย็นนั่ง <strong>JR Saikyo Line</strong> ยิงตรง 16 นาทีไป <strong>Shibuya (JA10)</strong>',
+              exit: 'ที่พัก: <strong>Jujo (JA14)</strong> <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">North Exit</span> | ชิบูย่า: <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Hachiko Exit</span>'
+            }
+          ]
+        },
+        {
+          day: 4,
+          headerBg: 'bg-[#FFF8EB]',
+          headerBorder: 'border-amber-100',
+          dateBadge: 'DAY 4 · อา. 28 ก.พ. 2027 · GALA Yuzawa → Ameyoko → Akihabara',
+          weather: '❄️ -3°C – 2°C (หิมะ)',
+          passBadge: '🎫 JR Pass วันที่ 1',
+          passBadgeClass: 'bg-amber-100 text-amber-900 border border-amber-200',
+          showJrBanner: true,
+          title: 'ลุยหิมะ GALA Yuzawa (Tanigawa 77 / 82) • ตลาด Ameyoko (15:10–17:25) • Akihabara (17:35–19:45)',
+          photos: [
+            { wiki: 'GALA Yuzawa Station', jawiki: 'ガーラ湯沢駅', commons: 'GALA Yuzawa ski resort', label: 'ลานสกี GALA Yuzawa', emoji: '⛷️' },
+            { wiki: 'Ameya-Yokochō', jawiki: 'アメヤ横丁', commons: 'Ameya Yokocho Ueno', label: 'ตลาด Ameyoko (15:10–17:25)', emoji: '🛍️' },
+            { wiki: 'Akihabara', jawiki: '秋葉原', commons: 'Akihabara Tokyo', label: 'ย่าน Akihabara (17:35–19:45)', emoji: '🎮' }
+          ],
+          steps: [
+            {
+              time: '06:45 – 07:38',
+              title: 'Jujo → Omiya → Joetsu Shinkansen Tanigawa 77 (07:38 → 08:40) → เล่นหิมะ GALA Yuzawa',
+              lineName: 'JR Saikyo + Joetsu Shinkansen Tanigawa 77',
+              lineBg: '#F15A22',
+              duration: '25 นาที + 62 นาที',
+              fare: 'JR Pass ฟรี!',
+              train: 'นั่ง <strong>JR Saikyo Line</strong> จาก <strong>Jujo (JA14)</strong> → <strong>Akabane</strong> → <strong>Omiya Station</strong> ขึ้นชานชาลา Shinkansen <strong>17/18</strong> → ขึ้น <strong>Tanigawa 77 (07:38 → 08:40)</strong> เล่นหิมะ &amp; กระเช้า Gondola (09:00–13:30)',
+              exit: 'ลงสถานี <strong>GALA Yuzawa</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">เข้าอาคาร Cowabunga Ski Center ทันที</span>'
+            },
+            {
+              time: '13:51 – 17:25',
+              title: 'ขากลับ Tanigawa 82 (13:51 → 15:02) → ตลาด Ameyoko & ตึกม่วง Takeya (15:10–17:25)',
+              lineName: 'Joetsu Shinkansen Tanigawa 82',
+              lineBg: '#F15A22',
+              duration: '71 นาที',
+              fare: 'JR Pass ฟรี!',
+              train: 'ขึ้น <strong>Tanigawa 82 (13:51 → 15:02)</strong> ใช้ตั๋วที่นั่งที่จองไว้ตั้งแต่วันเสาร์ ยิงตรงลง <strong>Ueno Station</strong>',
+              exit: 'สถานี <strong>Ueno</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Shinobazu Exit / Central Exit</span> เดินช้อปตลาด Ameyoko &amp; ตึกม่วง Takeya'
+            },
+            {
+              time: '17:35 – 19:45',
+              title: 'เดินเล่นย่านอนิเมะ/กาชาปอง Akihabara (17:35–19:45) → กลับที่พัก Jujo',
+              lineName: 'JR Yamanote / Keihin-Tohoku Line',
+              lineBg: '#9ACD32',
+              lineTextDark: true,
+              duration: '3 นาที',
+              fare: 'JR Pass ฟรี!',
+              train: 'นั่ง <strong>JR Yamanote / Keihin-Tohoku</strong> จาก Ueno ลง <strong>Akihabara</strong> เดินเที่ยวโซนอนิเมะ/เครื่องใช้ไฟฟ้า แล้วนั่งรถไฟ JR กลับ Jujo',
+              exit: 'สถานี <strong>Akihabara</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Electric Town Exit</span>'
+            }
+          ]
+        },
+        {
+          day: 5,
+          headerBg: 'bg-[#EEF6FF]',
+          headerBorder: 'border-blue-100',
+          dateBadge: 'DAY 5 · จ. 1 มี.ค. 2027 · เจดีย์แดง & คาวากุจิโกะ',
+          weather: '🗻 -1°C – 8°C',
+          passBadge: '🎫 JR Pass วันที่ 2',
+          passBadgeClass: 'bg-amber-100 text-amber-900 border border-amber-200',
+          title: 'Fuji Excursion 3 (07:30) • เจดีย์แดง Chureito & Honcho • ทะเลสาบ Kawaguchiko',
+          photos: [
+            { wiki: 'Arakurayama Sengen Park', jawiki: '新倉山浅間公園', commons: 'Arakurayama Sengen Park Chureito', label: 'เจดีย์แดงชูเรโตะ (Chureito)', emoji: '⛩️' },
+            { wiki: 'Lake Kawaguchi', jawiki: '河口湖', commons: 'Lake Kawaguchi Mount Fuji', label: 'ทะเลสาบคาวากุจิโกะ', emoji: '🌊' },
+            { wiki: 'E353 series', jawiki: 'JR東日本E353系電車', commons: 'Fuji Excursion train', label: 'รถไฟ Fuji Excursion', emoji: '🚆' }
+          ],
+          steps: [
+            {
+              time: '06:45 – 09:07',
+              title: 'Jujo → Shinjuku → Limited Express Fuji Excursion 3 (07:30 → 09:07) ลง Shimoyoshida',
+              lineName: 'JR Saikyo + Limited Express Fuji Excursion 3',
+              lineBg: '#1D4ED8',
+              duration: '12 นาที + 1 ชม. 37 นาที',
+              fare: 'JR Pass ฟรี!',
+              train: 'นั่ง <strong>JR Saikyo Line</strong> ยิงตรงจาก <strong>Jujo (JA14)</strong> → <strong>Shinjuku (~10–12 นาที)</strong> <em>(เช็กเวลาเชื่อมต่อจริงใน Jorudan / Google Maps อีกรอบหลังตาราง มี.ค. 2027 ประกาศ)</em> → ชานชาลา <strong>Platform 9–10</strong> <strong class="text-rose-600">⚠️ ต้องขึ้นเฉพาะตู้ที่ 1–3 เท่านั้น! (ตู้ 4–12 แยกขบวนที่ Otsuki)</strong>',
+              exit: 'ลงสถานี <strong>Shimoyoshida (09:07)</strong> → เดินขึ้นบันได 398 ขั้นชมวิว <strong>Chureito Pagoda</strong> &amp; แวะถ่ายรูปถนน <strong>Honcho Street</strong>'
+            },
+            {
+              time: '11:30 – 16:15',
+              title: 'Shimoyoshida → Kawaguchiko + เที่ยวริมทะเลสาบ & Oishi Park (เปรียบเทียบบัส Red Line)',
+              lineName: 'Fujikyuko Line + Red Line Bus',
+              lineBg: '#0284C7',
+              duration: '~12 นาที',
+              fare: 'รถไฟฟรี · บัสจ่ายแยก',
+              train: 'นั่ง <strong>Fujikyuko Line (ใช้ JR Pass ฟรี!)</strong> ลง <strong>Kawaguchiko Station</strong>' +
+                '<div class="mt-2 rounded-xl bg-amber-50/80 border border-amber-200 p-3 text-xs space-y-1 text-amber-950">' +
+                '<div class="font-bold">🚌 เปรียบเทียบค่ารถบัส Red Line (เลือกตามจำนวนจุดที่แวะ):</div>' +
+                '<div>• <strong>แบบที่ 1 (แตะ IC Card รายเที่ยว):</strong> Kawaguchiko ↔ Oishi Park เที่ยวละ <strong>~¥560</strong> (ไป-กลับ <strong>~¥1,120</strong>) — <em>คุ้มกว่าถ้าแวะแค่ 1–2 จุด</em></div>' +
+                '<div>• <strong>แบบที่ 2 (ตั๋วเหมา Red Line 1-Day Pass ¥1,500):</strong> ซื้อที่เคาน์เตอร์หน้าสถานี — <em>คุ้มกว่าถ้าขึ้นลง 3 จุดขึ้นไป (Ropeway + Music Forest + Oishi Park)</em></div>' +
+                '</div>',
+              exit: 'หน้าสถานี <strong>Kawaguchiko</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">ป้ายรถบัสหมายเลข 1 (Red Line)</span>'
+            },
+            {
+              time: '15:03 / 16:51 / 17:36',
+              title: 'ขากลับ Fuji Excursion ยิงตรงเข้า Shinjuku → JR Saikyo Line กลับ Jujo',
+              lineName: 'Fuji Excursion + JR Saikyo Line',
+              lineBg: '#1D4ED8',
+              duration: '~2 ชม.',
+              fare: 'JR Pass ฟรี!',
+              train: 'ขึ้น <strong>Fuji Excursion</strong> ตามรอบที่จองไว้ (<code>15:03 / 16:51 / 17:36</code>) กลับตรงเข้า Shinjuku แล้วต่อ Saikyo Line กลับ Jujo',
+              exit: 'สถานี <strong>Jujo (JA14)</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">North Exit</span>'
+            }
+          ]
+        },
+        {
+          day: 6,
+          headerBg: 'bg-[#FFF1F5]',
+          headerBorder: 'border-pink-100',
+          dateBadge: 'DAY 6 · อ. 2 มี.ค. 2027 · Tokyo Disneyland',
+          weather: '🎡 4°C – 12°C',
+          passBadge: '🎫 JR Pass วันที่ 3',
+          passBadgeClass: 'bg-amber-100 text-amber-900 border border-amber-200',
+          title: 'Tokyo Disneyland เต็มวันตั้งแต่เช้าถึงพาเหรดกลางคืน & พลุหน้าปราสาท!',
+          photos: [
+            { wiki: 'Tokyo Disneyland', jawiki: '東京ディズニーランド', commons: 'Tokyo Disneyland', label: 'Tokyo Disneyland', emoji: '🎡' },
+            { wiki: 'Cinderella Castle', jawiki: 'シンデレラ城', commons: 'Cinderella Castle Tokyo Disneyland', label: 'ปราสาทซินเดอเรลล่า', emoji: '🏰' }
+          ],
+          steps: [
+            {
+              time: '07:00 – 08:30',
+              title: 'Jujo → Tokyo Station → JR Keiyo Line → Maihama (Tokyo Disneyland)',
+              lineName: 'JR Saikyo / Keihin-Tohoku + JR Keiyo Line',
+              lineBg: '#C9252F',
+              duration: '~50 นาที',
+              fare: 'JR Pass ฟรีตลอดสาย!',
+              train: 'จาก <strong>Jujo</strong> → <strong>Tokyo Station</strong> → เดินตามป้ายสีแดง <strong>Keiyo Line</strong> (8–10 นาที ทางเดินเชื่อมใต้ดิน) → ขึ้น <strong>JR Keiyo Line (สีแดง #C9252F, ~15 นาที)</strong> ลง <strong>Maihama Station</strong>',
+              exit: 'สถานี <strong>Maihama</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">South Exit</span> เดินเข้าสวนสนุก ~5 นาที'
+            },
+            {
+              time: '08:30 – 21:00',
+              title: 'สนุกเต็มวันที่ Tokyo Disneyland → ขากลับย้อนเส้นทางเดิมถึง Jujo',
+              lineName: 'Tokyo Disneyland',
+              lineBg: '#E05A7B',
+              duration: 'เต็มวัน',
+              fare: 'ตั๋วในกองกลาง',
+              train: 'เก็บเครื่องเล่นฮิต Beauty and the Beast, Pooh\'s Hunny Hunt, ชมพาเหรดกลางวัน–กลางคืน และพลุหน้าปราสาทซินเดอเรลล่า',
+              exit: 'ขากลับขึ้น <strong>JR Keiyo Line</strong> จาก Maihama → Tokyo Station → กลับ Jujo (ใช้ JR Pass วันสุดท้ายฟรี!)'
+            }
+          ]
+        },
+        {
+          day: 7,
+          headerBg: 'bg-[#F0FDF4]',
+          headerBorder: 'border-emerald-100',
+          dateBadge: 'DAY 7 · พ. 3 มี.ค. 2027 · อาซากุสะ & เดินทางกลับไทย',
+          weather: '✈️ 5°C – 13°C',
+          passBadge: 'IC Card + Skyliner',
+          passBadgeClass: 'bg-indigo-100 text-indigo-800',
+          title: 'เช็กเอาต์ • ฝากกระเป๋า Nippori • วัดเซนโซจิ (อาซากุสะ) • Keisei Skyliner → นาริตะ',
+          photos: [
+            { wiki: 'Sensō-ji', jawiki: '浅草寺', commons: 'Senso-ji Asakusa Tokyo', label: 'วัดเซนโซจิ (Senso-ji)', emoji: '🏮' },
+            { wiki: 'Tokyo Skytree', jawiki: '東京スカイツリー', commons: 'Tokyo Skytree Asakusa', label: 'โตเกียวสกายทรี (Skytree)', emoji: '🗼' },
+            { wiki: 'Keisei Skyliner', jawiki: 'スカイライナー', commons: 'Keisei Skyliner AE series', label: 'รถไฟด่วน Keisei Skyliner', emoji: '🚆' }
+          ],
+          steps: [
+            {
+              time: '09:00',
+              title: 'เช็กเอาต์ Kimiko Jujo House → ฝากกระเป๋าที่ Coin Locker สถานี Nippori',
+              lineName: 'JR Saikyo / Keihin-Tohoku',
+              lineBg: '#00B2E5',
+              duration: '~15 นาที',
+              fare: 'IC Card + Locker ¥700–1,000',
+              train: 'นั่ง JR ลง <strong>Nippori Station</strong> → ฝากกระเป๋าใบใหญ่ที่ <strong>Coin Locker (¥700–1,000/ตู้ · จ่ายส่วนตัว)</strong>',
+              exit: 'สถานี <strong>Nippori</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">North Exit / Keisei Transfer</span>'
+            },
+            {
+              time: '10:00',
+              title: 'ไหว้พระวัดเซนโซจิ (Senso-ji), ถนน Nakamise, ถ่ายรูปคู่ Tokyo Skytree & มื้อเที่ยง',
+              lineName: 'JR Yamanote + Tokyo Metro Ginza Line',
+              lineBg: '#FF9500',
+              duration: '~12 นาที',
+              fare: 'IC Card ¥180',
+              train: 'นั่ง <strong>JR Yamanote</strong> 2 สถานีลง Ueno → ต่อ <strong>Tokyo Metro Ginza Line (สีส้ม #FF9500, ¥180)</strong> ลง <strong>Asakusa (G19)</strong>',
+              exit: 'สถานี <strong>Asakusa (G19)</strong> → <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Exit 1</span> โผล่ใกล้ประตูโคมแดง Kaminarimon'
+            },
+            {
+              time: '14:00',
+              title: 'รับกระเป๋าที่ Nippori → Keisei Skyliner (36 นาที) → สนามบินนาริตะ (NRT) → กลับไทย',
+              lineName: 'Keisei Skyliner',
+              lineBg: '#003894',
+              duration: '36 นาที (วิ่งตรง)',
+              fare: '¥2,580/คน (จ่ายส่วนตัว)',
+              train: 'ขึ้น <strong>Keisei Skyliner (สีน้ำเงินเข้ม #003894, ¥2,580/คน × 4 คน = ¥10,320 · ค่าใช้จ่ายส่วนตัวนอกกองกลาง)</strong> ยิงตรง 36 นาทีถึงสนามบินนาริตะ',
+              exit: 'ลงสถานี <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">Narita International Airport (NRT)</span> เช็กอินบินกลับไทยโดยสวัสดิภาพ!'
+            }
+          ]
+        }
       ];
 
-      let membersState = defaultMembers;
-      try {
-        const raw = localStorage.getItem(FUND_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length === 4) {
-            membersState = parsed;
+      /* -------------------------------------------------------------------
+       * 3) RENDER 7-DAY ITINERARY CARDS + JR PASS BANNER (DAY 4–6)
+       * ------------------------------------------------------------------- */
+      var itineraryContainer = document.getElementById('itinerary-container');
+
+      function escapeAttr(str) {
+        return String(str || '').replace(/"/g, '&quot;');
+      }
+
+      if (itineraryContainer) {
+        var htmlParts = [];
+        for (var i = 0; i < itineraryData.length; i++) {
+          var d = itineraryData[i];
+
+          // External Link #3: Day 4–6 JR Pass Highlight Banner
+          if (d.showJrBanner) {
+            htmlParts.push(
+              '<div data-day-banner="jr" class="promo-surface-2 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">' +
+                '<div>' +
+                  '<div class="text-xs font-extrabold" style="color: var(--accent-secondary);">🚄 JR TOKYO WIDE PASS (3 วันติด: Day 4 – Day 6)</div>' +
+                  '<div class="text-sm sm:text-base font-bold text-[#1E293B] mt-0.5">ดูตารางรถไฟ &amp; ความคุ้มค่า JR Pass 3 วันแบบเจาะลึก (GALA Yuzawa + ฟูจิ + ดิสนีย์แลนด์)</div>' +
+                '</div>' +
+                '<a href="https://komorebi-8888.github.io/-JR-Pass-3-/" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-bold shadow-sm transition">' +
+                  '🚄 แผน JR Pass 3 วัน ↗' +
+                '</a>' +
+              '</div>'
+            );
+          }
+
+          var gridCols = d.photos.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3';
+          var photosHtml = '<div class="grid ' + gridCols + ' gap-2.5 sm:gap-3">';
+          for (var p = 0; p < d.photos.length; p++) {
+            var ph = d.photos[p];
+            photosHtml +=
+              '<button type="button" class="photo-card group relative rounded-2xl overflow-hidden border border-[#ECEFF5] bg-gradient-to-br from-rose-50 via-sky-50 to-indigo-50 aspect-[16/10] text-left focus:outline-none focus:ring-2 focus:ring-sky-400" ' +
+                'data-wiki="' + escapeAttr(ph.wiki) + '" ' +
+                'data-jawiki="' + escapeAttr(ph.jawiki) + '" ' +
+                'data-commons="' + escapeAttr(ph.commons) + '" ' +
+                'data-caption="' + escapeAttr(ph.label) + '">' +
+                '<div class="photo-placeholder absolute inset-0 flex flex-col items-center justify-center p-2 text-center">' +
+                  '<span class="text-2xl sm:text-3xl mb-1">' + ph.emoji + '</span>' +
+                  '<span class="text-[11px] font-bold text-slate-600 line-clamp-2">' + ph.label + '</span>' +
+                '</div>' +
+                '<img src="" alt="' + escapeAttr(ph.label) + '" referrerpolicy="no-referrer" loading="eager" class="real-photo-img relative z-10 w-full h-full object-cover" />' +
+                '<div class="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-slate-900/75 via-slate-900/25 to-transparent px-2.5 py-1.5">' +
+                  '<span class="text-[11px] font-semibold text-white drop-shadow-sm line-clamp-1">' + ph.label + '</span>' +
+                '</div>' +
+              '</button>';
+          }
+          photosHtml += '</div>';
+
+          var stepsHtml = '';
+          for (var s = 0; s < d.steps.length; s++) {
+            var st = d.steps[s];
+            var badgeTextClass = st.lineTextDark ? 'text-slate-900' : 'text-white';
+            stepsHtml +=
+              '<div class="rounded-2xl bg-[#FAFBFD] border border-[#ECEFF5] p-4 space-y-2">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<span class="font-en px-2.5 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-extrabold text-[#1E293B]">' + st.time + '</span>' +
+                    '<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ' + badgeTextClass + '" style="background-color:' + st.lineBg + ';">' + st.lineName + '</span>' +
+                    '<span class="text-xs font-semibold text-slate-500">⏱️ ' + st.duration + '</span>' +
+                  '</div>' +
+                  '<span class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-700">' + st.fare + '</span>' +
+                '</div>' +
+                '<div class="font-bold text-sm sm:text-[15px] text-[#1E293B]">' + st.title + '</div>' +
+                '<div class="space-y-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">' +
+                  '<div class="flex items-start gap-2"><span class="shrink-0">🚉</span><div>' + st.train + '</div></div>' +
+                  '<div class="flex items-start gap-2"><span class="shrink-0">🚪</span><div>' + st.exit + '</div></div>' +
+                '</div>' +
+              '</div>';
+          }
+
+          htmlParts.push(
+            '<article data-day="' + d.day + '" class="day-card soft-card rounded-3xl overflow-hidden">' +
+              /* Light Pastel Header Strip */
+              '<div class="' + d.headerBg + ' border-b ' + d.headerBorder + ' px-5 py-4 flex flex-wrap items-center justify-between gap-2">' +
+                '<div>' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<span class="px-3 py-0.5 rounded-full text-xs font-extrabold bg-white/90 text-[#1E293B] border border-slate-200/70">' + d.dateBadge + '</span>' +
+                    '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/80 text-slate-600">' + d.weather + '</span>' +
+                    '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + d.passBadgeClass + '">' + d.passBadge + '</span>' +
+                  '</div>' +
+                  '<h3 class="text-base sm:text-lg font-extrabold text-[#1E293B] mt-2">' + d.title + '</h3>' +
+                '</div>' +
+              '</div>' +
+              /* Card Body */
+              '<div class="p-4 sm:p-6 space-y-4">' +
+                photosHtml +
+                '<div class="space-y-3 pt-1">' + stepsHtml + '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }
+        itineraryContainer.innerHTML = htmlParts.join('');
+      }
+
+      /* -------------------------------------------------------------------
+       * 4) BULLETPROOF 3-LAYER REAL PHOTO LOADER (EN WIKI -> JA WIKI -> COMMONS)
+       * ------------------------------------------------------------------- */
+      var photoCache = {};
+
+      async function fetchWikiThumb(lang, title) {
+        if (!title) return null;
+        var cacheKey = lang + ':' + title;
+        if (Object.prototype.hasOwnProperty.call(photoCache, cacheKey)) {
+          return photoCache[cacheKey];
+        }
+        try {
+          var url = 'https://' + lang + '.wikipedia.org/w/api.php?action=query&origin=*&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=900&titles=' + encodeURIComponent(title);
+          var res = await fetch(url);
+          if (!res.ok) return null;
+          var data = await res.json();
+          var pages = data && data.query && data.query.pages;
+          if (!pages) return null;
+          var firstPage = Object.values(pages)[0];
+          var src = firstPage && firstPage.thumbnail && firstPage.thumbnail.source ? firstPage.thumbnail.source : null;
+          photoCache[cacheKey] = src;
+          return src;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      async function fetchCommonsThumb(query) {
+        if (!query) return null;
+        var cacheKey = 'commons:' + query;
+        if (Object.prototype.hasOwnProperty.call(photoCache, cacheKey)) {
+          return photoCache[cacheKey];
+        }
+        try {
+          var url = 'https://commons.wikimedia.org/w/api.php?action=query&origin=*&format=json&generator=search&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=900&gsrsearch=' + encodeURIComponent(query + ' filetype:bitmap');
+          var res = await fetch(url);
+          if (!res.ok) return null;
+          var data = await res.json();
+          var pages = data && data.query && data.query.pages;
+          if (!pages) return null;
+          var list = Object.values(pages);
+          for (var i = 0; i < list.length; i++) {
+            var info = list[i] && list[i].imageinfo && list[i].imageinfo[0];
+            var candidate = info && (info.thumburl || info.url);
+            if (candidate && /\.(jpe?g|png|webp)(\?.*)?$/i.test(candidate)) {
+              photoCache[cacheKey] = candidate;
+              return candidate;
+            }
+          }
+          return null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function preloadAndShow(imgEl, url) {
+        return new Promise(function (resolve) {
+          var preloader = new Image();
+          preloader.referrerPolicy = 'no-referrer';
+          preloader.onload = function () {
+            imgEl.src = url;
+            imgEl.classList.add('is-loaded');
+            resolve(true);
+          };
+          preloader.onerror = function () {
+            resolve(false);
+          };
+          preloader.src = url;
+        });
+      }
+
+      async function loadRealPhoto(card) {
+        var imgEl = card.querySelector('img.real-photo-img');
+        if (!imgEl) return;
+
+        var wikiTitle = card.getAttribute('data-wiki') || '';
+        var jaTitle = card.getAttribute('data-jawiki') || '';
+        var commonsQuery = card.getAttribute('data-commons') || wikiTitle;
+
+        // Layer 1: English Wikipedia
+        var url = await fetchWikiThumb('en', wikiTitle);
+        if (url && await preloadAndShow(imgEl, url)) return;
+
+        // Layer 2: Japanese Wikipedia
+        url = await fetchWikiThumb('ja', jaTitle);
+        if (url && await preloadAndShow(imgEl, url)) return;
+
+        // Layer 3: Wikimedia Commons Search
+        url = await fetchCommonsThumb(commonsQuery);
+        if (url) {
+          await preloadAndShow(imgEl, url);
+        }
+      }
+
+      var allPhotoCards = document.querySelectorAll('.photo-card');
+      for (var pc = 0; pc < allPhotoCards.length; pc++) {
+        loadRealPhoto(allPhotoCards[pc]);
+      }
+
+      /* -------------------------------------------------------------------
+       * 5) LIGHTBOX MODAL FOR PHOTO ZOOM
+       * ------------------------------------------------------------------- */
+      var lightboxModal = document.getElementById('lightbox-modal');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+      var lightboxClose = document.getElementById('lightbox-close');
+
+      function closeLightbox() {
+        if (lightboxModal) lightboxModal.classList.add('hidden');
+      }
+
+      document.addEventListener('click', function (e) {
+        var cardBtn = e.target.closest('.photo-card');
+        if (cardBtn) {
+          var imgEl = cardBtn.querySelector('img.real-photo-img');
+          var caption = cardBtn.getAttribute('data-caption') || '';
+          if (imgEl && imgEl.src && imgEl.classList.contains('is-loaded')) {
+            if (lightboxImg) lightboxImg.src = imgEl.src;
+            if (lightboxCaption) lightboxCaption.textContent = caption;
+            if (lightboxModal) lightboxModal.classList.remove('hidden');
           }
         }
-      } catch (e) {}
+      });
 
-      const checklistBody = document.getElementById('member-checklist-body');
-      const progressText = document.getElementById('fund-progress-text');
-      const progressBar = document.getElementById('fund-progress-bar');
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxModal) {
+        lightboxModal.addEventListener('click', function (e) {
+          if (e.target === lightboxModal) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
 
-      function formatTHB(num) {
-        return '฿' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      /* -------------------------------------------------------------------
+       * 6) DAY FILTER BAR
+       * ------------------------------------------------------------------- */
+      var filterBtns = document.querySelectorAll('.day-filter-btn');
+      var dayCards = document.querySelectorAll('.day-card');
+      var jrBanner = document.querySelector('[data-day-banner="jr"]');
+
+      function applyDayFilter(selectedDay) {
+        for (var i = 0; i < filterBtns.length; i++) {
+          var btn = filterBtns[i];
+          var isMatch = btn.getAttribute('data-filter') === selectedDay;
+          if (isMatch) {
+            btn.className = 'day-filter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold accent-btn shadow-sm transition';
+          } else {
+            btn.className = 'day-filter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-[#ECEFF5] hover:border-slate-300 transition';
+          }
+        }
+
+        for (var j = 0; j < dayCards.length; j++) {
+          var card = dayCards[j];
+          var cardDay = card.getAttribute('data-day');
+          if (selectedDay === 'all' || cardDay === selectedDay) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        }
+
+        if (jrBanner) {
+          if (selectedDay === 'all' || selectedDay === '4' || selectedDay === '5' || selectedDay === '6') {
+            jrBanner.classList.remove('hidden');
+          } else {
+            jrBanner.classList.add('hidden');
+          }
+        }
       }
 
-      function renderChecklist() {
-        if (!checklistBody) return;
-        checklistBody.innerHTML = '';
+      for (var k = 0; k < filterBtns.length; k++) {
+        filterBtns[k].addEventListener('click', function () {
+          applyDayFilter(this.getAttribute('data-filter') || 'all');
+        });
+      }
 
-        let grandCollected = 0;
+      /* -------------------------------------------------------------------
+       * 7) LIVE REAL-TIME COUNTDOWN TIMER (2027-02-25T00:55:00+07:00)
+       * ------------------------------------------------------------------- */
+      var targetTime = new Date('2027-02-25T00:55:00+07:00').getTime();
+      var elDays = document.getElementById('cd-days');
+      var elHours = document.getElementById('cd-hours');
+      var elMins = document.getElementById('cd-mins');
+      var elSecs = document.getElementById('cd-secs');
+      var elStatus = document.getElementById('cd-status');
 
-        membersState.forEach((member, mIdx) => {
-          let memberTotal = 0;
-          member.paid.forEach((isPaid, iIdx) => {
-            if (isPaid) {
-              memberTotal += INSTALLMENT_AMOUNTS[iIdx];
+      function padTwo(n) {
+        return n < 10 ? '0' + String(n) : String(n);
+      }
+
+      function updateCountdown() {
+        if (isNaN(targetTime)) return;
+        var diff = targetTime - Date.now();
+        if (diff <= 0) {
+          if (elDays) elDays.textContent = '00';
+          if (elHours) elHours.textContent = '00';
+          if (elMins) elMins.textContent = '00';
+          if (elSecs) elSecs.textContent = '00';
+          if (elStatus) elStatus.textContent = '✈️ ถึงเวลาออกเดินทางแล้ว! ขอให้เที่ยวญี่ปุ่นให้สนุกครับ';
+          return;
+        }
+        var days = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff % 86400000) / 3600000);
+        var mins = Math.floor((diff % 3600000) / 60000);
+        var secs = Math.floor((diff % 60000) / 1000);
+
+        if (elDays) elDays.textContent = String(days);
+        if (elHours) elHours.textContent = padTwo(hours);
+        if (elMins) elMins.textContent = padTwo(mins);
+        if (elSecs) elSecs.textContent = padTwo(secs);
+        if (elStatus) {
+          elStatus.textContent = 'อีก ' + days + ' วัน ' + padTwo(hours) + ' ชม. ' + padTwo(mins) + ' นาที ก่อนล้อหมุนสู่ญี่ปุ่น!';
+        }
+      }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      /* -------------------------------------------------------------------
+       * 8) TOAST HELPER & ONE-CLICK COPY VISABAY20
+       * ------------------------------------------------------------------- */
+      var toastBox = document.getElementById('toast-box');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastBox) return;
+        toastBox.textContent = msg;
+        toastBox.classList.remove('opacity-0');
+        toastBox.classList.add('opacity-100');
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          if (toastBox) {
+            toastBox.classList.remove('opacity-100');
+            toastBox.classList.add('opacity-0');
+          }
+        }, 2400);
+      }
+
+      var copyPromoBtn = document.getElementById('copy-promo-btn');
+      if (copyPromoBtn) {
+        copyPromoBtn.addEventListener('click', function () {
+          try {
+            var temp = document.createElement('textarea');
+            temp.value = 'VISABAY20';
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            copyPromoBtn.textContent = '✓ คัดลอกแล้ว!';
+            showToast('✓ คัดลอกโค้ด VISABAY20 เรียบร้อยแล้ว');
+            window.setTimeout(function () {
+              if (copyPromoBtn) copyPromoBtn.textContent = '📋 คัดลอก VISABAY20';
+            }, 2000);
+          } catch (e) {
+            showToast('โค้ดส่วนลด: VISABAY20');
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 9) INTERACTIVE CHECKLIST WITH SAFE LOCALSTORAGE
+       * ------------------------------------------------------------------- */
+      var STORAGE_KEY = 'jp_winter_2027_checklist_sakura_v1';
+      var checkboxes = document.querySelectorAll('.trip-check');
+      var progressLabel = document.getElementById('checklist-progress-label');
+      var progressBar = document.getElementById('checklist-progress-bar');
+      var resetBtn = document.getElementById('checklist-reset-btn');
+
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return parsed;
+          }
+        } catch (e) {}
+        return {};
+      }
+
+      function saveState(obj) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      function updateChecklist() {
+        var total = checkboxes.length;
+        var done = 0;
+        var state = {};
+
+        for (var i = 0; i < total; i++) {
+          var box = checkboxes[i];
+          var id = box.getAttribute('data-check-id');
+          var checked = !!box.checked;
+          if (id) state[id] = checked;
+          if (checked) done++;
+
+          var label = box.closest('label');
+          if (label) {
+            var textEl = label.querySelector('.check-text');
+            if (textEl) {
+              if (checked) textEl.classList.add('check-done');
+              else textEl.classList.remove('check-done');
             }
-          });
-          grandCollected += memberTotal;
-
-          const tr = document.createElement('tr');
-          tr.className = 'hover:bg-slate-50/80 transition';
-
-          let cellsHtml = `<td class="py-3.5 px-3 font-bold text-[#0F294A]">${member.name}</td>`;
-
-          member.paid.forEach((isPaid, iIdx) => {
-            const btnClass = isPaid
-              ? 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border-emerald-300'
-              : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200';
-            const label = isPaid ? '✓ โอนแล้ว' : '⏳ รอโอน';
-
-            cellsHtml += `
-              <td class="py-3 px-2 text-center">
-                <button type="button"
-                        data-member-idx="${mIdx}"
-                        data-inst-idx="${iIdx}"
-                        class="toggle-paid-btn inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border text-[11px] font-heading font-bold transition ${btnClass}">
-                  ${label}
-                </button>
-              </td>
-            `;
-          });
-
-          cellsHtml += `<td class="py-3.5 px-3 text-right font-num font-extrabold text-[#0F294A]">${formatTHB(memberTotal)}</td>`;
-          tr.innerHTML = cellsHtml;
-          checklistBody.appendChild(tr);
-        });
-
-        const pct = Math.min(100, (grandCollected / TOTAL_FUND_GOAL) * 100);
-        if (progressText) {
-          progressText.textContent = `เก็บแล้ว ${formatTHB(grandCollected)} / ${formatTHB(TOTAL_FUND_GOAL)} (${pct.toFixed(1)}%)`;
-        }
-        if (progressBar) {
-          progressBar.style.width = `${pct.toFixed(1)}%`;
+          }
         }
 
-        document.querySelectorAll('.toggle-paid-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const mIdx = Number(btn.getAttribute('data-member-idx'));
-            const iIdx = Number(btn.getAttribute('data-inst-idx'));
-            membersState[mIdx].paid[iIdx] = !membersState[mIdx].paid[iIdx];
-            try {
-              localStorage.setItem(FUND_STORAGE_KEY, JSON.stringify(membersState));
-            } catch (e) {}
-            renderChecklist();
-          });
-        });
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        if (progressLabel) progressLabel.textContent = done + ' / ' + total + ' รายการ (' + pct + '%)';
+        if (progressBar) progressBar.style.width = pct + '%';
+        saveState(state);
       }
 
-      renderChecklist();
+      var saved = loadState();
+      for (var c = 0; c < checkboxes.length; c++) {
+        var boxEl = checkboxes[c];
+        var cid = boxEl.getAttribute('data-check-id');
+        if (cid && saved[cid] === true) boxEl.checked = true;
+        boxEl.addEventListener('change', updateChecklist);
+      }
+      updateChecklist();
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          for (var r = 0; r < checkboxes.length; r++) {
+            checkboxes[r].checked = false;
+          }
+          updateChecklist();
+          showToast('ล้างสถานะเช็กลิสต์เรียบร้อยแล้ว');
+        });
+      }
     });
   </script>
 </body>
