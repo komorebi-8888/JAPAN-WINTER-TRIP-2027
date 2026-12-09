@@ -40,7 +40,6 @@
       -webkit-font-smoothing: antialiased;
       margin: 0;
       padding: 0;
-      /* Subtle warm stone paper grain using inline SVG noise */
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
     }
 
@@ -66,7 +65,7 @@
       scrollbar-width: none;
     }
 
-    section[id] {
+    section[id], div[id] {
       scroll-margin-top: 5.25rem;
     }
 
@@ -254,6 +253,20 @@
               </div>
             </div>
           </div>
+
+          <!-- Pulsing 12.12 Alert Strip -->
+          <a href="#alert-1212" class="group flex items-center justify-between gap-3 rounded-xl bg-[#FFF3F0] hover:bg-[#FFE8E3] border-2 border-[#C2593F] px-3.5 py-2.5 shadow-sm transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="relative flex h-3 w-3 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C2593F] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-[#C2593F]"></span>
+              </span>
+              <div class="text-xs sm:text-sm font-heading font-bold text-[#1E1E1C] truncate">
+                🚨 สัญญาณเตือน 12.12 (12:00 น.): กดรถไฟกลับนาริตะ (Trip.com)
+              </div>
+            </div>
+            <span class="shrink-0 text-[11px] font-heading font-extrabold text-[#C2593F] group-hover:translate-x-0.5 transition">ดูวิธีแบ่งกด →</span>
+          </a>
 
           <!-- Action Buttons -->
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
@@ -499,7 +512,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SLIDE 5: TRANSPORTATION PLAN & 3 BOOKING PLAYBOOKS                    -->
+    <!-- SLIDE 5: TRANSPORTATION PLAN & BOOKING PLAYBOOKS                      -->
     <!-- ===================================================================== -->
     <section id="transit-section" class="zine-slide p-5 sm:p-9 space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[#E2DFD7]">
@@ -512,6 +525,44 @@
         <a href="https://komorebi-8888.github.io/-JR-Pass-3-/" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-[#3B627E] hover:bg-[#2F4F66] text-white font-heading text-xs sm:text-sm font-bold shadow-sm transition">
           🚄 เปิดหน้าแผน JR Pass 3 วัน ↗
         </a>
+      </div>
+
+      <!-- 🚨 FLASH SALE ALERT 12.12: KEISEI SKYLINER (TRIP.COM) -->
+      <div id="alert-1212" class="rounded-2xl bg-[#FFF3F0] border-2 border-[#C2593F] p-5 shadow-md space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#F2CFC7]">
+          <div class="flex items-center gap-2.5">
+            <span class="relative flex h-3.5 w-3.5 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C2593F] opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#C2593F]"></span>
+            </span>
+            <div>
+              <div class="text-[11px] font-display font-extrabold uppercase tracking-wider text-[#C2593F]">
+                🚨 SIGNAL ALERT · 12.12 MEGA SALE (TRIP.COM)
+              </div>
+              <h3 class="font-heading text-base sm:text-lg font-extrabold text-[#1E1E1C]">
+                กดตั๋วรถไฟ Keisei Skyliner ขากลับสนามบินนาริตะ (Day 7)
+              </h3>
+            </div>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-[#C2593F] text-white font-heading text-xs sm:text-sm font-extrabold tabular-nums shadow-sm">
+            ⏰ เสาร์ 12 ธ.ค. 2026 · 12:00 น.
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-[#4A4945]">
+          <div class="rounded-xl bg-white border border-[#F0D5CE] p-3 space-y-1">
+            <div class="font-heading font-bold text-[#C2593F]">📱 ช่องทาง &amp; โปรโมชัน</div>
+            <div>กดในแอป <strong>Trip.com</strong> โปรฯ 12.12 <strong>ซื้อ 1 แถม 1</strong> (อายุตั๋ว 180 วัน คลุมวันกลับ 3 มี.ค. 2027)</div>
+          </div>
+          <div class="rounded-xl bg-white border border-[#F0D5CE] p-3 space-y-1">
+            <div class="font-heading font-bold text-[#1E1E1C]">🤝 แผนแบ่งกันกด (ครบ 4 คน)</div>
+            <div><strong>ขวัญกด 1 ชุด (ได้ 2 ใบ)</strong> + <strong>เพื่อนช่วยกดอีก 1 ชุด (ได้ 2 ใบ)</strong> = ครบ 4 ใบพอดี!</div>
+          </div>
+          <div class="rounded-xl bg-white border border-[#F0D5CE] p-3 space-y-1">
+            <div class="font-heading font-bold text-[#3B627E]">⚠️ เช็กก่อนจ่าย</div>
+            <div>เลือกขาเข้าสนามบินนาริตะ (<strong>Ueno/Nippori → Narita</strong>) · ตั๋วโปรฯ ยกเลิกไม่ได้ เช็กจำนวนให้ชัวร์ก่อนกดจ่าย</div>
+          </div>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -828,8 +879,8 @@
             <span class="font-bold tabular-nums text-[#1E1E1C]">~¥800 – ¥1,000 / ตู้</span>
           </div>
           <div class="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <span><strong>🚆 รถไฟ Keisei Skyliner ขากลับนาริตะ</strong> (รวม 4 คน ¥10,320)</span>
-            <span class="font-bold tabular-nums text-[#3B627E]">¥2,580 / คน</span>
+            <span><strong>🚆 รถไฟ Keisei Skyliner ขากลับนาริตะ</strong> (โปร 12.12 Trip.com ซื้อ 1 แถม 1)</span>
+            <span class="font-bold tabular-nums text-[#3B627E]">¥2,580 / คน (ปกติ)</span>
           </div>
           <div class="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span><strong>⛷️ ส่วนต่างเช่าอุปกรณ์ GALA Yuzawa</strong> (หากเช่าบูท/ถาดเลื่อนครบ ~¥8,500/คน)</span>
@@ -844,7 +895,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SLIDE 7: TRAVEL ESSENTIALS, OPENING HOURS & 11-ITEM CHECKLIST         -->
+    <!-- SLIDE 7: TRAVEL ESSENTIALS, OPENING HOURS & 12-ITEM CHECKLIST         -->
     <!-- ===================================================================== -->
     <section id="checklist-section" class="zine-slide p-5 sm:p-9 space-y-7">
       <div class="flex flex-wrap items-end justify-between gap-2 pb-4 border-b border-[#E2DFD7]">
@@ -854,7 +905,7 @@
             Travel Essentials &amp; Checklist
           </h2>
         </div>
-        <span class="text-xs font-heading font-semibold text-[#78756E]">เวลาเปิด–ปิด &amp; 11 ภารกิจก่อนบิน</span>
+        <span class="text-xs font-heading font-semibold text-[#78756E]">เวลาเปิด–ปิด &amp; 12 ภารกิจก่อนบิน</span>
       </div>
 
       <!-- Opening Hours Table (7 Key Spots) -->
@@ -877,12 +928,12 @@
         </div>
       </div>
 
-      <!-- 11-Item Interactive Group Checklist -->
+      <!-- 12-Item Interactive Group Checklist -->
       <div class="space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-heading font-bold text-base text-[#1E1E1C]">✅ เช็กลิสต์เตรียมตัวก่อนบิน (11 ข้อของกลุ่ม)</h3>
+          <h3 class="font-heading font-bold text-base text-[#1E1E1C]">✅ เช็กลิสต์เตรียมตัวก่อนบิน (12 ข้อของกลุ่ม)</h3>
           <div class="flex items-center gap-2.5">
-            <span id="checklist-progress-label" class="font-heading text-xs font-bold text-[#3F6B54] tabular-nums">0 / 11 (0%)</span>
+            <span id="checklist-progress-label" class="font-heading text-xs font-bold text-[#3F6B54] tabular-nums">0 / 12 (0%)</span>
             <button type="button" id="checklist-reset-btn" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#ECE9E1] border border-[#DCD7CC] text-xs font-semibold text-[#4A4945] transition">
               ล้างค่า
             </button>
@@ -1264,9 +1315,9 @@
               lineName: 'Keisei Skyliner',
               lineBg: '#3B627E',
               duration: '~40 นาทีถึง NRT',
-              fare: '¥2,580/คน (จ่ายส่วนตัว)',
+              fare: 'ตั๋วโปร 12.12 (Trip.com)',
               title: 'Keisei Skyliner (~14:00) → Narita Airport (~14:40) → ✈️ VZ833 (19:00) กลับไทย',
-              train: 'รับกระเป๋าที่ Nippori ขึ้น <strong>Keisei Skyliner รอบ ~14:00</strong> <em>(ยืนยันเวลาที่ตั้งใจไว้เทียบกับรอบ 16:00 · ค่าตั๋ว ¥2,580/คน จ่ายส่วนตัวนอกกองกลาง)</em> ถึง Narita Airport เช็กอินไฟลต์ <strong>VZ833 (19:00)</strong>',
+              train: 'รับกระเป๋าที่ Nippori ขึ้น <strong>Keisei Skyliner รอบ ~14:00</strong> <em>(ยืนยันเวลาที่ตั้งใจไว้เทียบกับรอบ 16:00 · แลกวอชเชอร์จากโปร 12.12 Trip.com)</em> ถึง Narita Airport เช็กอินไฟลต์ <strong>VZ833 (19:00)</strong>',
               exit: '<strong>Narita Airport Terminal 1 / 2</strong> <span class="px-1.5 py-0.5 rounded bg-[#E9C46A]/80 text-[#1E1E1C] font-bold">เช็กอินเดินทางกลับโดยสวัสดิภาพ!</span>'
             }
           ]
@@ -1656,12 +1707,13 @@
       }
 
       /* ---------------------------------------------------------------------
-       * 10) 11-ITEM GROUP PRE-TRIP CHECKLIST
+       * 10) 12-ITEM GROUP PRE-TRIP CHECKLIST
        * --------------------------------------------------------------------- */
       var CHECKLIST_KEY = 'jp2027_zine_checklist_v1';
       var checklistItems = [
         { id: 'c1', text: 'เช็กอายุพาสปอร์ตทุกคน (> 6 เดือน) และชื่ออังกฤษให้ตรงตั๋วเครื่องบิน' },
         { id: 'c2', text: '10 ธ.ค. 2026: กด JR TOKYO Wide Pass 4 ออเดอร์ (3+1) ด้วยโค้ด VISABAY20 + เช็กจุดแลก JR East' },
+        { id: 'c2b', text: '🚨 12 ธ.ค. 2026 (12:00 น.): กดตั๋วรถไฟ Keisei Skyliner ขากลับนาริตะ โปร 12.12 ที่แอป Trip.com (ขวัญกด 1 ชุด + เพื่อนกด 1 ชุด)' },
         { id: 'c3', text: '30 ธ.ค. 2026: โอนกองกลางงวด 2 (฿5,000/คน) เข้า MAKE' },
         { id: 'c4', text: '~20 ม.ค. 2027: เช็กยอดตัดบัตร Airbnb โตเกียว ($552.84) ก่อนวันยกเลิกฟรี 28 ม.ค.' },
         { id: 'c5', text: 'ก่อน 30 ม.ค.: สมัคร SmartEX & ทดสอบผูกบัตรผ่าน 3D-Secure' },
