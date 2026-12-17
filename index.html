@@ -12,14 +12,15 @@
   <!-- Google Fonts: Plus Jakarta Sans (Display) + Prompt (Thai Headings) + Sarabun (Thai Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@600;700;800&family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
 <style>
     /* =========================================================================
-     * 🧃 POP PASTEL STICKER / NEO-BRUTALIST PLAYFUL TRAVEL ZINE DESIGN SYSTEM
+     * ✈️🧃 POP PASTEL BOARDING-PASS STICKER DESIGN SYSTEM
+     * Canva Travel-Ticket Layout + Neo-Brutalist Pop Pastel (Yellow · Sky · Pink)
      * ========================================================================= */
     :root {
       --bg-canvas: #FFFBEB;
@@ -29,16 +30,16 @@
       --ink-muted: #52525B;
       --pop-yellow: #FFE45E;
       --pop-yellow-soft: #FEF9C3;
-      --pop-sky: #9BF6FF;
+      --pop-sky: #7DD3FC;
+      --pop-sky-bright: #9BF6FF;
       --pop-sky-soft: #E0F2FE;
       --pop-pink: #FFADAD;
-      --pop-pink-soft: #FCE7F3;
-      --pop-mint: #CAFFBF;
+      --pop-pink-bright: #F9A8D4;
+      --pop-pink-soft: #FFE4EC;
+      --pop-mint: #86EFAC;
       --pop-mint-soft: #DCFCE7;
-      --pop-lavender: #E9D5FF;
-      --pop-lavender-soft: #F3E8FF;
-      --pop-coral: #FF4D6D;
-      --pop-blue: #2563EB;
+      --pop-lavender: #D8B4FE;
+      --pop-coral: #E11D48;
     }
 
     body {
@@ -48,10 +49,10 @@
       -webkit-font-smoothing: antialiased;
       margin: 0;
       padding: 0;
-      /* Playful Pastel Polka-Dot / Comic Halftone Background */
+      /* Playful Pastel Polka-Dot Halftone Background */
       background-image:
-        radial-gradient(rgba(255, 173, 173, 0.45) 2px, transparent 2px),
-        radial-gradient(rgba(155, 246, 255, 0.55) 2px, transparent 2px);
+        radial-gradient(rgba(255, 173, 173, 0.5) 2.2px, transparent 2.2px),
+        radial-gradient(rgba(125, 211, 252, 0.55) 2.2px, transparent 2.2px);
       background-size: 32px 32px;
       background-position: 0 0, 16px 16px;
     }
@@ -60,6 +61,12 @@
       font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
       letter-spacing: -0.03em;
       line-height: 1.08;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      line-height: 0.85;
     }
 
     h1, h2, h3, h4, .font-heading {
@@ -82,39 +89,69 @@
       scroll-margin-top: 5.5rem;
     }
 
-    /* Main Pop Sticker Slide Card */
+    /* Canva-Inspired Thick Colored Ticket Mat Frame + Neo-Brutalist Shadow */
+    .ticket-mat {
+      position: relative;
+      border: 3px solid var(--ink);
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+    @media (min-width: 640px) {
+      .ticket-mat {
+        padding: 16px;
+      }
+    }
+    .ticket-mat.mat-sky      { background-color: #7DD3FC; }
+    .ticket-mat.mat-yellow   { background-color: #FFE45E; }
+    .ticket-mat.mat-mint     { background-color: #86EFAC; }
+    .ticket-mat.mat-pink     { background-color: #FFADAD; }
+    .ticket-mat.mat-lavender { background-color: #D8B4FE; }
+    .ticket-mat.mat-rainbow  {
+      background: linear-gradient(135deg, #FFE45E 0%, #9BF6FF 52%, #FFADAD 100%);
+    }
+
+    /* Inner Crisp White Ticket Surface */
     .zine-slide {
       position: relative;
       background-color: var(--card-white);
       border: 2.5px solid var(--ink);
-      border-radius: 26px;
-      box-shadow: 6px 6px 0 var(--ink);
+      border-radius: 20px;
+      box-shadow: inset 0 0 0 1px rgba(24,24,27,0.03);
     }
 
-    /* Distinct subtle pastel card accents per slide */
-    #slide-1 {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF2 100%);
+    /* Boarding Pass Semicircle Notches along Vertical Perforation */
+    .ticket-notch-top,
+    .ticket-notch-bottom {
+      display: none;
     }
-    #itinerary-section {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F4FBFF 100%);
-    }
-    #budget-section {
-      background: linear-gradient(180deg, #FFFFFF 0%, #F2FFF6 100%);
-    }
-    #stays-section {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F8 100%);
-    }
-    #field-guide-section {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FAF5FF 100%);
-    }
-    #checklist-section {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF0 100%);
-    }
-    #slide-10 {
-      background: linear-gradient(135deg, #FEF9C3 0%, #E0F2FE 50%, #FCE7F3 100%);
+    @media (min-width: 1024px) {
+      .ticket-notch-top,
+      .ticket-notch-bottom {
+        display: block;
+        position: absolute;
+        left: -15px;
+        width: 28px;
+        height: 15px;
+        background-color: #7DD3FC;
+        border: 2.5px solid var(--ink);
+        z-index: 20;
+      }
+      .ticket-notch-top {
+        top: -2.5px;
+        border-top: none;
+        border-bottom-left-radius: 999px;
+        border-bottom-right-radius: 999px;
+      }
+      .ticket-notch-bottom {
+        bottom: -2.5px;
+        border-bottom: none;
+        border-top-left-radius: 999px;
+        border-top-right-radius: 999px;
+      }
     }
 
-    /* Inner Sticker Box */
+    /* Inner Sticker Card */
     .paper-box {
       background-color: var(--card-white);
       border: 2px solid var(--ink);
@@ -122,7 +159,7 @@
       box-shadow: 3px 3px 0 var(--ink);
     }
 
-    /* Slide Tag -> Colorful Pop Sticker Pill */
+    /* Colorful Pop Sticker Pill Tag */
     .slide-tag {
       display: inline-block;
       font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
@@ -138,26 +175,12 @@
       box-shadow: 2px 2px 0 var(--ink);
       transform: rotate(-0.8deg);
     }
-    #itinerary-section .slide-tag { background-color: var(--pop-sky); }
+    #itinerary-section .slide-tag { background-color: var(--pop-sky-bright); }
     #budget-section .slide-tag { background-color: var(--pop-mint); }
     #stays-section .slide-tag { background-color: var(--pop-pink); }
     #field-guide-section .slide-tag { background-color: var(--pop-lavender); }
     #checklist-section .slide-tag { background-color: var(--pop-yellow); }
     #slide-10 .slide-tag { background-color: #FFFFFF; }
-
-    /* Stacked Pop Cutout Label Strips (Hero Headline) */
-    .cutout-strip {
-      display: inline-block;
-      background-color: var(--pop-yellow);
-      color: var(--ink);
-      padding: 0.2em 0.55em;
-      border-radius: 14px;
-      border: 3px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--ink);
-    }
-    .cutout-strip:nth-child(2) {
-      background-color: var(--pop-pink);
-    }
 
     /* Polaroid Sticker Photo Frame + Pastel Washi Tape */
     .polaroid-frame {
@@ -183,24 +206,32 @@
       transform: translateX(-50%) rotate(-3deg);
       width: 62px;
       height: 18px;
-      background: rgba(255, 173, 173, 0.92);
+      background: rgba(255, 173, 173, 0.94);
       border: 1.5px solid var(--ink);
       border-radius: 4px;
-      box-shadow: 2px 2px 0 rgba(24, 24, 27, 0.25);
+      box-shadow: 2px 2px 0 rgba(24, 24, 27, 0.22);
       z-index: 30;
       pointer-events: none;
     }
     .washi-tape.tape-alt {
       transform: translateX(-50%) rotate(3deg);
-      background: rgba(155, 246, 255, 0.92);
+      background: rgba(155, 246, 255, 0.94);
+    }
+    .washi-tape.tape-yellow {
+      transform: translateX(-50%) rotate(-1.5deg);
+      background: rgba(255, 228, 94, 0.95);
+    }
+    .washi-tape.tape-mint {
+      transform: translateX(-50%) rotate(2.2deg);
+      background: rgba(134, 239, 172, 0.94);
     }
 
-    /* Tactile Sticker Button Feel */
+    /* Tactile Pop Sticker Button Feel */
     button, a.pop-btn {
       transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
     }
-    button:active {
-      transform: translate(1px, 1px);
+    button:active, a.pop-btn:active {
+      transform: translate(1.5px, 1.5px);
     }
 
     /* Collapsible Details Pop Styling */
@@ -300,118 +331,289 @@
     <!-- ===================================================================== -->
     <!-- SLIDE 1: COVER + 30-SEC SUMMARY FOR BUSY TRAVELERS                    -->
     <!-- ===================================================================== -->
-    <section id="slide-1" class="zine-slide p-5 sm:p-9 lg:p-10 overflow-hidden space-y-7">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D4D4D8]">
-        <span class="slide-tag">01 / COVER · ฉบับสายไม่ว่าง กะเดินตามอย่างเดียว</span>
-        <div class="flex flex-wrap items-center gap-2 text-xs font-heading">
-          <span class="crew-pill bg-[#FFE45E]">Kwan</span>
-          <span class="crew-pill bg-[#9BF6FF]">Jimmie</span>
-          <span class="crew-pill bg-[#CAFFBF]">New</span>
-          <span class="crew-pill bg-[#FFADAD]">Film</span>
+    <section id="slide-1" class="space-y-6">
+      <!-- CANVA-INSPIRED POP PASTEL BOARDING PASS COVER -->
+      <div class="ticket-mat mat-sky">
+        <div class="zine-slide overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <!-- LEFT MAIN BOARDING PASS BODY (8 cols) -->
+          <div class="lg:col-span-8 p-5 sm:p-8 flex flex-col justify-between gap-6 bg-white">
+            <!-- Top Airline Header + Crew Stickers -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE45E] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] text-[11px] font-display font-extrabold tracking-wider uppercase text-[#18181B]">
+                <span>✈️</span>
+                <span>THAI VIETJET · VZ820 / VZ833</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-xs font-heading">
+                <span class="crew-pill bg-[#FFE45E]">Kwan</span>
+                <span class="crew-pill bg-[#9BF6FF]">Jimmie</span>
+                <span class="crew-pill bg-[#CAFFBF]">New</span>
+                <span class="crew-pill bg-[#FFADAD]">Film</span>
+              </div>
+            </div>
+
+            <!-- Signature Canva Calligraphic "Travel Plan" Title + Witty Subtitle -->
+            <div class="space-y-3 py-1">
+              <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-heading font-extrabold text-[#E11D48] tracking-wide uppercase">
+                <span>❄️ JAPAN WINTER TRIP 2027</span>
+                <span class="text-[#18181B]">·</span>
+                <span>ฉบับสายไม่ว่าง กะเดินตามอย่างเดียว</span>
+              </div>
+
+              <h1 class="flex flex-wrap items-baseline gap-x-1 select-none">
+                <span class="font-script text-7xl sm:text-[96px] text-[#E11D48] -mr-1 sm:-mr-2 drop-shadow-[3px_3px_0_#FFE45E]">T</span><span class="font-display text-5xl sm:text-7xl font-extrabold text-[#18181B] tracking-tight">ravel</span>
+                <span class="inline-block ml-1.5 px-3.5 py-0.5 rounded-2xl bg-[#FFE45E] border-[3px] border-[#18181B] shadow-[5px_5px_0_#18181B] font-display text-4xl sm:text-6xl font-extrabold text-[#18181B] -rotate-1">Plan</span>
+              </h1>
+
+              <p class="text-sm sm:text-base text-[#3F3F46] leading-relaxed max-w-xl pt-1">
+                โอซาก้า · ชินคันเซ็นชมฟูจิ · ปั้นหิมะ GALA Yuzawa (ไม่เล่นสกี เน้นถ่ายรูปไม่เน้นเข้าเฝือก) · คาวากุจิโกะ · ดิสนีย์แลนด์ — <strong>ใครงานยุ่งไม่มีเวลาอ่าน เลื่อนลงไปอ่านแค่กล่อง 30 วิข้างล่าง จบ! พร้อมหิ้วกระเป๋าตามเพื่อนได้เลย</strong>
+              </p>
+            </div>
+
+            <!-- Live Countdown Timer (Pop Pastel Tiles) -->
+            <div class="rounded-2xl bg-[#FFFDF2] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] p-3.5 sm:p-4 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-heading font-bold text-[#3F3F46]">
+                <span>⏳ นับถอยหลังวันหนีงานไปญี่ปุ่น (ไป VZ820 · กลับ VZ833)</span>
+                <span id="cd-status" class="text-[#E11D48] font-bold">กำลังคำนวณ...</span>
+              </div>
+              <div class="grid grid-cols-4 gap-2">
+                <div class="rounded-xl bg-[#FEF9C3] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] py-2 px-1 text-center">
+                  <div id="cd-days" class="font-display tabular-nums text-2xl sm:text-3xl font-extrabold text-[#18181B]">--</div>
+                  <div class="text-[11px] text-[#18181B] font-bold mt-0.5">วัน</div>
+                </div>
+                <div class="rounded-xl bg-[#E0F2FE] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] py-2 px-1 text-center">
+                  <div id="cd-hours" class="font-display tabular-nums text-2xl sm:text-3xl font-extrabold text-[#18181B]">--</div>
+                  <div class="text-[11px] text-[#18181B] font-bold mt-0.5">ชั่วโมง</div>
+                </div>
+                <div class="rounded-xl bg-[#FCE7F3] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] py-2 px-1 text-center">
+                  <div id="cd-mins" class="font-display tabular-nums text-2xl sm:text-3xl font-extrabold text-[#18181B]">--</div>
+                  <div class="text-[11px] text-[#18181B] font-bold mt-0.5">นาที</div>
+                </div>
+                <div class="rounded-xl bg-[#18181B] border-2 border-[#18181B] shadow-[2px_2px_0_#FF4D6D] py-2 px-1 text-center">
+                  <div id="cd-secs" class="font-display tabular-nums text-2xl sm:text-3xl font-extrabold text-[#FFE45E]">--</div>
+                  <div class="text-[11px] text-[#9BF6FF] font-bold mt-0.5">วินาที</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Outbound & Return Flight Details Strip (Both Flights Clearly Shown!) -->
+            <div class="pt-3 border-t-2 border-dashed border-[#D4D4D8] grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="rounded-xl bg-[#E0F2FE] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] px-3 py-2.5 space-y-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="font-heading font-extrabold text-[#18181B]">🛫 ขาไป · VZ820</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white border border-[#18181B] font-display font-extrabold text-[10px] tabular-nums text-[#0284C7]">25 ก.พ. · 00:25</span>
+                </div>
+                <div class="font-heading font-bold text-[#18181B]">BKK 00:25 → KIX 07:55 JST</div>
+                <div class="text-[11px] text-[#3F3F46]">นัดสุวรรณภูมิ <strong class="text-[#E11D48]">คืน 24 ก.พ. 21:30 น.</strong></div>
+              </div>
+              <div class="rounded-xl bg-[#FCE7F3] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] px-3 py-2.5 space-y-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="font-heading font-extrabold text-[#18181B]">🛬 ขากลับ · VZ833</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white border border-[#18181B] font-display font-extrabold text-[10px] tabular-nums text-[#E11D48]">3 มี.ค. · 19:00</span>
+                </div>
+                <div class="font-heading font-bold text-[#18181B]">NRT 19:00 JST → BKK</div>
+                <div class="text-[11px] text-[#3F3F46]">ขึ้น Skyliner จาก Nippori รอบ ~14:00 ถึงนาริตะชิลๆ</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT TEAR-OFF BOARDING PASS STUB (4 cols · Warm Pastel Yellow + Notches + Barcode!) -->
+          <div class="lg:col-span-4 relative bg-[#FEF9C3] border-t-[2.5px] lg:border-t-0 lg:border-l-[2.5px] border-dashed border-[#18181B] p-5 sm:p-7 flex flex-col justify-between gap-5">
+            <!-- Semicircle Ticket Punch-Out Notches -->
+            <span class="ticket-notch-top" aria-hidden="true"></span>
+            <span class="ticket-notch-bottom" aria-hidden="true"></span>
+
+            <!-- Ticket Metadata Grid (Outbound + Return + Net Cost) -->
+            <div class="grid grid-cols-2 lg:grid-cols-1 gap-3.5">
+              <div>
+                <div class="text-[10px] font-display font-extrabold tracking-widest uppercase text-[#52525B]">🛫 OUTBOUND · VZ820</div>
+                <div class="font-display text-lg font-extrabold text-[#0284C7] mt-0.5 tabular-nums">25 ก.พ. · 00:25</div>
+                <div class="text-[11px] font-heading font-bold text-[#18181B]">BKK → KIX (นัด 24 ก.พ. 21:30)</div>
+              </div>
+
+              <div>
+                <div class="text-[10px] font-display font-extrabold tracking-widest uppercase text-[#52525B]">🛬 RETURN · VZ833</div>
+                <div class="font-display text-lg font-extrabold text-[#E11D48] mt-0.5 tabular-nums">3 มี.ค. · 19:00</div>
+                <div class="text-[11px] font-heading font-bold text-[#18181B]">NRT (นาริตะ) → BKK</div>
+              </div>
+
+              <div>
+                <div class="text-[10px] font-display font-extrabold tracking-widest uppercase text-[#52525B]">NET COST / PAX</div>
+                <div class="font-display text-xl font-extrabold text-[#059669] mt-0.5 tabular-nums">฿17,847</div>
+                <div class="text-[11px] font-heading font-semibold text-[#3F3F46]">Hikari · ไม่รวมตั๋ว/กิน/ช้อป</div>
+              </div>
+
+              <div>
+                <div class="text-[10px] font-display font-extrabold tracking-widest uppercase text-[#52525B]">CREW · 7 DAYS</div>
+                <div class="font-display text-lg font-extrabold text-[#18181B] mt-0.5">04 PAX</div>
+                <div class="text-[11px] font-heading font-semibold text-[#3F3F46]">No Ski · เน้นถ่ายรูป!</div>
+              </div>
+            </div>
+
+            <!-- Action Buttons + Barcode -->
+            <div class="space-y-3 pt-1">
+              <div class="flex flex-col gap-2">
+                <a href="#quick-30s" class="pop-btn w-full text-center px-4 py-2 rounded-xl bg-[#FFADAD] hover:bg-[#FF9494] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] text-[#18181B] font-heading text-xs font-extrabold">
+                  ⚡ อ่านสรุป 30 วิ (รอดชัวร์)
+                </a>
+                <a href="#budget-section" class="pop-btn w-full text-center px-4 py-2 rounded-xl bg-[#CAFFBF] hover:bg-[#86EFAC] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] text-[#18181B] font-heading text-xs font-extrabold">
+                  💸 ส่องค่าเสียหายต่อคน
+                </a>
+              </div>
+              <div class="rounded-xl bg-white border-2 border-[#18181B] px-3 py-2.5">
+                <svg viewBox="0 0 210 52" class="w-full h-12" aria-label="Boarding Pass Barcode" role="img">
+                <rect x="0" y="0" width="4" height="52" fill="#18181B"/>
+                <rect x="7" y="0" width="2" height="52" fill="#18181B"/>
+                <rect x="12" y="0" width="6" height="52" fill="#18181B"/>
+                <rect x="22" y="0" width="2" height="52" fill="#18181B"/>
+                <rect x="27" y="0" width="4" height="52" fill="#18181B"/>
+                <rect x="35" y="0" width="7" height="52" fill="#18181B"/>
+                <rect x="45" y="0" width="2" height="52" fill="#18181B"/>
+                <rect x="51" y="0" width="3" height="52" fill="#18181B"/>
+                <rect x="57" y="0" width="6" height="52" fill="#18181B"/>
+                <rect x="66" y="0" width="2" height="52" fill="#18181B"/>
+                <rect x="72" y="0" width="4" height="52" fill="#18181B"/>
+                <rect x="79" y="0" width="2" height="52" fill="#18181B"/>
+                <rect x="85" y="0" width="6" height="52" fill="#18181B"/>
+                <rect x="94" y="0" width="3" height="52" fill="#18181B"/>
+                <rect x="100" y="0" width="2" height="52" fill="#18181B"/>
+                <rect x="106" y="0" width="7" height="52" fill="#18181B"/>
+                <rect x="116" y="0" width="2" height="52" fill="#18181B"/>
+                <rect x="122" y="0" width="4" height="52" fill="#18181B"/>
+                <rect x="129" y="0" width="2" height="52" fill="#18181B"/>
+                <rect x="135" y="0" width="6" height="52" fill="#18181B"/>
+                <rect x="145" y="0" width="3" height="52" fill="#18181B"/>
+                <rect x="151" y="0" width="2" height="52" fill="#18181B"/>
+                <rect x="156" y="0" width="5" height="52" fill="#18181B"/>
+                <rect x="165" y="0" width="2" height="52" fill="#18181B"/>
+                <rect x="171" y="0" width="7" height="52" fill="#18181B"/>
+                <rect x="181" y="0" width="2" height="52" fill="#18181B"/>
+                <rect x="187" y="0" width="4" height="52" fill="#18181B"/>
+                <rect x="194" y="0" width="3" height="52" fill="#18181B"/>
+                <rect x="200" y="0" width="6" height="52" fill="#18181B"/>
+                <rect x="208" y="0" width="2" height="52" fill="#18181B"/>
+              </svg>
+                <div class="flex items-center justify-between text-[9px] font-display font-extrabold tracking-widest text-[#18181B] mt-1">
+                  <span>JP-2027-WINTER</span>
+                  <span>KIX · TYO · NRT</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
-        <!-- Left: Headline + Countdown + Action Buttons -->
-        <div class="lg:col-span-7 space-y-5">
-          <div>
-            <div class="text-xs sm:text-sm font-heading font-bold text-[#E11D48] uppercase tracking-wider mb-3">
-              JAPAN WINTER TRIP 2027 · 25 ก.พ. – 3 มี.ค. 2027 (7 วัน 6 คืน)
-            </div>
-            <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight flex flex-col items-start gap-1.5 select-none">
-              <span class="cutout-strip" style="transform: rotate(-1.2deg);">from plans</span>
-              <span class="cutout-strip" style="transform: rotate(0.6deg);">to memories</span>
-            </h1>
-            <p class="mt-4 text-sm sm:text-base text-[#3F3F46] leading-relaxed max-w-xl">
-              โอซาก้า · ชินคันเซ็นชมฟูจิ · ปั้นหิมะ GALA Yuzawa (ไม่เล่นสกี เน้นถ่ายรูปไม่เน้นเข้าเฝือก) · คาวากุจิโกะ · ดิสนีย์แลนด์ — <strong>ใครงานยุ่งไม่มีเวลาอ่าน เลื่อนลงไปอ่านแค่กล่อง 30 วิข้างล่าง จบ! พร้อมหิ้วกระเป๋าตามเพื่อนได้เลย</strong>
-            </p>
-          </div>
-
-          <!-- Live Countdown Timer -->
-          <div class="paper-box p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-heading font-bold text-[#3F3F46]">
-              <span>⏳ นับถอยหลังวันหนีงานไปญี่ปุ่น (VZ820 · 00:25 น.)</span>
-              <span id="cd-status" class="text-[#E11D48] font-semibold">กำลังคำนวณ...</span>
-            </div>
-            <div class="grid grid-cols-4 gap-2.5">
-              <div class="rounded-xl bg-[#FEF9C3] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] py-2.5 px-1 text-center">
-                <div id="cd-days" class="font-display tabular-nums text-2xl sm:text-3xl font-extrabold text-[#18181B]">--</div>
-                <div class="text-[11px] text-[#18181B] font-bold mt-0.5">วัน</div>
-              </div>
-              <div class="rounded-xl bg-[#E0F2FE] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] py-2.5 px-1 text-center">
-                <div id="cd-hours" class="font-display tabular-nums text-2xl sm:text-3xl font-extrabold text-[#18181B]">--</div>
-                <div class="text-[11px] text-[#18181B] font-bold mt-0.5">ชั่วโมง</div>
-              </div>
-              <div class="rounded-xl bg-[#FCE7F3] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] py-2.5 px-1 text-center">
-                <div id="cd-mins" class="font-display tabular-nums text-2xl sm:text-3xl font-extrabold text-[#18181B]">--</div>
-                <div class="text-[11px] text-[#18181B] font-bold mt-0.5">นาที</div>
-              </div>
-              <div class="rounded-xl bg-[#18181B] border-2 border-[#18181B] shadow-[2px_2px_0_#FF4D6D] py-2.5 px-1 text-center">
-                <div id="cd-secs" class="font-display tabular-nums text-2xl sm:text-3xl font-extrabold text-[#FFE45E]">--</div>
-                <div class="text-[11px] text-[#9BF6FF] font-bold mt-0.5">วินาที</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#quick-30s" class="pop-btn px-5 py-2.5 rounded-xl bg-[#FFE45E] hover:bg-[#FDE047] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] text-[#18181B] font-heading text-xs sm:text-sm font-extrabold">
-              ⚡ อ่านสรุป 30 วิ (รอดชัวร์)
-            </a>
-            <a href="#budget-section" class="pop-btn px-4 py-2.5 rounded-xl bg-[#CAFFBF] hover:bg-[#86EFAC] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] text-[#18181B] font-heading text-xs sm:text-sm font-extrabold">
-              💸 ส่องค่าเสียหายต่อคน
-            </a>
-            <a href="https://komorebi-8888.github.io/-JR-Pass-3-/" target="_blank" rel="noopener" class="pop-btn px-4 py-2.5 rounded-xl bg-[#9BF6FF] hover:bg-[#38BDF8] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] text-[#18181B] font-heading text-xs sm:text-sm font-extrabold">
-              🚄 แผน JR Pass 3 วัน ↗
-            </a>
-          </div>
+      <!-- 6-PHOTO HIGHLIGHT POLAROID SCRAPBOOK GALLERY -->
+      <div class="space-y-3 px-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE45E] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] font-heading text-xs font-extrabold text-[#18181B]">
+            📸 6 พิกัดไฮไลต์ของทริปนี้
+          </span>
+          <span class="text-xs font-heading font-semibold text-[#52525B]">แตะที่รูปเพื่อขยายดูเต็มจอได้เลย</span>
         </div>
 
-        <!-- Right: 3-Photo Polaroid Scrapbook Collage (Real Photos) -->
-        <div class="lg:col-span-5 grid grid-cols-2 gap-3.5 sm:gap-4 items-center pt-2 lg:pt-0">
-          <!-- Photo 1 -->
-          <button type="button" class="photo-card polaroid-frame text-left focus:outline-none" style="transform: rotate(-2.5deg);"
-            data-wiki="Osaka Castle" data-jawiki="大阪城" data-commons="Osaka Castle" data-caption="ปราสาทโอซาก้า (Osaka Castle)">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5 pt-1">
+          <!-- Highlight 1: Day 1 Dotonbori -->
+          <button type="button" class="photo-card polaroid-frame text-left focus:outline-none" style="transform: rotate(-1.6deg);"
+            data-wiki="Dotonbori" data-jawiki="道頓堀" data-commons="Dotonbori Osaka Glico" data-caption="ป้ายกูลิโกะ โดทงโบริ โอซาก้า (Dotonbori · Day 1)">
             <span class="washi-tape"></span>
-            <div class="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-[#F3E8FF]">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-[#F3E8FF] border border-[#18181B]/20">
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="text-2xl">🦀</span>
+                <span class="text-[10px] font-heading font-semibold text-[#52525B] mt-1">Dotonbori</span>
+              </div>
+              <img src="" alt="Dotonbori Osaka" referrerpolicy="no-referrer" class="real-photo-img relative z-10 w-full h-full object-cover" />
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-1 px-0.5">
+              <span class="font-heading text-[11px] sm:text-xs font-extrabold text-[#18181B] truncate">🦀 Dotonbori</span>
+              <span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-[#FFADAD] border border-[#18181B] text-[9px] font-extrabold text-[#18181B]">DAY 1</span>
+            </div>
+          </button>
+
+          <!-- Highlight 2: Day 2 Osaka Castle -->
+          <button type="button" class="photo-card polaroid-frame text-left focus:outline-none" style="transform: rotate(1.3deg);"
+            data-wiki="Osaka Castle" data-jawiki="大阪城" data-commons="Osaka Castle" data-caption="ปราสาทโอซาก้า (Osaka Castle · Day 2)">
+            <span class="washi-tape tape-yellow"></span>
+            <div class="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-[#F3E8FF] border border-[#18181B]/20">
               <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
                 <span class="text-2xl">🏯</span>
                 <span class="text-[10px] font-heading font-semibold text-[#52525B] mt-1">Osaka Castle</span>
               </div>
               <img src="" alt="Osaka Castle" referrerpolicy="no-referrer" class="real-photo-img relative z-10 w-full h-full object-cover" />
             </div>
-            <div class="mt-2 text-center font-heading text-[11px] font-bold text-[#3F3F46] truncate">Osaka Castle</div>
+            <div class="mt-2 flex items-center justify-between gap-1 px-0.5">
+              <span class="font-heading text-[11px] sm:text-xs font-extrabold text-[#18181B] truncate">🏯 Osaka Castle</span>
+              <span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-[#FFE45E] border border-[#18181B] text-[9px] font-extrabold text-[#18181B]">DAY 2</span>
+            </div>
           </button>
 
-          <!-- Photo 2 -->
-          <button type="button" class="photo-card polaroid-frame text-left focus:outline-none translate-y-3" style="transform: rotate(2.2deg);"
-            data-wiki="Chureito Pagoda" data-jawiki="新倉山浅間公園" data-commons="Chureito Pagoda Mount Fuji" data-caption="เจดีย์แดงชูเรโตะ &amp; ภูเขาไฟฟูจิ">
+          <!-- Highlight 3: Day 4 GALA Yuzawa Snow -->
+          <button type="button" class="photo-card polaroid-frame text-left focus:outline-none" style="transform: rotate(-1.2deg);"
+            data-wiki="Gala-Yuzawa Station" data-jawiki="ガーラ湯沢駅" data-commons="GALA Yuzawa ski resort" data-caption="ลานหิมะ GALA Yuzawa · ชมวิว &amp; ปั้นหิมะ (Day 4)">
             <span class="washi-tape tape-alt"></span>
-            <div class="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-[#F3E8FF]">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-[#F3E8FF] border border-[#18181B]/20">
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="text-2xl">❄️</span>
+                <span class="text-[10px] font-heading font-semibold text-[#52525B] mt-1">GALA Yuzawa</span>
+              </div>
+              <img src="" alt="GALA Yuzawa Snow" referrerpolicy="no-referrer" class="real-photo-img relative z-10 w-full h-full object-cover" />
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-1 px-0.5">
+              <span class="font-heading text-[11px] sm:text-xs font-extrabold text-[#18181B] truncate">❄️ GALA Yuzawa</span>
+              <span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-[#9BF6FF] border border-[#18181B] text-[9px] font-extrabold text-[#18181B]">DAY 4</span>
+            </div>
+          </button>
+
+          <!-- Highlight 4: Day 5 Mt. Fuji & Chureito -->
+          <button type="button" class="photo-card polaroid-frame text-left focus:outline-none" style="transform: rotate(1.5deg);"
+            data-wiki="Chureito Pagoda" data-jawiki="新倉山浅間公園" data-commons="Chureito Pagoda Mount Fuji" data-caption="เจดีย์แดงชูเรโตะ &amp; ภูเขาไฟฟูจิ (Day 5)">
+            <span class="washi-tape tape-mint"></span>
+            <div class="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-[#F3E8FF] border border-[#18181B]/20">
               <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
                 <span class="text-2xl">🗻</span>
                 <span class="text-[10px] font-heading font-semibold text-[#52525B] mt-1">Mt. Fuji</span>
               </div>
               <img src="" alt="Chureito Pagoda" referrerpolicy="no-referrer" class="real-photo-img relative z-10 w-full h-full object-cover" />
             </div>
-            <div class="mt-2 text-center font-heading text-[11px] font-bold text-[#3F3F46] truncate">Mt. Fuji &amp; Chureito</div>
+            <div class="mt-2 flex items-center justify-between gap-1 px-0.5">
+              <span class="font-heading text-[11px] sm:text-xs font-extrabold text-[#18181B] truncate">🗻 ฟูจิ &amp; เจดีย์แดง</span>
+              <span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-[#CAFFBF] border border-[#18181B] text-[9px] font-extrabold text-[#18181B]">DAY 5</span>
+            </div>
           </button>
 
-          <!-- Photo 3 (Wide centered below) -->
-          <button type="button" class="photo-card polaroid-frame col-span-2 w-4/5 mx-auto text-left focus:outline-none" style="transform: rotate(-0.8deg);"
-            data-wiki="Sensō-ji" data-jawiki="浅草寺" data-commons="Senso-ji Asakusa Tokyo" data-caption="วัดเซนโซจิ อาซากุสะ (Senso-ji Tokyo)">
+          <!-- Highlight 5: Day 6 Tokyo Disneyland -->
+          <button type="button" class="photo-card polaroid-frame text-left focus:outline-none" style="transform: rotate(-1.4deg);"
+            data-wiki="Cinderella Castle (Tokyo Disneyland)" data-jawiki="シンデレラ城" data-commons="Cinderella Castle Tokyo Disneyland" data-caption="ปราสาทซินเดอเรลล่า โตเกียวดิสนีย์แลนด์ (Day 6)">
             <span class="washi-tape"></span>
-            <div class="relative aspect-[16/9] overflow-hidden rounded-[3px] bg-[#F3E8FF]">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-[#F3E8FF] border border-[#18181B]/20">
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
+                <span class="text-2xl">🎡</span>
+                <span class="text-[10px] font-heading font-semibold text-[#52525B] mt-1">Disneyland</span>
+              </div>
+              <img src="" alt="Tokyo Disneyland" referrerpolicy="no-referrer" class="real-photo-img relative z-10 w-full h-full object-cover" />
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-1 px-0.5">
+              <span class="font-heading text-[11px] sm:text-xs font-extrabold text-[#18181B] truncate">🎡 Disneyland</span>
+              <span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-[#E9D5FF] border border-[#18181B] text-[9px] font-extrabold text-[#18181B]">DAY 6</span>
+            </div>
+          </button>
+
+          <!-- Highlight 6: Day 7 Senso-ji Asakusa -->
+          <button type="button" class="photo-card polaroid-frame text-left focus:outline-none" style="transform: rotate(1.1deg);"
+            data-wiki="Sensō-ji" data-jawiki="浅草寺" data-commons="Senso-ji Asakusa Tokyo" data-caption="วัดเซนโซจิ อาซากุสะ โตเกียว (Senso-ji · Day 7)">
+            <span class="washi-tape tape-yellow"></span>
+            <div class="relative aspect-[16/10] overflow-hidden rounded-[6px] bg-[#F3E8FF] border border-[#18181B]/20">
               <div class="absolute inset-0 flex flex-col items-center justify-center p-2 text-center">
                 <span class="text-2xl">🏮</span>
-                <span class="text-[10px] font-heading font-semibold text-[#52525B] mt-1">Senso-ji Tokyo</span>
+                <span class="text-[10px] font-heading font-semibold text-[#52525B] mt-1">Senso-ji</span>
               </div>
               <img src="" alt="Senso-ji Tokyo" referrerpolicy="no-referrer" class="real-photo-img relative z-10 w-full h-full object-cover" />
             </div>
-            <div class="mt-2 text-center font-heading text-[11px] font-bold text-[#3F3F46] truncate">Senso-ji Temple · Tokyo</div>
+            <div class="mt-2 flex items-center justify-between gap-1 px-0.5">
+              <span class="font-heading text-[11px] sm:text-xs font-extrabold text-[#18181B] truncate">🏮 Senso-ji · Tokyo</span>
+              <span class="shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded bg-[#FFE45E] border border-[#18181B] text-[9px] font-extrabold text-[#18181B]">DAY 7</span>
+            </div>
           </button>
         </div>
-
       </div>
 
       <!-- =================================================================== -->
@@ -430,7 +632,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
           <!-- Card 1: Meeting & Flights -->
           <div class="rounded-xl bg-[#E0F2FE] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] p-3.5 space-y-1.5">
-            <div class="font-heading font-extrabold text-[#18181B]">1. รวมตัวเมื่อไหร่? (ห้ามเท ห้ามสาย!)</div>
+            <div class="font-heading font-extrabold text-[#18181B]">1. รวมตัวเมื่อไหร่? (ห้ามเท ห้ามสายเด้อ!)</div>
             <div class="text-[#3F3F46] leading-relaxed">
               • เจอกันสุวรรณภูมิ <strong class="text-[#E11D48]">คืน 24 ก.พ. 21:30 น.</strong> <em>(ใครมาช้าเลี้ยงราเม็ง)</em><br />
               • ขาไป: <strong>VZ820</strong> (25 ก.พ. 00:25 → 07:55 KIX)<br />
@@ -467,8 +669,8 @@
               <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#E11D48]"></span>
             </span>
             <div class="text-xs sm:text-sm text-[#18181B] leading-snug">
-              <strong class="font-heading text-[#E11D48]">🚨 ไฟกระพริบเตือนแรงๆ: อย่าลืมซื้อ ประกันเดินทาง &amp; ซิมเน็ต/eSIM นะแก!</strong>
-              <span class="text-[#3F3F46]"> ไม่มีซิมหลงกันต้องใช้โทรจิตนะ! (ซื้อเองนะจ๊ะ ยังไม่รวมในยอด ฿17,847–18,053)</span>
+              <strong class="font-heading text-[#E11D48]">🚨 ไฟกระพริบเตือนแรงๆ: อย่าลืมซื้อ ประกันเดินทาง &amp; ซิมเน็ต/eSIM นะเด้อ!</strong>
+              <span class="text-[#3F3F46]"> ไม่มีซิมหลงกันต้องใช้โทรจิตนะ! (ซื้อแยกส่วนตัว ยังไม่รวมในยอด ฿17,847–18,053)</span>
             </div>
           </div>
           <a href="#checklist-section" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#E11D48] hover:bg-[#BE123C] text-white font-heading text-xs font-bold text-center transition">
@@ -476,11 +678,13 @@
           </a>
         </div>
       </div>
+
     </section>
 
     <!-- ===================================================================== -->
     <!-- SLIDE 2: 7-DAY PLAN OVERVIEW (SUMMARY OPEN · DETAILS COLLAPSIBLE)     -->
     <!-- ===================================================================== -->
+    <div class="ticket-mat mat-yellow">
     <section id="itinerary-section" class="zine-slide p-5 sm:p-9 space-y-5">
       <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-[#D4D4D8]">
         <div>
@@ -490,6 +694,37 @@
           </h2>
         </div>
         <p class="text-xs sm:text-sm text-[#52525B]">กวาดตาดูตารางนี้จบครบ 7 วัน · ใครขยันอยากดูรูปกับเวลารถไฟค่อยกดเปิดกล่องข้างล่าง</p>
+      </div>
+
+      <!-- Canva-Inspired 5-Stop Visual Route Strip (Pop Pastel Nodes) -->
+      <div class="rounded-2xl bg-[#FFFDF2] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] p-4">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+          <div class="flex flex-col items-center gap-1.5">
+            <span class="w-11 h-11 rounded-full bg-[#FFADAD] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] flex items-center justify-center text-lg">🏯</span>
+            <div class="font-heading text-xs font-extrabold text-[#18181B]">1. โอซาก้า</div>
+            <div class="text-[11px] text-[#52525B]">Day 1–2 · กินช้อป</div>
+          </div>
+          <div class="flex flex-col items-center gap-1.5">
+            <span class="w-11 h-11 rounded-full bg-[#9BF6FF] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] flex items-center justify-center text-lg">🚄</span>
+            <div class="font-heading text-xs font-extrabold text-[#18181B]">2. ชินคันเซ็น</div>
+            <div class="text-[11px] text-[#52525B]">Day 3 · ชมฟูจิ D+E</div>
+          </div>
+          <div class="flex flex-col items-center gap-1.5">
+            <span class="w-11 h-11 rounded-full bg-[#FFE45E] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] flex items-center justify-center text-lg">❄️</span>
+            <div class="font-heading text-xs font-extrabold text-[#18181B]">3. หิมะ GALA</div>
+            <div class="text-[11px] text-[#52525B]">Day 4 · ปั้นหิมะ</div>
+          </div>
+          <div class="flex flex-col items-center gap-1.5">
+            <span class="w-11 h-11 rounded-full bg-[#CAFFBF] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] flex items-center justify-center text-lg">🗻</span>
+            <div class="font-heading text-xs font-extrabold text-[#18181B]">4. ฟูจิ &amp; เจดีย์แดง</div>
+            <div class="text-[11px] text-[#52525B]">Day 5 · ตู้ 1–3</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 flex flex-col items-center gap-1.5">
+            <span class="w-11 h-11 rounded-full bg-[#E9D5FF] border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] flex items-center justify-center text-lg">🎡</span>
+            <div class="font-heading text-xs font-extrabold text-[#18181B]">5. ดิสนีย์ &amp; กลับไทย</div>
+            <div class="text-[11px] text-[#52525B]">Day 6–7 · VZ833</div>
+          </div>
+        </div>
       </div>
 
       <!-- Quick 7-Day Summary Table -->
@@ -597,10 +832,12 @@
         </div>
       </details>
     </section>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- SLIDE 3: NET COST SUMMARY PER PERSON (MOVED UP FOR FAST READING)      -->
     <!-- ===================================================================== -->
+    <div class="ticket-mat mat-mint">
     <section id="budget-section" class="zine-slide p-5 sm:p-9 space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-2 pb-4 border-b border-[#D4D4D8]">
         <div>
@@ -649,6 +886,56 @@
           <div class="text-[11px] font-heading font-bold uppercase text-[#18181B]">ขอบเขตยอดนี้</div>
           <div class="font-heading text-base sm:text-lg font-extrabold text-[#18181B] mt-1">4 หมวดหลัก (ต่อคน)</div>
           <div class="text-[11px] text-[#52525B] mt-0.5">ที่พัก · รถไฟ/พาส · กิจกรรม · เดินทางในเมือง</div>
+        </div>
+      </div>
+
+      <!-- Canva-Inspired Pop Pastel Donut Chart ("How the Budget Breaks Down" @ 0.21) -->
+      <div class="paper-box p-4 sm:p-5 bg-[#FFFDF2] grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <div class="md:col-span-5 flex flex-col items-center justify-center">
+          <div class="relative w-44 h-44 flex items-center justify-center">
+            <svg viewBox="0 0 180 180" class="w-full h-full -rotate-90" role="img" aria-label="สัดส่วนค่าใช้จ่ายสุทธิต่อคน">
+              <!-- Outer ink ring -->
+              <circle cx="90" cy="90" r="80" fill="none" stroke="#18181B" stroke-width="2.5"/>
+              <!-- 1. Accommodation 37.1% (#FFADAD) -->
+              <circle cx="90" cy="90" r="64" fill="none" stroke="#FFADAD" stroke-width="28" stroke-dasharray="149.29 402.12" stroke-dashoffset="0"/>
+              <!-- 2. Rail Passes & Intercity 32.6% (#7DD3FC) -->
+              <circle cx="90" cy="90" r="64" fill="none" stroke="#7DD3FC" stroke-width="28" stroke-dasharray="130.95 402.12" stroke-dashoffset="-149.29"/>
+              <!-- 3. Activities 19.5% (#FFE45E) -->
+              <circle cx="90" cy="90" r="64" fill="none" stroke="#FFE45E" stroke-width="28" stroke-dasharray="78.55 402.12" stroke-dashoffset="-280.24"/>
+              <!-- 4. Local Transit & Lockers 10.8% (#86EFAC) -->
+              <circle cx="90" cy="90" r="64" fill="none" stroke="#86EFAC" stroke-width="28" stroke-dasharray="43.34 402.12" stroke-dashoffset="-358.78"/>
+              <!-- Inner ink ring + white center -->
+              <circle cx="90" cy="90" r="49" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5"/>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+              <span class="text-[10px] font-heading font-bold text-[#52525B] uppercase">Hikari / คน</span>
+              <span class="font-display text-xl font-extrabold text-[#18181B] tabular-nums">฿17,847</span>
+              <span class="text-[10px] font-heading font-bold text-[#059669]">100%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 space-y-2.5">
+          <div class="font-heading font-extrabold text-sm sm:text-base text-[#18181B]">🍩 สัดส่วนค่าเสียหาย 4 หมวดหลัก (เรต 0.21 · ไม่รวมตั๋วเครื่องบิน)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-xl bg-white border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] px-3 py-2 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 font-heading font-bold text-[#18181B]"><span class="w-3.5 h-3.5 rounded-full bg-[#FFADAD] border border-[#18181B] shrink-0"></span>ที่พัก 6 คืน</span>
+              <span class="font-extrabold tabular-nums text-[#18181B]">฿6,626 <span class="text-[#52525B] font-semibold">(37.1%)</span></span>
+            </div>
+            <div class="rounded-xl bg-white border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] px-3 py-2 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 font-heading font-bold text-[#18181B]"><span class="w-3.5 h-3.5 rounded-full bg-[#7DD3FC] border border-[#18181B] shrink-0"></span>รถไฟ &amp; พาส</span>
+              <span class="font-extrabold tabular-nums text-[#18181B]">฿5,812 <span class="text-[#52525B] font-semibold">(32.6%)</span></span>
+            </div>
+            <div class="rounded-xl bg-white border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] px-3 py-2 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 font-heading font-bold text-[#18181B]"><span class="w-3.5 h-3.5 rounded-full bg-[#FFE45E] border border-[#18181B] shrink-0"></span>Disney+GALA+ปราสาท</span>
+              <span class="font-extrabold tabular-nums text-[#18181B]">฿3,486 <span class="text-[#52525B] font-semibold">(19.5%)</span></span>
+            </div>
+            <div class="rounded-xl bg-white border-2 border-[#18181B] shadow-[2px_2px_0_#18181B] px-3 py-2 flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-2 font-heading font-bold text-[#18181B]"><span class="w-3.5 h-3.5 rounded-full bg-[#86EFAC] border border-[#18181B] shrink-0"></span>IC Card+บัส+ตู้ฝาก</span>
+              <span class="font-extrabold tabular-nums text-[#18181B]">฿1,924 <span class="text-[#52525B] font-semibold">(10.8%)</span></span>
+            </div>
+          </div>
+          <div class="text-[11px] text-[#52525B]">* หากเปลี่ยนชินคันเซ็น Day 3 จาก Hikari เป็น Nozomi (¥12,980) ยอดสุทธิจะเพิ่ม +฿205.80 เป็น <strong>฿18,052.91/คน</strong></div>
         </div>
       </div>
 
@@ -981,10 +1268,12 @@
         </div>
       </details>
     </section>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- SLIDE 4: ACCOMMODATION PLAN                                           -->
     <!-- ===================================================================== -->
+    <div class="ticket-mat mat-pink">
     <section id="stays-section" class="zine-slide p-5 sm:p-9 space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-2 pb-4 border-b border-[#D4D4D8]">
         <div>
@@ -1132,10 +1421,12 @@
         </div>
       </details>
     </section>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- SLIDE 5: ON-SITE FIELD GUIDE & EMERGENCY (OPEN ONLY WHEN NEEDED!)     -->
     <!-- ===================================================================== -->
+    <div class="ticket-mat mat-lavender">
     <section id="field-guide-section" class="zine-slide p-5 sm:p-9 space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-2 pb-4 border-b border-[#D4D4D8]">
         <div>
@@ -1153,7 +1444,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div class="rounded-xl bg-[#FFE4EC] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] p-3.5 space-y-1">
             <div class="font-heading font-bold text-[#E11D48]">1. Fuji Excursion ขึ้นตู้ 1–3 เท่านั้น!</div>
-            <p class="text-[#3F3F46]">Day 5 รถไฟมันแยกร่างที่ Otsuki! ใครเผลอไปนั่งตู้ 4–12 จะถูกพาไปโผล่คนละจังหวัดนะแก</p>
+            <p class="text-[#3F3F46]">Day 5 รถไฟมันแยกร่างที่ Otsuki! ใครเผลอไปนั่งตู้ 4–12 จะถูกพาไปโผล่คนละจังหวัดเด้อ</p>
           </div>
           <div class="rounded-xl bg-[#FFE4EC] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] p-3.5 space-y-1">
             <div class="font-heading font-bold text-[#E11D48]">2. กระเป๋าใบยักษ์ &gt; 160 ซม. ต้องจอง</div>
@@ -1432,10 +1723,12 @@
       </details>
 
     </section>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- SLIDE 6: PERSONAL CHECKLIST (FOR EVERYONE) + ADMIN CHECKLIST          -->
     <!-- ===================================================================== -->
+    <div class="ticket-mat mat-sky">
     <section id="checklist-section" class="zine-slide p-5 sm:p-9 space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-2 pb-4 border-b border-[#D4D4D8]">
         <div>
@@ -1475,13 +1768,15 @@
         <div id="admin-checklist-container" class="mt-3 pt-2 border-t border-[#D4D4D8] divide-y divide-[#E4E4E7]"></div>
       </details>
     </section>
+    </div>
 
+    <div class="ticket-mat mat-rainbow">
     <section id="slide-10" class="zine-slide p-6 sm:p-10 text-center space-y-5">
       <span class="slide-tag">JAPAN WINTER TRIP 2027 · SEE YOU AT BKK</span>
       <blockquote class="font-display text-2xl sm:text-4xl font-extrabold text-[#18181B] max-w-2xl mx-auto leading-snug">
         “แพลนแน่นแค่ไหน สุดท้ายก็เดินตามคนที่ถือ Google Maps อยู่ดี — เตรียมขา เตรียมพาวเวอร์แบงก์ เตรียมเงินเยน แล้วไปลุยกัน!”
       </blockquote>
-      <div class="font-display text-lg sm:text-xl font-extrabold text-[#E11D48]">เจอกันสุวรรณภูมิ คืน 24 ก.พ. 21:30 น. ห้ามสายนะแก! ❄️✈️✨</div>
+      <div class="font-display text-lg sm:text-xl font-extrabold text-[#E11D48]">เจอกันสุวรรณภูมิ คืน 24 ก.พ. 21:30 น. ห้ามสายเด้อ ❄️✈️✨</div>
 
       <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2 text-xs font-heading">
         <span class="crew-pill bg-[#FFE45E]">Kwan</span>
@@ -1499,6 +1794,7 @@
         </a>
       </div>
     </section>
+    </div>
 
   </main>
 
@@ -2330,7 +2626,7 @@
         { id: 'p2', text: '🚨 ซื้อประกันการเดินทางญี่ปุ่น + ซิมเน็ต/eSIM 7 วัน ให้เรียบร้อย (เดี๋ยวหลงกันแล้วต้องส่งกระแสจิตหาเพื่อน!)' },
         { id: 'p3', text: 'กรอก Visit Japan Web (ตม. + ศุลกากร) แล้วแคป QR Code เก็บไว้ในเครื่อง จะได้ไม่ยืนงงหน้า ตม.' },
         { id: 'p4', text: 'แลกเงินเยน / เติมบัตร Travel Card ไว้สำหรับค่ากิน ช้อปปิ้ง และแตะ IC Card (Suica/ICOCA) เดินทางในเมือง' },
-        { id: 'p5', text: 'เตรียมเสื้อกันหนาวจัดเต็ม + รองเท้ากันลื่น (ไปปั้นหิมะถ่ายรูป GALA แบบไม่เล่นสกี) แล้วเจอกันสุวรรณภูมิ คืน 24 ก.พ. 21:30 น. ห้ามเท!' }
+        { id: 'p5', text: 'เตรียมเสื้อกันหนาวจัดเต็ม + รองเท้ากันลื่น (ไปปั้นหิมะถ่ายรูป GALA แบบไม่เล่นสกี) แล้วเจอกันสุวรรณภูมิ คืน 24 ก.พ. 21:30 น. ห้ามสายเด้อ!' }
       ];
 
       var ADMIN_CHECKLIST_KEY = 'jp2027_zine_admin_checklist_v6';
